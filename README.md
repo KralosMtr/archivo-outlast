@@ -39,11 +39,18 @@ Habla del lore, comparte teorías, avisa de errores o propón mejoras en **[Disc
 
 ## ⚖️ Aviso · Disclaimer
 
-Archivo Outlast es un proyecto de fans **no oficial**, gratuito y sin ánimo de lucro. No está afiliado, respaldado ni patrocinado por Red Barrels. *Outlast*, *Outlast: Whistleblower*, *Outlast 2*, *The Outlast Trials*, sus personajes, cómics y documentos son propiedad de Red Barrels Inc. La app no incluye imágenes, música ni textos de los juegos: los resúmenes están escritos para este archivo y los cómics se abren desde la web oficial de Red Barrels.
+Archivo Outlast es un proyecto de fans **no oficial** y gratuito. No está afiliado, respaldado ni patrocinado por Red Barrels. *Outlast*, *Outlast: Whistleblower*, *Outlast 2*, *The Outlast Trials*, sus personajes, cómics y documentos son propiedad de Red Barrels Inc. La app no incluye imágenes, música ni textos de los juegos: los resúmenes están escritos para este archivo y los cómics se abren desde la web oficial de Red Barrels.
 
-*Outlast Archive is an **unofficial**, free, non-profit fan project with no affiliation with Red Barrels. All Outlast titles, characters, comics and documents are the property of Red Barrels Inc.*
+*Outlast Archive is an **unofficial**, free fan project with no affiliation with Red Barrels. All Outlast titles, characters, comics and documents are the property of Red Barrels Inc.*
 
 Los resúmenes de documentos se basan en la [Outlast Wiki](https://outlast.fandom.com) (Fandom) y se comparten bajo licencia [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+
+## ☕ Apoya el proyecto · Support the project
+
+La app es y seguirá siendo gratis. Si te resulta útil, puedes hacer un donativo voluntario por PayPal; no desbloquea nada, es solo un agradecimiento.
+*The app is and will always be free. If you find it useful, you can make a voluntary PayPal donation; it doesn't unlock anything, it's just a thank-you.*
+
+**[paypal.me/CarlosMartinez919](https://paypal.me/CarlosMartinez919)**
 
 ## ✉️ Contacto · Contact
 
