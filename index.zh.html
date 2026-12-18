@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07090a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Outlast">
+<title>逃生档案馆</title>
+<meta name="claude:search" content="非官方《逃生》系列剧情设定互动百科：《逃生》、《告密者》、《逃生2》、《逃生：试炼》直至第8赛季 Project Cerberus、Amelia Collier 篇章，以及15部官方漫画 The Murkoff Account 与 The Murkoff Collections 的中文摘要。包含标签页、年表、可展开章节、搜索功能与已读标记，采用夜视摄像机风格。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07090a;--bg2:#0e1311;--line:#1f2a25;--ink:#dfe6e1;--mute:#93a29a;--nv:#7dff9a;--red:#ff3b30;--paper:#e9e4d6}
+:root[data-theme=light]{color-scheme:light;--bg:#eef0ec;--bg2:#ffffff;--line:#cfd6d0;--ink:#121614;--mute:#4f5c55;--nv:#0b7a34;--red:#c3201a;--paper:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+a{color:var(--nv)}
+h1,h2,h3{font-family:"Special Elite",Georgia,serif;font-weight:400;line-height:1.1;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center;padding:34px 0 26px}
+.hero h1{font-size:clamp(34px,6vw,54px);color:var(--nv)}
+.hero p{color:var(--mute);max-width:60ch}
+.vf{width:100%;height:auto;border:1px solid var(--line);background:#020403;display:block}
+nav .row{display:flex;gap:6px;overflow-x:auto;padding:10px 0}
+nav button{flex:none;font:600 15px Archivo,sans-serif;color:var(--mute);background:transparent;border:1px solid var(--line);padding:10px 14px;min-height:44px;cursor:pointer}
+nav button[aria-selected=true]{color:#041007;background:var(--nv);border-color:var(--nv)}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--nv);outline-offset:2px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:16px 0}
+.tools input{flex:1 1 260px;font:16px Archivo,sans-serif;padding:11px 14px;background:var(--bg2);color:var(--ink);border:1px solid var(--line)}
+.prog{color:var(--mute);font-size:14px}
+.bar{height:6px;background:var(--line);margin-top:4px;width:180px}.bar i{display:block;height:100%;background:var(--nv)}
+section.view{padding:8px 0 50px}
+.lead{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:22px;margin:10px 0 22px}
+.lead h2{font-size:clamp(30px,4.5vw,44px);margin-bottom:10px}
+.facts{border:1px solid var(--line);background:var(--bg2);padding:14px 16px;font-size:15px;align-self:start}
+.facts div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding:6px 0}
+.facts div:last-child{border:0}.facts b{color:var(--nv);font-weight:600;text-align:right}
+details.part{border:1px solid var(--line);background:var(--bg2);margin:0 0 10px}
+details.part summary{list-style:none;cursor:pointer;display:flex;gap:14px;align-items:center;padding:14px 16px;min-height:44px}
+details.part summary::-webkit-details-marker{display:none}
+.num{font-family:"Special Elite",serif;color:var(--red);font-size:22px;flex:none;width:2.2em}
+.st{flex:1}.st h3{font-size:21px}.st small{color:var(--mute);display:block;font-size:14px;margin-top:2px}
+.chk{flex:none;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}
+.chk input{width:20px;height:20px;accent-color:var(--nv)}
+details.part[data-read=true] h3{color:var(--nv)}
+.body{padding:2px 16px 16px;border-top:1px dashed var(--line)}
+.body p{max-width:74ch}
+.body .cx{border-left:3px solid var(--nv);padding:4px 12px;color:var(--mute);font-size:15px}
+.tag{display:inline-block;font-size:13px;border:1px solid var(--line);padding:2px 8px;margin:4px 6px 0 0;color:var(--mute)}
+.pdf{display:inline-block;margin-top:10px;font-weight:600;font-size:15px}
+.note{border-left:3px solid var(--red);padding:8px 12px;color:var(--mute);font-size:15px;margin:14px 0;max-width:80ch}
+h3.sec{font-size:26px;margin:30px 0 10px}
+.tl{position:relative;margin:10px 0 0;padding-left:28px}
+.tl:before{content:"";position:absolute;left:9px;top:4px;bottom:4px;width:2px;background:var(--line)}
+.ev{position:relative;margin:0 0 18px}
+.ev:before{content:"";position:absolute;left:-24px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--nv)}
+.ev .y{font-family:"Special Elite",serif;color:var(--nv);font-size:19px}
+.ev .w{color:var(--mute);font-size:14px;max-width:80ch}
+.ev button{all:unset;cursor:pointer;color:var(--ink);text-decoration:underline dotted;text-underline-offset:3px}
+.era{font-family:"Special Elite",serif;color:var(--red);font-size:22px;margin:26px 0 12px -28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
+.card{border:1px solid var(--line);background:var(--bg2);padding:14px 16px}
+.card h3{font-size:20px;color:var(--nv)}.card .r{color:var(--red);font-size:13px;margin:2px 0 8px}
+.card p{margin:0;font-size:15px}
+.doc{background:var(--paper);color:#1b1a16;padding:18px 20px;font-family:"Special Elite",serif;font-size:15px;line-height:1.55;border:1px solid #bdb6a2;margin:6px 0 16px;max-width:860px}
+.doc h3{font-size:20px;margin-bottom:6px}
+.doc dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:4px 12px;margin:8px 0 0}.doc dt{color:#6d1d18}.doc dd{margin:0}
+.seasons{display:grid;margin:8px 0 18px;border-top:1px solid var(--line)}
+.seasons div{display:grid;grid-template-columns:5.5em minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.seasons b{color:var(--nv);font-weight:600}.seasons span:nth-child(n+3){color:var(--mute)}
+.seasons .h{color:var(--mute);font-size:13px}
+.steps{counter-reset:s;display:grid;gap:10px;margin:10px 0 20px}
+.steps div{border:1px solid var(--line);background:var(--bg2);padding:12px 16px 12px 58px;position:relative}
+.steps div:before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:10px;font:24px "Special Elite",serif;color:var(--red)}
+.steps b{display:block;color:var(--nv);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.chips button{font:600 14px Archivo,sans-serif;color:var(--mute);background:transparent;border:1px solid var(--line);padding:9px 14px;min-height:44px;cursor:pointer}.chips button[aria-pressed=true]{color:#041007;background:var(--nv);border-color:var(--nv)}
+.dossier .num{font-size:18px}.dossier .doc{margin-top:14px}
+.mapwrap{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:18px;align-items:start}
+.mapsvg{width:100%;height:auto;background:radial-gradient(ellipse at 50% 55%,#0f2a17,#020403 75%);border:1px solid var(--line)}
+.mapsvg .ln{stroke:#3c7a4c;stroke-width:2}.mapsvg .dash{stroke-dasharray:6 6}
+.nd{cursor:pointer}.nd rect{fill:#06150b;stroke:#5fd17a;stroke-width:1.5}.nd text{fill:#c9ffd5;font:13px Archivo,sans-serif;text-anchor:middle;pointer-events:none}
+.nd.hub rect{stroke:#ff3b30;stroke-width:2.5}.nd:hover rect,.nd:focus rect{stroke:#c9ffd5;stroke-width:2.5}.nd:focus{outline:none}
+.nd.on rect{fill:#7dff9a}.nd.on text{fill:#041007;font-weight:600}
+.mapinfo h3{font-size:24px;color:var(--nv);margin-bottom:6px}.msub{color:var(--mute);font-size:14px;margin:0 0 8px}
+.quiz{border:1px solid var(--line);background:var(--bg2);padding:20px;max-width:760px}.quiz h3{font-size:26px;margin:4px 0 14px}
+.opts{display:grid;gap:8px}.opts button{font:16px Archivo,sans-serif;text-align:left;color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:12px 14px;min-height:44px;cursor:pointer}
+.opts button:hover:not(:disabled){border-color:var(--nv)}.opts .right{border-color:var(--nv);background:#0f3a1c;color:#c9ffd5}.opts .wrong{border-color:var(--red);background:#3a0f0f;color:#ffd0cc}
+.cx .lnk{all:unset;cursor:pointer;color:var(--nv);text-decoration:underline}
+@media(max-width:820px){.mapwrap{grid-template-columns:minmax(0,1fr)}}
+.dlist{display:grid;gap:4px}
+.drow{display:grid;grid-template-columns:24px 6.5em minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 12px;border:1px solid var(--line);background:var(--bg2);min-height:44px}
+.drow input{width:20px;height:20px;accent-color:var(--nv)}.drow.got .dn{color:var(--mute);text-decoration:line-through}
+.drow .dn summary{cursor:pointer;list-style:none}.drow .dn summary::-webkit-details-marker{display:none}.drow .dn summary:after{content:' ▾';color:var(--nv)}.drow .dn p{margin:8px 0 2px;font-size:15px;color:var(--ink);text-decoration:none}
+.drow .dn small{display:block;color:var(--mute);font-size:13px;text-decoration:none}
+.dt{font-size:12px;border:1px solid var(--line);padding:2px 6px;text-align:center}.dt.tN{color:var(--nv)}.dt.tD{color:#e9e4d6}.dt.tG{color:var(--red)}
+.lnk{all:unset;cursor:pointer;color:var(--nv);text-decoration:underline;font-size:14px}
+@media(max-width:600px){.drow{grid-template-columns:24px minmax(0,1fr)}.drow .dt,.drow .lnk{grid-column:2}}
+.gate{border:1px solid var(--red);background:var(--bg2);padding:22px;max-width:760px;margin:10px 0 30px}.gate h2{font-size:30px;color:var(--red);margin-bottom:8px}.gate.first{border-color:var(--nv)}.gate.first h2{color:var(--nv)}
+.spf{display:grid;gap:8px;margin:12px 0 16px}.spf label{display:flex;gap:10px;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--line);background:var(--bg);cursor:pointer}.spf input{width:20px;height:20px;accent-color:var(--nv)}
+.dosrow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:start;margin-top:14px}.dosrow .doc{margin:0}
+.photo{margin:0;background:#e9e4d6;padding:8px 8px 6px;transform:rotate(-2deg);box-shadow:0 4px 14px #0008}.photo svg{display:block;width:100%;height:auto}
+.photo figcaption{font:11px "Special Elite",monospace;color:#3a1410;text-align:center;margin-top:6px;line-height:1.3}.photo figcaption span{color:#6d1d18}
+@media(max-width:600px){.dosrow{grid-template-columns:110px minmax(0,1fr)}}
+#title .langs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:34px;position:relative;z-index:2}
+#title .langs button,.chips [data-lang]{font:600 14px Archivo,sans-serif;color:#c9ffd5;background:#0008;border:1px solid #2c4a35;padding:8px 14px;min-height:44px;cursor:pointer}
+#title .langs button[aria-pressed=true]{background:#7dff9a;color:#041007;border-color:#7dff9a}
+.cbtn{display:inline-flex;align-items:center;text-decoration:none;color:#041007!important;background:var(--nv);padding:10px 16px;min-height:44px}.cbtn.off{background:transparent;color:var(--mute)!important;border:1px dashed var(--line)}
+.donate{border-color:#ffb000}.donate h3{color:#ffb000}.donate .cbtn{background:#ffb000}
+.ssearch{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 10px}.ssearch input{flex:1 1 260px;font:16px Archivo,sans-serif;padding:11px 14px;background:var(--bg2);color:var(--ink);border:1px solid var(--line);min-height:44px}.ssearch .cbtn{border:0;cursor:pointer}
+.roll{max-width:760px;margin:10px auto 26px;text-align:center}.credit{padding:16px 0;border-bottom:1px dashed var(--line)}.crole{display:block;color:var(--red);font:14px 'Special Elite',monospace}.credit b{display:block;font:22px 'Special Elite',serif;color:var(--nv);margin:4px 0}.credit b a{color:inherit}.credit p{margin:0 auto;color:var(--mute);max-width:60ch;font-size:15px}
+.shell{display:block}
+.menubtn{position:sticky;top:10px;z-index:45;display:inline-flex;align-items:center;gap:10px;font:16px 'Special Elite',monospace;color:var(--ink);background:var(--bg2);border:1px solid var(--line);padding:6px 14px 6px 8px;min-height:48px;cursor:pointer;box-shadow:0 4px 14px #0006}
+.menubtn svg{width:46px;height:34px;flex:none;transition:transform .15s}.menubtn:hover svg,.menubtn[aria-expanded=true] svg{transform:rotate(-6deg) scale(1.06)}
+.side{position:fixed;top:66px;left:max(16px,calc((100vw - 1240px)/2 + 18px));width:min(380px,calc(100vw - 32px));max-height:calc(100vh - 86px);overflow:auto;z-index:50;background:#e9e4d6;color:#1b1a16;border:1px solid #bdb6a2;box-shadow:0 18px 50px #000c;padding:14px 18px 22px;transform-origin:top left;transform:scale(.96) translateY(-8px);opacity:0;visibility:hidden;transition:transform .16s,opacity .16s,visibility .16s;background-image:repeating-linear-gradient(0deg,#0000 0 27px,#3a141012 27px 28px)}
+.side.open{transform:none;opacity:1;visibility:visible}
+.dhead{display:flex;gap:12px;align-items:center;border-bottom:2px solid #3a1410;padding-bottom:10px;margin-bottom:6px}.dhead svg{width:44px;height:44px;flex:none}.dhead b{display:block;font:20px 'Special Elite',monospace;color:#1b1a16}.dhead span{font:12px 'Special Elite',monospace;color:#6d1d18}
+.side .gh{display:block;font:14px 'Special Elite',monospace;color:#b3261e;margin:14px 0 2px}
+.side button{display:block;width:100%;text-align:left;font:16px 'Special Elite',monospace;color:#1b1a16;background:none;border:0;border-bottom:1px dashed #3a141030;padding:8px 6px;min-height:40px;cursor:pointer}
+.side button:hover{background:#3a141012;color:#6d1d18}
+.side button[aria-selected=true]{background:#1b1a16;color:#e9e4d6}
+.side .home{font-size:17px}
+.dstamp{position:absolute;right:14px;top:70px;font:18px 'Special Elite',monospace;color:#b3261e;border:3px solid #b3261e;padding:2px 8px;transform:rotate(12deg);opacity:.35;pointer-events:none}
+.scrim{display:none}.scrim.open{display:block;position:fixed;inset:0;background:#0006;z-index:40}
+body:not([data-view=inicio]) header.hero{display:none}
+.resume{margin:4px 0 16px}
+.hstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin:0 0 8px}
+.hstats div{border:1px solid var(--line);background:var(--bg2);padding:14px 16px}.hstats b{display:block;font:30px 'Special Elite',serif;color:var(--nv)}.hstats span{color:var(--mute);font-size:14px}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px}
+.hcard{text-align:left;background:linear-gradient(135deg,var(--bg2),var(--bg));border:1px solid var(--line);padding:18px 16px;min-height:72px;cursor:pointer;color:var(--ink);transition:border-color .15s,transform .15s}
+.hcard b{font:19px 'Special Elite',serif}.hcard:hover{border-color:var(--nv);transform:translateY(-2px)}.hcard:hover b{color:var(--nv)}
+@media(prefers-reduced-motion:reduce){.side,.hcard,.menubtn svg{transition:none}}
+.empty{color:var(--mute);padding:20px 0}
+mark{background:var(--nv);color:#041007}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:22px 0 40px}
+#title{position:fixed;inset:0;z-index:50;background:radial-gradient(ellipse at 50% 60%,#123d1d,#020403 70%);color:#c9ffd5;display:grid;place-items:center;text-align:center;cursor:pointer}
+#title[hidden],#reader[hidden]{display:none}
+#reader{position:fixed;inset:0;z-index:40;background:#020403;display:grid;grid-template-rows:auto minmax(0,1fr)}
+#reader header{display:flex;gap:12px;align-items:center;padding:8px 14px;border-bottom:1px solid #1f2a25;color:#c9ffd5}
+#reader h2{flex:1;font-size:20px;color:#7dff9a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#reader button,#reader a{font:600 15px Archivo,sans-serif;color:#c9ffd5;background:transparent;border:1px solid #1f2a25;padding:9px 14px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+#reader iframe{width:100%;height:100%;border:0;background:#111}
+#reader .load{position:absolute;inset:60px 0 0;display:grid;place-items:center;color:#93c9a2;font-family:"Special Elite",monospace;pointer-events:none}
+button.pdf{font:600 15px Archivo,sans-serif;color:#041007;background:var(--nv);border:0;padding:10px 16px;min-height:44px;cursor:pointer;margin-right:10px}
+#title h1{font-size:clamp(44px,9vw,110px);color:#7dff9a;letter-spacing:.02em;text-shadow:0 0 24px #2bff6a66}
+#title p{font-family:"Special Elite",monospace;color:#93c9a2;margin:14px 0 0}
+#title .go{margin-top:44px;font:22px "Special Elite",monospace;color:#c9ffd5}
+#title .rec2{position:absolute;top:22px;left:26px;color:#ff3b30;font:20px "Special Elite",monospace}
+#title .hint{position:absolute;bottom:22px;left:0;right:0;font-size:14px;color:#5f8a6c}
+#title:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#0000 0 2px,#00000040 2px 4px);pointer-events:none}
+@media(prefers-reduced-motion:no-preference){#title .go{animation:b 1.6s steps(2) infinite}}
+@media(max-width:820px){header.hero,.lead{grid-template-columns:minmax(0,1fr)}.seasons div{grid-template-columns:4.5em minmax(0,1fr)}.seasons span:nth-child(n+3){grid-column:2}}
+@media(prefers-reduced-motion:no-preference){.rec{animation:b 1.2s steps(2) infinite}@keyframes b{50%{opacity:0}}}
+</style>
+</head>
+<body>
+<div id="title" role="button" tabindex="0" aria-label="进入档案馆">
+  <span class="rec2">● REC</span>
+  <div>
+    <h1>逃生档案馆</h1>
+    <p>默克夫公司档案 · 1899 – 2026</p>
+    <div class="go">按任意键进入</div>
+    <div class="langs" id="langs" aria-label="语言"></div>
+  </div>
+  <div class="hint">F11 全屏 · Esc 返回此界面 · 粉丝档案，非官方</div>
+</div>
+<div id="reader" hidden role="dialog" aria-modal="true" aria-labelledby="rt">
+  <header><h2 id="rt">漫画</h2><a id="rw" href="#" target="_blank" rel="noopener">在网页中打开</a><button id="rx" type="button">关闭 ✕</button></header>
+  <div class="load" id="rl">正在从 Red Barrels 加载漫画……（约30 MB，需要联网）</div>
+  <iframe id="rf" title="官方 PDF 漫画"></iframe>
+</div>
+<div class="wrap">
+<header class="hero">
+  <div>
+    <h1>逃生档案馆</h1>
+    <p>系列完整剧情设定：《逃生》、《告密者》、《逃生2》、《逃生：试炼》直至第8赛季（Project Cerberus），以及15部官方漫画，逐期以中文概述。展开每个章节并标记为已读。</p>
+    <p style="font-size:14px">根据游戏与官方 PDF 自行撰写的摘要。每部漫画都链接到其免费的英文原版 PDF，位于以下网站： <a href="https://redbarrelsgames.com/comic-books/" target="_blank" rel="noopener">Red Barrels</a>。包含整个系列的剧透。</p>
+  </div>
+  <svg class="vf" viewBox="0 0 640 380" role="img" aria-label="Visor de cámara nocturna apuntando al asilo Mount Massive">
+    <defs><radialGradient id="g" cx="50%" cy="55%" r="65%"><stop offset="0" stop-color="#1e5a2c"/><stop offset="1" stop-color="#020403"/></radialGradient></defs>
+    <rect width="640" height="380" fill="url(#g)"/>
+    <circle cx="520" cy="70" r="26" fill="#9effb2" opacity=".35"/>
+    <path d="M0 300 L60 280 L120 292 L200 270 L640 290 L640 380 L0 380Z" fill="#041208"/>
+    <g fill="#06190b" stroke="#5fd17a" stroke-width="1.2" opacity=".95">
+      <rect x="150" y="160" width="340" height="130"/><rect x="270" y="110" width="100" height="180"/>
+      <path d="M262 112 L320 66 L378 112Z"/><rect x="306" y="40" width="28" height="30"/>
+      <rect x="110" y="200" width="50" height="90"/><rect x="480" y="200" width="50" height="90"/>
+    </g>
+    <g fill="#9effb2" opacity=".75">
+      <rect x="172" y="180" width="14" height="20"/><rect x="200" y="180" width="14" height="20"/><rect x="228" y="180" width="14" height="20"/>
+      <rect x="400" y="180" width="14" height="20"/><rect x="428" y="180" width="14" height="20"/><rect x="456" y="180" width="14" height="20"/>
+      <rect x="172" y="232" width="14" height="20" opacity=".2"/><rect x="228" y="232" width="14" height="20"/><rect x="428" y="232" width="14" height="20" opacity=".2"/>
+      <rect x="304" y="140" width="32" height="40" opacity=".5"/>
+    </g>
+    <rect x="310" y="230" width="20" height="60" fill="#000"/>
+    <g stroke="#c9ffd5" stroke-width="2" fill="none" opacity=".85"><path d="M24 60V24H60M580 24H616V60M616 320V356H580M60 356H24V320"/><path d="M310 200H330M320 190V210"/></g>
+    <g font-family="Special Elite, monospace" fill="#c9ffd5" font-size="18">
+      <circle class="rec" cx="46" cy="44" r="7" fill="#ff3b30"/><text x="60" y="50" class="rec" fill="#ff3b30">REC</text>
+      <text x="470" y="50">00:13:09:07</text><text x="40" y="345">NIGHT VISION</text>
+      <rect x="520" y="330" width="70" height="18" fill="none" stroke="#c9ffd5"/><rect x="523" y="333" width="18" height="12"/>
+      <text x="230" y="345" font-size="14" opacity=".8">MOUNT MASSIVE · LAKE COUNTY, CO</text>
+    </g>
+  </svg>
+</header>
+</div>
+
+<div class="shell wrap">
+<nav class="side" id="side" aria-label="分区"><div class="dhead"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="#3a1410" stroke-width="2.5"/><circle cx="24" cy="24" r="15" fill="none" stroke="#3a1410" stroke-width="1.5" stroke-dasharray="2 3"/><path d="M10 24c5-8 23-8 28 0c-5 8-23 8-28 0z" fill="none" stroke="#3a1410" stroke-width="2"/><circle cx="24" cy="24" r="4.5" fill="#b3261e"/></svg><div><b>逃生档案馆</b><span>机密档案 · 编号 2013-2026</span></div></div><div id="tabs"></div><div class="dstamp">机密</div></nav>
+<div class="scrim" id="scrim"></div>
+<main>
+  <div class="tools">
+    <button type="button" class="menubtn" id="menuBtn" aria-controls="side" aria-expanded="false" aria-label="分区"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M3 9h20l5 5h33v31H3z" fill="#c9a96b" stroke="#7a5a28" stroke-width="2"/><path d="M3 17h58v28H3z" fill="#e0c48a" stroke="#7a5a28" stroke-width="2"/><rect x="12" y="25" width="40" height="11" fill="none" stroke="#b3261e" stroke-width="2" transform="rotate(-8 32 30)"/><path d="M17 31h30" stroke="#b3261e" stroke-width="3" stroke-dasharray="3 2" transform="rotate(-8 32 30)"/><circle cx="52" cy="13" r="6" fill="#1a1a1a"/><circle cx="52" cy="13" r="2.4" fill="#7dff9a"/></svg><span>分区</span></button>
+    <input id="q" type="search" placeholder="搜索角色、地点或概念（例如 Walrider、Peacock、Amelia、Mongrel）" aria-label="在档案中搜索">
+    <div class="prog"><span id="pt">已读 0 / 0 部分</span><div class="bar"><i id="pb" style="width:0"></i></div></div>
+  </div>
+  <div id="out"></div>
+</main>
+</div>
+
+<footer><div class="wrap">逃生档案馆 v1.0.2 · 粉丝档案，非官方，与 Red Barrels 无关联。《逃生》及其角色和漫画归 Red Barrels 所有；此处仅为摘要，阅读原作请使用官方链接。更新于2026年12月17日：第8赛季 Project Cerberus（2026年12月8日）及 Winter Kills 活动（持续至2027年1月19日）。</div></footer>
+
+<script>
+{
+const RB='https://redbarrelsgames.com/';const LOCAL=location.protocol==='file:';
+const VIEWS=[
+ {id:'inicio',t:'首页'},{id:'cronologia',t:'年表'},{id:'murkoff',t:'默克夫'},{id:'outlast',t:'Outlast'},{id:'whistleblower',t:'告密者'},
+ {id:'account',t:'漫画：Murkoff Account'},{id:'outlast2',t:'Outlast 2'},{id:'trials',t:'逃生：试炼'},{id:'amelia',t:'Amelia Collier'},{id:'juicios',t:'试炼：地图与敌人'},
+ {id:'collections',t:'漫画：Murkoff Collections'},{id:'personajes',t:'角色'},{id:'documentos',t:'文档'},{id:'mapas',t:'地图'},{id:'test',t:'剧情测验'},{id:'teorias',t:'理论'},{id:'estadisticas',t:'统计'},{id:'comunidad',t:'社区'},{id:'creditos',t:'制作名单'},{id:'acerca',t:'关于'}
+];
+
+const GROUPS=[['历史',['cronologia','murkoff','outlast','whistleblower','outlast2']],['逃生：试炼',['trials','amelia','juicios']],['漫画',['account','collections']],['档案',['personajes','documentos','mapas','test','teorias']],['社区',['estadisticas','comunidad','creditos','acerca']]];
+const VT=Object.fromEntries(VIEWS.map(v=>[v.id,v.t]));
+/* Cada parte: [título, subtítulo, [párrafos], conexión, [etiquetas], pdf] */
+const GAMES={
+outlast:{title:'逃生（2013）',intro:`独立记者迈尔斯·阿普舍尔收到一条匿名线报：位于科罗拉多山区、归默克夫公司所有的巨山精神病院正在对病人进行实验。他带着一台夜视摄像机独自潜入，发现院内的病人已经占领了整栋建筑。`,
+ facts:[['发行','4 sept. 2013'],['主角','迈尔斯·阿普舍尔'],['地点','巨山精神病院，科罗拉多州莱克县'],['时代','2013'],['开发商','Red Barrels']],
+ parts:[
+ ['抵达精神病院','入口、行政楼与图书馆',[`迈尔斯从行政楼的一扇窗户进入，发现警卫已遭屠杀。一名被刺穿的默克夫士兵叫他快逃。巨型病人克里斯·沃克将他从栏杆上扔进图书馆。在那里，马丁神父出现了，称他为自己的“使徒”，并希望他记录下精神病院的“奇迹”。`],'沃克和那名士兵是默克夫早已失控的最初线索。',['克里斯·沃克','马丁神父']],
+ ['监狱区','牢房、发电机与地下室',[`为了离开，迈尔斯必须恢复电力。他穿过监狱区，下到地下室重启发电机，途中遇到双胞胎——两名病人平静地讨论着要如何把他开膛破肚。马丁给他下药，让他继续留在里面拍摄。`],'',['双胞胎','发电机']],
+ ['特拉格医生','男子病区与手术室',[`在被水淹没、燃起大火的男子病区，他被理查德·特拉格抓住。此人曾是默克夫的业务发展主管，如今沦为病人兼业余外科医生。他用修枝剪剪掉了迈尔斯两根手指。迈尔斯逃脱，特拉格则被电梯压死。`],'特拉格如何进入形态发生引擎，在 The Murkoff Account 第2期中讲述。',['理查德·特拉格']],
+ ['庭院、女子区与档案室','精神病院的历史',[`迈尔斯穿过庭院、宿舍和女子区。他收集的文件讲述了巨山的历史：它于1971年关闭，默克夫将其作为“慈善”机构重新开放，背后是一项源自冷战的研究计划。`],'',['文档','历史']],
+ ['马丁的礼拜堂','电梯钥匙',[`在精神病院的礼拜堂里，马丁把通往地下实验室的电梯钥匙交给他，随后当着他的面自尽，坚信自己已完成了使命。`],'',['马丁神父']],
+ ['地下实验室','Walrider 计划',[`精神病院地下是实验室。沃尔莱德——一个由纳米机器构成、与宿主心智相连的幽灵般实体——将克里斯·沃克撕成碎片。迈尔斯在一个水槽中找到了作为宿主的病人比利·霍普，并切断了他的生命维持系统。`],'',['Walrider','Billy Hope']],
+ ['结局','韦尼克与新宿主',[`计划创始人鲁道夫·韦尼克要求迈尔斯杀死比利以终结沃尔莱德。迈尔斯照做后，韦尼克的士兵将他乱枪射杀。临死之际，沃尔莱德进入迈尔斯体内，他成为了新的宿主。`],'The Murkoff Account 随后揭示沃尔莱德幸存下来，并转移到了一群蚂蚁身上。',['韦尼克','结局']]
+ ]},
+whistleblower:{title:'告密者（DLC，2014）',intro:`本作是《逃生》的前传兼平行续篇。韦伦·帕克——接替米歇尔·哈斯在巨山任职的IT技术员（见漫画第2期）——正是给迈尔斯写信的人。灾难爆发之际，他的身份恰好暴露。`,
+ facts:[['发行','6 may. 2014'],['主角','韦伦·帕克'],['关联','《逃生》之前、期间与之后'],['反派','埃迪·格鲁斯金'],['高管','Jeremy Blaire']],
+ parts:[
+ ['告密者','给迈尔斯的邮件',[`韦伦对所见所闻感到恶心，于是写信给迈尔斯。杰里米·布莱尔发现后，把他送进形态发生引擎作为惩罚。就在实验进行时，沃尔莱德挣脱了束缚，病人们也随之获得自由。`],'',['韦伦·帕克','Jeremy Blaire','形态发生引擎']],
+ ['逃离实验室','牢房与监狱',[`韦伦在病人和士兵之间逃命。他目睹布莱尔试图销毁证据、清除目击者，还撞见了特拉格和克里斯·沃克。`],'',['逃亡']],
+ ['食人魔','弗兰克·马内拉',[`在厨房和娱乐区，手持骨锯的食人病人弗兰克·马内拉一路追杀他。`],'',['弗兰克·马内拉']],
+ ['新郎','职业训练区',[`“新郎”埃迪·格鲁斯金想通过肢解把其他男人变成他的“新娘”。韦伦逃脱，格鲁斯金则被自己的机关困住而死。`],'漫画中的“幻孕”与格鲁斯金的执念以及《逃生2》的主题相吻合。',['埃迪·格鲁斯金']],
+ ['出口','布莱尔与录像',[`布莱尔在行政楼将韦伦逼入绝境。已以迈尔斯为宿主的沃尔莱德将他撕碎。韦伦开着迈尔斯的吉普车逃走，并把证据上传到网上。`],'在漫画中，默克夫的回应是在网上摧毁他的名誉；韦伦烧掉自己的房子，带着家人逃亡。',['结局','布莱尔']]
+ ]},
+account:{title:'The Murkoff Account（漫画，2016-2017）',intro:`共五期加一个尾声，编剧 J.T. Petty，作画 The Black Frog。故事发生在《逃生》与《逃生2》之间，由两个声音讲述：一只眼睛被毁、向FBI自首的保罗·马里昂，以及向默克夫高管讲述自己版本的保琳·格利克。两人都在保险风险缓解部工作，职责是确保任何事故都不会让公司损失一分钱。`,
+ facts:[['期数','5 + 尾声'],['编剧','J.T. Petty'],['作画','The Black Frog'],['Nº 1','11 jul. 2016'],['Nº 5','28 abr. 2017'],['尾声','17 nov. 2017']],
+ parts:[
+ ['第1期 · 帽盒谋杀案','德克萨斯 · 克里斯·沃克的起源',[`保罗·马里昂浑身是血地来到FBI办公室，供认了一些毫无证据的罪行。格利克则向默克夫讲述她的版本：2009年她与马里昂搭档，人们称他们为“两个保罗”。`,`案件：在德克萨斯州哈廷，数名退伍军人被斩首，他们全是 Spindletop 诊所的病人。默克夫通过其“以慈善促研究”计划收购了这家诊所，用梦境疗法和催眠治疗创伤后应激障碍。诊所主任克莱莫尔医生谈论着美索不达米亚的半神阿普卡卢，并拒绝交出记录。在警卫克里斯·沃克秘密录下的录音中，病人们描述了一种在血液中游走、像操纵木偶一样控制人的存在。`,`克莱莫尔被发现遭到谋杀，那些头颅就在沃克家中。搏斗中，格利克朝他脸上开枪，最后开车把他撞倒。为了掩盖此案，他们把头颅放进一名无辜病人奥马尔·阿卜杜勒·马利克家中，此人最终被判终身监禁。沃克被送往巨山，因为在默克夫“什么都不会浪费”。马里昂坦白自己仍留在公司，是因为只有默克夫能治疗他女儿爱丽丝罕见的血液病——这种病也夺走了他妻子的生命。最后，格利克透露她的目标一直都是马里昂。`],'这是克里斯·沃克的起源。它展示了默克夫在巨山之前的梦境实验，以及最早出现的、类似沃尔莱德的幻象。',['保罗·马里昂','保琳·格利克','克里斯·沃克','Spindletop','克莱莫尔'],'wp-content/uploads/2024/07/OUTLAST_ISSUE1.pdf'],
+ ['第2期 · 泄密','巨山 · 特拉格的起源',[`高管们想知道韦伦·帕克是如何联系上西蒙·皮科克的。案件始于2012年10月4日的一封匿名邮件，揭发巨山的安全漏洞。在地下，杰里米·布莱尔向格利克展示了沃克变成了什么样子。`,`韦伦把他们引向怀孕的IT主管米歇尔·哈斯，她又指认了业务发展主管里克·特拉格。格利克与特拉格共进晚餐，反制了他给自己下药的企图，并发现泄密者正是哈斯：孩子是特拉格的，他一直以解雇相威胁。特拉格用剪刀袭击哈斯，被格利克制服。`,`后来发现哈斯根本没有怀孕。巨山每三名女性中就有一人出现幻孕症状，这是地下室实验的影响。韦伦接替了哈斯的职位，所有女员工被调离，特拉格最终被送进了形态发生引擎。`],'这是《告密者》的直接前传：讲述韦伦如何得到他的职位，以及特拉格如何从高管沦为病人。',['米歇尔·哈斯','里克·特拉格','韦伦·帕克','Jeremy Blaire'],'wp-content/uploads/2024/07/OUTLAST_ISSUE2.pdf'],
+ ['第3期 · Hope','科罗拉多州纳斯罗普 · 比利和他的母亲',[`屠杀之后他们来到巨山：布莱尔已死，录像被删，一个人都不剩——格利克认为这反而方便清理。韦伦开着迈尔斯的吉普车逃走了，而有人在比利·霍普的家乡纳斯罗普附近使用迈尔斯的银行账户。`,`比利的母亲蒂芙尼住在一辆摆满昂贵玻璃小摆件的房车里。与此同时，“两个保罗”以韦伦的名义在网上散布虚假阴谋论，以诋毁他的信誉。沃尔莱德杀死了蒂芙尼暴力的前男友，随后又杀死了默克夫的监视人员。公司调来了能一击摧毁它的罐车。`,`比利的幽灵出现在房车里。格利克揭露蒂芙尼收钱把本来健康的儿子送进了精神病院。比利与她告别，然后杀死了她。罐车开火，所有人都以为它已被摧毁，但沃尔莱德只是换了宿主：最后一格画面是一群蚂蚁。`],'延续了《逃生》和《告密者》的结局，并扩展了比利·霍普的故事。',['Billy Hope','蒂芙尼·霍普','Walrider','蚂蚁'],'wp-content/uploads/2024/07/OUTLAST_ISSUE3.pdf'],
+ ['第4期 · Peacock','博尔德与华盛顿 · 坐标',[`韦伦烧掉了自己在博尔德的房子，带着妻儿逃走。在华盛顿，迈尔斯的公寓里满是同样的蚂蚁，它们袭击了“两个保罗”；一位邻居发誓看到他还活着。`,`马里昂追赶一个戴兜帽的流浪汉：他是西蒙·皮科克，默克夫前员工，六年前泄露了文件后被认定死亡。皮科克知道马里昂女儿的事，逼他从内部提供帮助，因为巨山不过是投进池塘的一颗石子。格利克朝他连开数枪，而身体正在腐烂的皮科克活了下来并逃走。`,`他留下的坐标指向亚利桑那州弗拉格斯塔夫西北的一片沙漠。格利克说那里什么都没有。最后一格画面是一个木制十字架，以及一对带着孕妇的男女。`],'在第一部游戏的文件中被提及的皮科克，把科罗拉多的事件与《逃生2》的舞台圣殿门联系了起来。',['西蒙·皮科克','亚利桑那'],'wp-content/uploads/2024/07/OUTLAST_ISSUE4.pdf'],
+ ['第5期 · Jane Doe','亚利桑那 · 通往《逃生2》的桥梁',[`马里昂收到了坐标，以及一句暗中针对他女儿的威胁，于是前往沙漠。在那里他遇到两名逃离圣殿门的年轻人。搏斗中他杀死了男孩；怀孕的女孩逃走了。一户人家救下了马里昂。`,`格利克在同一家医院找到了那个女孩，她以“无名氏”（Jane Doe）登记。她已经分娩，杏仁核上有与形态发生引擎所造成的相同的对称性损伤，身上还有轮中之轮的纹身——以西结的异象。她在谵妄中念叨着以西结和“爸爸”，随后死去。格利克暗示是她处理掉了她。`,`马里昂回到家时，女儿已经失踪，墙上有一条血写的信息，说他现在为他们工作。男孩的尸体从沙漠中消失，被一个可能是玛尔塔的身影拖走。结尾写着“《逃生II》待续”。`],'这正是将布雷克和琳恩·兰格曼引向苏佩的案件。它证实了默克夫在用圣殿门的人做实验。',['安娜·李 / 无名氏','Temple Gate','爱丽丝·马里昂','Marta'],'wp-content/uploads/2024/07/OUTLAST_ISSUE5.pdf'],
+ ['尾声 · 三位一体','《逃生2》之后的圣殿门',[`圣殿门的布道者毒死了他最后的信徒。爬满蚂蚁的默克夫天线被闪电击中爆炸。七小时后，格利克指挥清理工作：数百具尸体，许多死于氰化物中毒。他们确认了琳恩·兰格曼的尸体，并发现布雷克还活着，处于紧张性木僵状态，口中背诵着《约伯记》。格利克下令将他送往一处为形态发生引擎准备的秘密设施。`,`在另一个地方，皮科克向马里昂解释，沃尔莱德仍然活着，而他自己只是一份草稿。在实验室之外，这个过程需要一种传播媒介，而宗教正是完美的媒介。结尾是一个画十字的手势：韦尼克是圣父，沃尔莱德是圣子，诺斯是圣灵。`],'这是最重要的正史线索：布雷克活了下来，并被默克夫带走。',['布雷克·兰格曼','琳恩','沙利文·诺斯','Peacock'],'wp-content/uploads/2024/07/OUTLAST_EPILOGUE.pdf']
+ ]},
+outlast2:{title:'逃生2（2017）',intro:`摄影师布雷克·兰格曼和他的记者妻子琳恩在亚利桑那沙漠调查一名身份不明的孕妇之死——也就是漫画中的无名氏。他们的直升机在圣殿门附近坠毁，那是一个由末日邪教控制的村庄。`,
+ facts:[['发行','25 abr. 2017'],['主角','布雷克·兰格曼'],['地点','亚利桑那州苏佩'],['教派','Testament of the New Ezekiel'],['领袖','沙利文·诺斯']],
+ parts:[
+ ['坠机','Temple Gate',[`坠机后，布雷克发现飞行员被剥了皮，而琳恩不见了。诺斯的追随者相信末日将至，认为琳恩怀着敌基督。`],'',['布雷克','琳恩']],
+ ['学校','圣杰拉德学校',[`布雷克不断看到他就读的天主教学校的幻象：他的朋友杰西卡·格雷之死，以及卢特米尔克神父的侵害。这些是罪疚、创伤，也可能是信号造成的影响。`],'',['杰西卡·格雷','卢特米尔克']],
+ ['玛尔塔与异端','两个对立的教派',[`诺斯的刽子手玛尔塔手持鹤嘴锄追杀布雷克。敌对教派——瓦尔的异端——也想得到琳恩。布雷克被夹在两者之间。`],'',['Marta','瓦尔']],
+ ['矿井与村庄','莱尔德、尼克·特拉格与风暴',[`布雷克穿过谷仓、矿井和废弃的村庄，遇到了莱尔德和尼克·特拉格。天空变得越来越不可思议。`],'',['莱尔德','尼克·特拉格']],
+ ['分娩','结局',[`布雷克找到了琳恩，她在暴风雨中分娩，临死前说“什么都没有”。这可能是真正的末日，也可能是默克夫天线的作用——它发出的信号能引发集体幻觉。`],'漫画尾声证实那座天线属于默克夫，而布雷克幸存并被抓走。',['默克夫信号塔','结局']]
+ ]},
+trials:{title:'逃生：试炼（2023至今）',intro:`前传，背景设定在1959至1961年的冷战时期。默克夫欺骗或绑架平民——即“试剂”（Reagents）——并把他们带到亚利桑那州的 Sinyala 设施，纳入 Lathe 计划。在那里，他们在搭建的场景中接受“治疗”。完成计划的人会“重生”为潜伏特工，只需一个关键词便会被激活。失败的实验体沦为 Ex-Pops（实验种群），其中最强大、拥有自己领地的则是 Prime Assets。`,
+ facts:[['抢先体验','18 may. 2023'],['1.0 版','5 mar. 2024'],['Switch 2','27 oct. 2026'],['时代','1959-1961'],['地点','亚利桑那州 Sinyala'],['当前赛季','8 · Project Cerberus']],
+ parts:[
+ ['计划','Sinyala、Lathe 与睡眠室',[`亨德里克·乔利埃特·伊斯特曼医生主导这项计划。他的声音讲解每场试炼的规则；据漫画描述，他的脸让人无法记住。试炼间隙，试剂们会回到睡眠室（Sleep Room）。招募档案会抄送洛斯阿拉莫斯和巨山。由克莱德·佩里领导的收藏部负责寻找未来的 Prime Assets。`],'',['伊斯特曼','Lathe 计划','Sinyala']],
+ ['重生：五种结局','古巴、西贡、中国、刚果与巨山',[`完成重生后，试剂作为武器被投放到世界上。结局从五种中随机选出：在电话里听到关键词后，在古巴一家酒店里浑身是血地醒来；在西贡一场会议上引爆汽车炸弹；在中国的一个房间里，伊斯特曼说出关键词，Skinner Man 随即出现；在刚果丛林中，在一名苏联审讯者面前执行处决；以及回到巨山。`],'Skinner Man 和巨山把《试炼》与系列其他作品联系在一起。',['重生','Skinner Man']],
+ ['第8赛季 · Project Cerberus','8 dic. 2026 · actual',[`伊斯特曼退出计划，由 Alice B. Avellanos 接管。新一对 Prime Assets 登场：普雷斯科特·怀特霍恩，“将军”，一位瘫痪的石油大亨；以及克莱德·佩里，“Mongrel”，昔日的默克夫猎头，如今沦为一条追踪犬。Mongrel 会布置使人流血的陷阱，并循着血腥味追踪。`,`新内容：在地堡实验室进行的试炼 Defile the Blood Bag；MK 挑战 Exfiltrate the Prison 和 Escape the Beloved；PvP 模式 HUNT——试剂与冒名者之间的致命捉迷藏，毒气逐渐收缩，两轮各10分钟，首发五张地图；常规疗法（Routine Therapies）回归、豪华目录以及扩展的 Trial Maker。Winter Kills 活动持续至2027年1月19日。`],'两人的起源在 The Murkoff Collections 第8章和第9章中讲述。',['Project Cerberus','怀特霍恩','Mongrel','HUNT','Avellanos']]
+ ]},
+collections:{title:'The Murkoff Collections（漫画，2023-2026）',intro:`共九章，编剧 J.T. Petty，作画 GMB Chomichuk 与 The Black Frog。每一章都是一份默克夫招募档案，讲述一位 Prime Asset 的起源。贯穿始终的线索是克莱德·佩里——收藏部的星探，后来成为历史精炼部主管。第4章和第5章讲述了 Amelia Collier 的起源。`,
+ facts:[['章节','9'],['编剧','J.T. Petty'],['作画','GMB Chomichuk、The Black Frog'],['首章','2023'],['最新','第9章 · 2026年12月']],
+ parts:[
+ ['第1章 · 莱兰·科伊尔警长','1956年档案',[`这是一份 Sinyala 的机密报告。科伊尔是俄克拉何马州布莱克韦尔的警长，童年充满暴力，曾就读军校、加入过三K党，几任妻子都死于“意外”。他曾在太平洋战场服役，被怀疑杀害过战友。他深受同事爱戴，喜欢观看雷暴。`,`默克夫特工以行贿为借口约他到一家酒吧见面。科伊尔识破了骗局，把他打得半死。尽管如此，这名特工仍因其个人魅力推荐他加入 Lathe 计划。誊抄电传时的一个错字暴露了作者：手指被打断的克莱德·佩里。`],'这是游戏中第一位 Prime Asset 科伊尔的起源，也是克莱德·佩里的首次登场。',['莱兰·科伊尔','克莱德·佩里','Lathe 计划'],'wp-content/uploads/2024/07/Outlast_Trials_Chapter_1.pdf'],
+ ['第2章 · 菲莉丝·富特曼','Mother Gooseberry',[`菲莉丝已身陷囹圄，并熬过了足以摧毁其他囚犯的毒物实验。她是费城一位牙医的女儿，小时候会在父亲给病人做手术时用木偶逗他们开心。这催生了一档本地电视节目 The Mother Gooseberry Hour，自1951年开播。父亲死后，节目开始用虐待和麻醉药物对孩子进行调教。警察冲进演播室时，她用一把电钻杀死了两名警员。`,`她有两种人格：与孩童般的菲莉丝交替出现的 Mother Gooseberry，以及“富特曼医生”——她死去的父亲，被做成了一个废铁木偶。佩里推荐她加入 Lathe。`],'这解释了 Mother Gooseberry 的电钻、木偶以及她幼稚而残忍的风格。',['Mother Gooseberry','菲莉丝·富特曼'],'wp-content/uploads/2024/07/Outlast_Trials_Chapter_2.pdf'],
+ ['第3章 · 弗朗哥·“Il Bambino”·巴尔比','1959年档案 · “Lupara”',[`弗朗哥是新奥尔良黑帮老大萨尔瓦托雷·巴尔比的儿子。十岁时，他用父亲的猎枪杀死了一名欠债人，后坐力毁了他的脸。他曾是手持短管霰弹枪（lupara）的杀手。他杀死了继母，被父亲逐出家门，还参与过对古巴的突袭行动，后因罪行被踢出队伍。`,`佩里追踪他到佛罗里达的一家汽车旅馆，发现弗朗哥赤身裸体、满身鲜血地从一具女尸中爬出来，仿佛从她体内诞生。弗朗哥在被捕前重伤了佩里。佩里经过颅骨手术活了下来，从此他的一只眼睛闪着亮蓝色的光。`],'这是弗朗哥·巴尔比（第1赛季，Project Lupara）的起源，也是他“重生婴儿”形象的由来。',['弗朗哥·巴尔比','萨尔瓦托雷·巴尔比','Avellanos'],'wp-content/uploads/2024/07/Outlast_Trials_Chapter_3.pdf'],
+ ['第4章 · 逃跑的试剂','Amelia Collier · 起源',[`一名试剂逃跑了，只知道她叫 Amelia。如今已是历史精炼部主管的佩里，逼迫掌控 Sinyala 人情网络的囚犯多丽丝说出她的姓氏：Collier。多丽丝补充说，她在寻找“她的男人”。`,`根据档案，Amelia 是2427号试剂，1934年生于伊利诺伊州罗克福德。她极其聪明，由一个皮条客抚养长大，有轻微犯罪前科。她有两份入院记录：她是为了寻找伴侣达蒙·格林而自愿进来的。`,`佩里审讯达蒙，录下过程后杀了他，以利用她的痛苦作为诱饵。他的尸体顺着垃圾滑槽落到 Amelia 藏身的垃圾场。她接住了他，并决定摧毁 Sinyala。`],'这是游戏中 Amelia 整条故事线的基础。更多内容见 Amelia Collier 标签页。',['Amelia Collier','达蒙·格林','多丽丝','克莱德·佩里'],'wp-content/uploads/2024/12/TheMurkoffCollections_Book04.pdf'],
+ ['第5章 · 捕鼠人','逃亡与佩里的陨落',[`已成为历史精炼部主管的佩里追捕 Amelia，她正通过垃圾坡道大批放走试剂。他在运输车隧道里追上她，并射中了她的腿。她告诉他，从达蒙被杀的那一刻起，她就决定死在这里；他则承认是自己杀了达蒙。Amelia 启动运输车，把佩里困在下面，随后被警卫抓获。`,`伊斯特曼探望奄奄一息的佩里，告诉他正是自己签署了造成这个缺口的施工令。随后他下令移动运输车，佩里因此死去。一幅肖像标注他的任职时间为1959年至1961年。`,`尾声：Amelia 被公开展示，以儆效尤；一名杀不死的新囚犯 Henrietta Grubbs 出现了，她将成为 Jaeger。`],'与1960年大逃亡、Project Relapse 以及 Jaeger 的登场（第3赛季）相关联。',['Amelia Collier','伊斯特曼','Henrietta Grubbs','Jaeger'],'wp-content/uploads/2026/05/ToT_MurkoffCollections_05.pdf'],
+ ['第6章 · 奥托与阿罗拉','克雷斯双胞胎',[`在 Sinyala 的25号化学站，草村医生向连体双胞胎奥托和阿罗拉道贺，并给他们看一张佩里血淋淋的照片。两人回忆起自己的一生：他们约1899年生于布法罗，因母亲吸入化学蒸气而畸形；他们是化学神童，把克雷斯化学公司打造成了一个帝国。`,`他们侵害并杀害女性，媒体却把罪名归于一个所谓的“布法罗牛头怪”。1929年，父亲给他们下药，想用锯子把他们分开；两人醒来后杀了他。此后他们用金钱收买政治影响力，直到警方破门而入。草村用毒气放倒他们，最后一格画面是 Prime Assets 的植入之门。`],'这是克雷斯兄妹的起源，即第4赛季（Project Diarchy）的双头政治。',['奥托与阿罗拉·克雷斯','草村'],'wp-content/uploads/2025/07/ToT_MurkoffCollections_06.pdf'],
+ ['第7章 · 莉莉娅修女','Liliya Bogomolova',[`1960年，巨山。一名官员想把一位处于紧张性木僵的病人转移到 Sinyala，鲁道夫·韦尼克向他讲述了她的故事。莉莉娅是流亡俄国贵族的女儿，一个神圣的声音引领她回到了俄国。她就是“列宁格勒天使”，藏身于尸体之间猎杀德国人。`,`一名党卫军军官砍掉了她的一只手和舌头。在热那亚，纳粹出逃期间发生了“奇迹”：她重新开口说话，并让人杀了那名军官。此后，被摆成宗教雕像的尸体接连出现。中情局特工乔治·尼科尔斯找到了她，并按她的命令截去了自己的肢体。1952年他将她送进巨山，她在那里的员工中培养了一批侍从。韦尼克批准了转移：他们送去的不是一条死狗，而是一条毒蛇。`],'这是第5赛季（Project Messiah）Prime Asset 的起源，将巨山和韦尼克与 Sinyala 联系起来。',['Liliya Bogomolova','韦尼克','乔治·尼科尔斯'],'wp-content/uploads/2025/12/MurkoffCollections_Chapter7.pdf'],
+ ['第8章 · The Mongrel','克莱德·佩里，由他本人讲述',[`佩里回忆起与伊斯特曼的求职面试。他说他的蓝眼睛来自童年挨的一拳：他故意挑衅母亲那些暴力的情人，让他们打自己，而不是打他的姐妹梅和阿吉。他一个人就是整个收藏部：调查、猎捕“有魅力的怪物”，还要挨打。`,`他死了，而虚无让他觉得美妙。但默克夫认定他“没有资格死去”：他们用带爪的机械臂和一只口套让他复活，并像训狗一样用电击和食物训练他记住试剂们的血。`],'这是第8赛季 Prime Asset Mongrel 的起源。他的结局与第5章相衔接。',['克莱德·佩里','Mongrel','伊斯特曼'],'wp-content/uploads/2026/12/TMC_Issue08_Mongrel_FInal.pdf'],
+ ['第9章 · The General','普雷斯科特·怀特霍恩',[`1961年，Sinyala。年迈、瘫痪、插满管子的怀特霍恩迎来了“爱丽丝”的探访，这位默克夫女士为他朗读他的档案。他曾是天才孤儿、石油大亨、中情局资金的中间人、私人民兵的首领，埋葬了三任妻子和三个孩子。`,`1958年的闪回：佩里引诱怀特霍恩的儿子乔纳森和威廉，利用他们把父亲引出他的庄园。怀特霍恩反复念叨着他的座右铭“TINA”（There Is No Alternative）。佩里杀死了两个儿子，追逐中威廉的尸体撞上了父亲的挡风玻璃，怀特霍恩因此摔断了脊背。`,`回到现在，爱丽丝送给他一份礼物：Mongrel，也就是被改造成狗的佩里本人。`],'这是将军的起源，也解释了为什么 Mongrel 在第8赛季成了他的狗。“爱丽丝”几乎可以肯定就是 Alice B. Avellanos。',['普雷斯科特·怀特霍恩','Mongrel','Alice Avellanos'],'wp-content/uploads/2026/12/OUTLAST_COMICS_MURKOFF_TRIALS_ISSUE9_FINAL-V4.pdf']
+ ]}
+};
+
+const SEASONS=[
+ ['EA','18 may. 2023','抢先体验','科伊尔、Mother Gooseberry'],
+ ['1.0','5 mar. 2024','正式发售','基础计划'],
+ ['T1','16 jul. 2024','Project Lupara · Poison the Medicine','码头 · 弗朗哥·巴尔比'],
+ ['T2','10 dic. 2024','Project Breach · Pleasure the Prosecutor','市中心 · Amelia、Pitcher'],
+ ['T3','22 abr. 2025','Project Relapse · Liquidate the Union','郊区 · Jaeger（Henrietta Grubbs）'],
+ ['T4','15 jul. 2025','Project Diarchy · Kill the Politician','购物中心 · 奥托与阿罗拉·克雷斯'],
+ ['10月','21 oct. 2025','PvP 模式 Invasion','冒名者'],
+ ['T5','9 dic. 2025','Project Messiah · Despoil the Auction','度假村 · Liliya Bogomolova'],
+ ['T6','24 mar. 2026','Project Judas · Silence the Idol','电视演播室'],
+ ['T7','14 jul. 2026','Project Boneyard · Locksock the Warden','监狱农场 · 科伊尔、Biter'],
+ ['T7.1','8 sept. 2026','Chemical Leak（活动）','PvP 停止支持模组'],
+ ['T8','8 dic. 2026','Project Cerberus · Defile the Blood Bag','地堡实验室 · 怀特霍恩与 Mongrel，HUNT 模式']
+];
+const EVENTS=[['Winter Kills 2026','2026年12月8日 – 2027年1月19日 · 进行中'],['Program Geister 2026','20 oct. – 8 dic. 2026'],['Escape The Facility','2026年10月20日 – 12月8日 · 已结束'],['Escape, 1961（Break the Protocol）','Amelia 的结局 · 已于2026年12月8日结束'],['Chemical Leak','8 sept. 2026'],['Blood Drive','14 jul. 2026'],['Prime Time 2026','19 may. 2026'],['Deep Burn','9 sept. 2025'],['Escape, 1960','已于2025年4月22日下线'],['Flashback Therapy','预计2027年1月推出']];
+
+const TIMELINE=[
+ ['Sinyala 之前',[
+ ['c. 1899','奥托与阿罗拉·克雷斯出生','布法罗的连体双胞胎，因父亲的化学品而畸形。','collections'],
+ ['1929','克雷斯兄妹杀死父亲','他企图用锯子把他们分开。','collections'],
+ ['1942','列宁格勒天使','莉莉娅·博戈莫洛娃在围城期间猎杀德国人。','collections'],
+ ['战后','回形针行动','鲁道夫·韦尼克来到美国和巨山。','murkoff'],
+ ['1951','The Mother Gooseberry Hour','菲莉丝·富特曼的电视节目开播。','collections'],
+ ['1952','莉莉娅在巨山','中情局特工乔治·尼科尔斯将她送进精神病院。','collections'],
+ ['1956','科伊尔档案','克莱德·佩里招募这位俄克拉何马警长。','collections'],
+ ['1958','怀特霍恩的陨落','佩里杀死他的儿子们，将摔断脊背的他抓获。','collections']]],
+ ['逃生：试炼（1959-1961）',[
+ ['1959','Sinyala 启动','伊斯特曼主导 Lathe 计划。弗朗哥·巴尔比被招募。','trials'],
+ ['1959-1960','Amelia 自愿加入','她在寻找达蒙·格林。佩里杀死他作为诱饵。','amelia'],
+ ['1960年4月','第一次大逃亡','Amelia 通过垃圾坡道放走试剂。佩里死于运输车之下，Amelia 被公开展示。','amelia'],
+ ['1960','Project Relapse','伊斯特曼暂停重生。科伊尔把 Amelia 锁在睡眠室。莉莉娅从巨山抵达。','trials'],
+ ['1961','1961年大逃亡与 Project Cerberus','Break the Protocol。佩里重生为 Mongrel，Avellanos 把他送给怀特霍恩。','amelia']]],
+ ['现代',[
+ ['1971','巨山关闭','默克夫后来将其作为“慈善”机构重新开放。','outlast'],
+ ['2009','“两个保罗”诞生','格利克和马里昂成为保险风险缓解部的搭档。','account'],
+ ['约2012年','Spindletop 谋杀案','克里斯·沃克被送进巨山。','account'],
+ ['4 oct. 2012','第一封举报邮件','米歇尔·哈斯；特拉格进入形态发生引擎。','account'],
+ ['2013','告密者与逃生','韦伦和迈尔斯在巨山。迈尔斯成为沃尔莱德的宿主。','outlast'],
+ ['2013','Hope 与 Peacock','沃尔莱德杀死蒂芙尼·霍普，转移到蚂蚁身上。皮科克现身。','account'],
+ ['之后','无名氏','她逃离圣殿门，死于医院。','account'],
+ ['之后','Outlast 2','布雷克和琳恩在圣殿门。','outlast2'],
+ ['《逃生2》结局','漫画尾声','圣殿门集体自杀。默克夫抓获布雷克。','account']]]
+];
+
+const CONCEPTS=[
+ ['默克夫公司','Spindletop、巨山、Sinyala 以及圣殿门天线背后的企业集团。自战后起便与中情局合作。'],
+ ['Lathe 计划','Sinyala 计划的内部名称。其档案会抄送洛斯阿拉莫斯和巨山。'],
+ ['收藏部','寻找并招募未来的 Prime Assets。多年来这个部门只有克莱德·佩里一人。'],
+ ['历史精炼部','负责删除或篡改一切从 Sinyala 泄露出去的信息的部门。1959年至1961年由佩里领导。'],
+ ['保险风险缓解部','2000年代和2010年代负责清理事故、不让其给默克夫造成损失的部门。保罗·马里昂和保琳·格利克在此工作。'],
+ ['重生与潜伏特工','完成计划的试剂会变成武器，只需一个关键词便会被激活。'],
+ ['Walrider 计划','一个与宿主心智相连的纳米机器实体：先是比利·霍普，然后是迈尔斯·阿普舍尔，再后来是一群蚂蚁。'],
+ ['形态发生引擎','诱导清醒梦和创伤的机器。它会在杏仁核上留下对称性损伤，与无名氏身上的一模一样。'],
+ ['Spindletop','通过“以慈善促研究”计划收购的德克萨斯诊所。对退伍军人实施梦境疗法。'],
+ ['圣殿门天线','设在诺斯教派旁的默克夫发射器。皮科克坚称宗教是传播这一过程的最佳媒介。'],
+ ['西蒙·皮科克','曾经的泄密员工，一具正在腐烂的躯体，自称是沃尔莱德的“草稿”。他提出了三位一体：韦尼克、沃尔莱德和诺斯。'],
+ ['历史根源','该系列灵感来自真实的冷战计划，如 MKUltra 和回形针行动。默克夫和 Sinyala 是虚构的。']
+];
+
+/* Ficha: [nombre, alias/rol, saga, [[campo,valor]...], [[paso,texto]...]] */
+const CHARS=[
+ /* ---------- THE OUTLAST TRIALS ---------- */
+ ['亨德里克·乔利埃特·伊斯特曼','Lathe 计划主管','Trials',[['职务','Sinyala 计划主管'],['时代','1959-1961'],['特征','没人能记住他的脸'],['登场','整个《试炼》 · Collections 第4、5、8章'],['状态','已离开计划（第8赛季）']],[
+  ['设计者','他在睡眠室主持 Sinyala 的各项疗法。每场试炼开始时由他的声音讲解规则，并由他决定哪些试剂作为潜伏特工“重生”。'],
+  ['佩里的上司','他雇用了克莱德·佩里。佩里形容他是一个危险的伪君子，是“世界上一个具有攻击性的空洞”，只要移开视线就会忘记他的脸。'],
+  ['1960年的缺口','他签署的施工令打开了 Amelia 逃出的缺口。佩里被困在运输车下时，他向佩里揭露了这一点，并下令移动运输车，害死了他。许多粉丝认为他是故意引发这次逃亡的。'],
+  ['Relapse','逃亡之后，他暂停了重生，并启动 Project Relapse，让试剂们更加依赖治疗。'],
+  ['Project Cerberus','在第8赛季他离开了计划，由 Alice B. Avellanos 接管。Red Barrels 尚未透露他是否会回归。']]],
+ ['Alice B. Avellanos','默克夫高管','Trials',[['职务','试剂负责人（第8赛季）'],['时代','1959-1961'],['登场','Collections 第3章（可能）与第9章 · 第8赛季'],['状态','主持计划']],[
+  ['幕后','在第3章中，佩里把电传发给 Sinyala 一位名叫“A. Bradley Avellanos”的人。尚未证实这是否是同一个人。'],
+  ['礼物','1961年，一位名叫爱丽丝的默克夫女士拜访将军，为他朗读档案，并把 Mongrel——那个毁了他一生的佩里本人——作为礼物送给他。'],
+  ['掌权','在 Project Cerberus 中，她取代伊斯特曼负责试剂。']]],
+ ['克莱德·佩里','“Mongrel”','Trials',[['职务','收藏部；后任历史精炼部主管（1959-1961）'],['特征','左眼因一次殴打而变蓝'],['家人','姐妹梅和阿吉'],['登场','Collections 第1-9章 · 第8赛季 Prime Asset'],['状态','被改造为追踪犬']],[
+  ['童年','母亲的情人们都很暴力，他是家中排行居中的孩子。他故意挑衅那些人，让他们打自己而不是打他的姐妹；其中一拳戴着图章戒指，改变了他眼睛的颜色。'],
+  ['猎人','他一个人就是整个收藏部：研究并招募了科伊尔、富特曼、巴尔比、克雷斯兄妹和怀特霍恩，每次都落得更多骨头断裂。'],
+  ['捕鼠人','已成为历史精炼部主管的他杀死达蒙·格林以引诱 Amelia。她把他困在运输车下，伊斯特曼则了结了他。'],
+  ['没有资格死去','默克夫用爪臂和口套让他复活，并用电击训练他记住试剂们的血。他被送给了怀特霍恩——那个被他杀死儿子的人。'],
+  ['游戏中','他作为 Project Cerberus 的 Prime Asset 登场：布置使人流血的陷阱，并循着血腥味追踪。']]],
+ ['Amelia Collier','2427号试剂 · 抵抗运动领袖','Trials',[['出生','1934年6月3日，罗克福德（伊利诺伊州）'],['伴侣','达蒙·格林'],['配音','Caroline Dhavernas'],['登场','Collections 第4-5章 · 第2、3赛季，1960年与1961年大逃亡'],['状态','1961年之后未经证实']],[
+  ['起源','她由一个皮条客抚养长大，极其聪明，有轻微犯罪前科。她自愿进入默克夫，只为找到达蒙。'],
+  ['复仇','佩里杀死了达蒙，她决定摧毁 Sinyala。1960年她发动了一场大规模逃亡，随后被公开展示以儆效尤。'],
+  ['抵抗','她在 Project Breach 中引导试剂。科伊尔在 Relapse 中再次将她锁住。她的故事线以 Escape, 1961 告终。完整故事见 Amelia Collier 标签页。']]],
+ ['达蒙·格林','Amelia 的伴侣','Trials',[['入院','默克夫疗法的志愿者'],['登场','Collections 第4-5章'],['状态','已死亡']],[
+  ['志愿者','他报名参加了默克夫的慈善“治疗”，最终来到 Sinyala，被关在与 Amelia 不同的病区。'],
+  ['诱饵','佩里审讯他，录下他的声音，然后杀了他作为诱饵。他的尸体顺着运输车来到 Amelia 藏身之处。']]],
+ ['莱兰·科伊尔','警长 · Prime Asset','Trials',[['起源','俄克拉何马州布莱克韦尔'],['招募','1956年档案'],['武器','电击警棍'],['登场','自2022年封闭测试起 · Collections 第1章 · 第7赛季'],['状态','活跃']],[
+  ['警察','深受同事爱戴的警长，童年充满暴力，加入过三K党，参加过太平洋战争，几任妻子都死于“意外”。他痴迷地观看雷暴。'],
+  ['招募','他识破了佩里的诱饵并把他痛打一顿。尽管如此，佩里仍因其个人魅力推荐他加入 Lathe。'],
+  ['在 Sinyala','他是试炼中的第一位 Prime Asset。在 Relapse 中再次抓住了 Amelia，并在 Project Boneyard（第7赛季）中随监狱农场和 Biter 一同回归。']]],
+ ['菲莉丝·富特曼','“Mother Gooseberry”','Trials',[['起源','费城，牙医之女'],['武器','牙科电钻'],['人格','Mother Gooseberry 与木偶富特曼医生'],['登场','2023年抢先体验 · Collections 第2章'],['状态','活跃']],[
+  ['诊所','小时候，她会在父亲给病人做手术时用木偶逗他们开心。'],
+  ['电视','她的儿童节目自1951年开播，父亲死后开始用虐待和麻醉药物调教孩子。警察闯入时，她用电钻杀死了两名警员。'],
+  ['Prime Asset','身为囚犯的她对足以摧毁其他囚犯的毒物免疫，佩里推荐她加入 Lathe。']]],
+ ['弗朗哥·巴尔比','“Il Bambino” · “Lupara”','Trials',[['起源','新奥尔良，黑帮老大萨尔瓦托雷·巴尔比之子'],['武器','短管霰弹枪（lupara）'],['招募','1959'],['登场','Collections 第3章 · 第1赛季 Project Lupara'],['状态','活跃']],[
+  ['面容','十岁时，他用父亲的猎枪杀死了一名欠债人，后坐力毁了他的脸。'],
+  ['杀手','他杀死了继母，被逐出家门，参与了对古巴的突袭，后因罪行被踢出队伍。'],
+  ['重生者','佩里在佛罗里达一家汽车旅馆发现他正从一具尸体中爬出来。佩里抓住了他，但自己的颅骨和腿都需要重建。']]],
+ ['Henrietta Grubbs','“Jaeger”','Trials',[['类型','特殊 Ex-Pop'],['特征','杀不死'],['登场','Collections 第5章尾声 · 第3赛季 Project Relapse · HUNT'],['状态','活跃']],[
+  ['囚犯','第5章末尾出现了一名被锁住的女人，他们杀不死她，并承诺要“改良”她。'],
+  ['游戏中','她随 Project Relapse 登场，成为试炼中的猎手，也出现在 HUNT 模式中。']]],
+ ['奥托与阿罗拉·克雷斯','连体双胞胎','Trials',[['出生','约1899年，布法罗'],['公司','克雷斯化学公司'],['招募','被捕之后；由草村医生植入'],['登场','Collections 第6章 · 第4赛季 Project Diarchy'],['状态','活跃']],[
+  ['生于毒物','母亲吸入了父亲的化学蒸气，导致他们畸形。他们是化学神童。'],
+  ['布法罗牛头怪','他们靠战争让克雷斯化学公司发家致富，同时杀害女性。1929年，他们杀死了企图用锯子将他们分开的父亲。'],
+  ['植入','多年收买政客之后，他们被警方逮捕。在 Sinyala，草村用毒气放倒他们，把他们变成了 Prime Asset。']]],
+ ['Liliya Bogomolova','“莉莉娅修女”','Trials',[['起源','流亡的俄国贵族'],['绰号','列宁格勒天使，“神所爱者”'],['转移','1960年从巨山转往 Sinyala'],['登场','Collections 第7章 · 第5赛季 Project Messiah'],['状态','活跃']],[
+  ['声音','一个神圣的声音引领她回到俄国。在列宁格勒围城期间，她藏身于尸体之间猎杀德国人。'],
+  ['残害','一名党卫军军官砍掉了她的一只手和舌头。在热那亚，她重新开口说话，并让人杀了他。'],
+  ['毒蛇','她说服一名中情局特工截去自己的肢体，他于1952年把她送进巨山。她在那里的员工中培养侍从，直到韦尼克将她送往 Sinyala。']]],
+ ['普雷斯科特·怀特霍恩','“将军”','Trials',[['起源','天才孤儿与石油大亨'],['特征','瘫痪；反复念叨座右铭“TINA”'],['招募','1958年，圣路易斯奥比斯波'],['登场','Collections 第9章 · 第8赛季 Project Cerberus'],['状态','Prime Asset']],[
+  ['帝国','中情局资金的中间人，私人民兵的首领。埋葬了三任妻子和三个孩子。'],
+  ['陨落','佩里利用他的儿子乔纳森和威廉把他引出来，然后杀死了他们。追逐中，怀特霍恩摔断了脊背。'],
+  ['他的狗','1961年，爱丽丝把 Mongrel 送给了他。在第8赛季，两人组成了一对 Prime Assets。']]],
+ ['草村医生','默克夫化学家','Trials',[['职位','Sinyala 25号化学站'],['登场','Collections 第6章']],[
+  ['主管','他指导克雷斯兄妹的化学工作，并告诉他们佩里遭殃的消息。'],
+  ['植入','他用毒气放倒他们，并把他们带到 Prime Assets 的植入之门。']]],
+ ['多丽丝','Sinyala 的幕后操纵者','Trials',[['身份','资深囚犯'],['登场','Collections 第4章']],[
+  ['人脉网','她掌控着整个设施里的人情、贿赂和勒索。'],
+  ['名字','她被佩里吓坏了，说出了 Amelia 的姓氏，并告诉他 Amelia 在寻找“她的男人”。']]],
+ ['乔治·尼科尔斯','中情局特工','Trials',[['时代','1940和1950年代'],['登场','Collections 第7章']],[
+  ['线索','他追查欧洲重建中失踪的资金，找到了莉莉娅。'],
+  ['信徒','他按她的命令截去了一条胳膊和一条腿，并于1952年把她送进巨山。']]],
+ ['特殊 Ex-Pops','Pitcher、Biter 等','Trials',[['类型','出现在许多试炼中的敌人'],['登场','第2赛季（Pitcher），第7赛季（Biter）']],[
+  ['实验种群','他们是失败的试剂，被默克夫重新编程为猎手。Pitcher 投掷燃烧瓶，Biter 则在 Project Boneyard 中登场，与科伊尔一起维持秩序。']]],
+ /* ---------- OUTLAST Y WHISTLEBLOWER ---------- */
+ ['迈尔斯·阿普舍尔','记者','Outlast',[['职业','独立记者'],['登场','逃生 · Account 第3-4期'],['状态','沃尔莱德的宿主；之后下落不明']],[
+  ['线报','收到韦伦的邮件后，他带着摄像机进入巨山。'],
+  ['代价','他被特拉格剪掉两根手指，最终抵达实验室。'],
+  ['宿主','他杀死比利，被乱枪射杀，沃尔莱德进入了他的体内。默克夫认定他已被“清除”，但一位邻居坚称后来还见过他。']]],
+ ['韦伦·帕克','告密的IT技术员','Outlast',[['职位','在巨山接替米歇尔·哈斯的职位'],['家人','丽莎和两个孩子'],['登场','告密者 · Account 第2-4期'],['状态','存活，在逃']],[
+  ['职位','哈斯泄密后，他接任了她的职位。'],
+  ['举报','他写信给迈尔斯，被送进形态发生引擎，并在整个DLC中幸存下来。'],
+  ['逃亡','他把证据上传到网上。默克夫用虚假的阴谋论败坏他的名声，他烧掉自己的房子，带着家人逃走。']]],
+ ['克里斯·沃克','“Strongfat”','Outlast',[['过去','宪兵；Spindletop 警卫'],['登场','逃生 · 告密者 · Account 第1-2期'],['状态','被沃尔莱德杀死']],[
+  ['帽盒','他秘密录下 Spindletop 的治疗过程，并将退伍军人斩首。'],
+  ['巨人','默克夫把他送进巨山，把他变成了一个庞然大物。'],
+  ['结局','他在整个精神病院里追杀迈尔斯，直到被沃尔莱德撕成碎片。']]],
+ ['马丁·阿尔欣博神父','“神父”','Outlast',[['角色','在精神病院内领导一个教派的病人'],['状态','已自尽']],[
+  ['使徒','他把迈尔斯视为精神病院“奇迹”的见证者，并以自己的方式引导他。'],
+  ['献祭','他把实验室的钥匙交给迈尔斯，然后在礼拜堂里自尽。']]],
+ ['理查德·“里克”·特拉格','“医生”','Outlast',[['过去','默克夫业务发展主管'],['登场','逃生 · 告密者 · Account 第2期'],['状态','已死亡']],[
+  ['高管','他有可卡因瘾，滥用职权，削减了精神病院的安保。'],
+  ['病人','他用剪刀袭击米歇尔·哈斯，被默克夫送进形态发生引擎。'],
+  ['外科医生','他残害迈尔斯，最终被电梯压死。']]],
+ ['鲁道夫·韦尼克','沃尔莱德之父','Outlast',[['起源','通过回形针行动带来的德国科学家'],['登场','逃生 · Collections 第7章 · Account 尾声'],['状态','已死亡']],[
+  ['回形针','战后他来到美国，主导巨山的研究。'],
+  ['1960','他批准将莉莉娅转往 Sinyala。'],
+  ['2013','他要求迈尔斯杀死比利，随后命人将迈尔斯乱枪射杀。皮科克将他视为三位一体中的“圣父”。']]],
+ ['Billy Hope','第一位宿主','Outlast',[['起源','科罗拉多州纳斯罗普'],['母亲','蒂芙尼·霍普'],['状态','“死了两次”']],[
+  ['被出卖','他的母亲收钱把健康的他送进了精神病院。'],
+  ['水槽','他是唯一完成治疗的病人，也是沃尔莱德的宿主。迈尔斯切断了他的生命维持。'],
+  ['告别','他的幽灵回到母亲的房车里，杀死了她。']]],
+ ['沃尔莱德','纳米机器实体','Outlast',[['本质','由宿主心智控制的群体'],['宿主','比利·霍普、迈尔斯·阿普舍尔、一群蚂蚁'],['状态','活跃']],[
+  ['计划','按皮科克的说法，它是默克夫的“杰作”。'],
+  ['追猎','默克夫试图用特制的卡车摧毁它，但它只是换了宿主，转移到了蚂蚁身上，而这些蚂蚁又出现在圣殿门的天线上。']]],
+ ['双胞胎','巨山的病人','Outlast',[['登场','Outlast'],['状态','不明']],[
+  ['屠夫','两个巨大的病人，心平气和地讨论着如何把迈尔斯开膛破肚，并在精神病院里追杀他。']]],
+ ['埃迪·格鲁斯金','“新郎”','Outlast',[['登场','告密者'],['状态','已死亡']],[
+  ['新娘','他肢解其他男人，想把他们变成自己理想中的新娘。'],
+  ['结局','韦伦逃脱了，格鲁斯金则死于自己的机关。']]],
+ ['弗兰克·马内拉','食人魔','Outlast',[['登场','告密者'],['武器','骨锯'],['状态','不明']],[
+  ['厨房','他在厨房和娱乐区追杀韦伦。']]],
+ ['Jeremy Blaire','默克夫副总裁','Outlast',[['职务','全球项目开发'],['登场','告密者 · Account 第2期'],['状态','被沃尔莱德杀死']],[
+  ['推动者','慈善研究计划和 Walrider 计划的发起人。'],
+  ['清理','他把韦伦送进形态发生引擎，并试图销毁证据。'],
+  ['结局','以迈尔斯为宿主的沃尔莱德将他撕成碎片。']]],
+ /* ---------- THE MURKOFF ACCOUNT ---------- */
+ ['保罗·马里昂','保险风险缓解部','Account',[['职业','生于辛辛那提的律师'],['家人','女儿爱丽丝；妻子乔安妮（已故）'],['状态','被FBI羁押，一只眼睛被毁']],[
+  ['人质','他留在默克夫，因为只有这家公司能治疗他女儿的病。'],
+  ['清理','他与格利克一起掩盖了 Spindletop、巨山以及霍普家的事件。'],
+  ['陨落','皮科克把他拖到亚利桑那，他的女儿被绑架，最终他向FBI自首。']]],
+ ['保琳·格利克','保险风险缓解部','Account',[['级别','Alpha Gray 权限'],['特征','冷酷无情'],['状态','仍在默克夫任职']],[
+  ['搭档','她的目标一直是监视马里昂。'],
+  ['无名氏','她暗示是自己处理掉了那个从圣殿门逃出来的女孩。'],
+  ['最后的清理','她指挥了圣殿门的收尸工作，以及对布雷克的抓捕。']]],
+ ['西蒙·皮科克','“草稿”','Account',[['过去','默克夫员工兼泄密者'],['特征','正在腐烂的躯体'],['状态','不明']],[
+  ['泄密者','六年前泄露文件后失踪。'],
+  ['操纵者','他操纵马里昂，并把圣殿门的坐标交给他。'],
+  ['三位一体','他把宗教解释为传染的媒介：韦尼克、沃尔莱德和诺斯。']]],
+ ['爱丽丝·马里昂','保罗的女儿','Account',[['年龄','15岁'],['健康','罕见血液病'],['状态','失踪']],[
+  ['筹码','她在默克夫接受的治疗把父亲拴在了公司。'],
+  ['绑架','她在第5期末尾失踪，只留下一条用血写的信息。']]],
+ ['米歇尔·哈斯','IT主管','Account',[['登场','Account 第2期'],['状态','已调离']],[
+  ['第一次举报','她写了2012年那封关于精神病院安全问题的邮件。'],
+  ['幻孕','她的怀孕原来是心因性的，是实验造成的影响。']]],
+ ['蒂芙尼·霍普','比利的母亲','Account',[['住所','纳斯罗普的一辆房车'],['状态','已死亡']],[
+  ['出卖','她收钱把儿子送进精神病院，然后把钱花在了玻璃小摆件上。'],
+  ['探访','比利的幽灵与她告别，然后杀死了她。']]],
+ ['克莱莫尔医生','Spindletop 主任','Account',[['登场','Account 第1期'],['状态','遭谋杀']],[
+  ['疗法','他用催眠和梦境治疗退伍军人，并谈论阿普卡卢。'],
+  ['结局','沃克杀死了他。']]],
+ ['奥马尔·阿卜杜勒·马利克','替罪羊','Account',[['登场','Account 第1期'],['状态','终身监禁']],[
+  ['无辜','退伍军人，Spindletop 的病人，因沃克的罪行被定罪。']]],
+ /* ---------- OUTLAST 2 ---------- */
+ ['布雷克·兰格曼','摄影师','Outlast 2',[['妻子','琳恩'],['登场','逃生2 · Account 尾声'],['状态','存活，落入默克夫之手']],[
+  ['坠机','他在圣殿门四处寻找琳恩。'],
+  ['幻象','他重历了杰西卡·格雷在圣杰拉德学校的死亡。'],
+  ['幸存者','默克夫发现他处于紧张性木僵状态，把他带到一处配有形态发生引擎的设施。']]],
+ ['琳恩·兰格曼','记者','Outlast 2',[['登场','Outlast 2'],['状态','已死亡']],[
+  ['调查','她追查无名氏的下落，前往苏佩。'],
+  ['分娩','教派认为她是敌基督之母。她分娩后死去，临终时说“什么都没有”。']]],
+ ['沙利文·诺斯','圣殿门的先知','Outlast 2',[['教派','Testament of the New Ezekiel'],['状态','已死亡']],[
+  ['福音','他宣扬世界末日，追捕“敌基督”。'],
+  ['结局','他毒死了自己的信徒。皮科克将他视为三位一体中的“圣灵”。']]],
+ ['安娜·李','“无名氏”','Outlast 2',[['特征','轮中之轮纹身'],['登场','Account 第5期 · 逃生2'],['状态','已死亡']],[
+  ['逃亡','她怀着身孕逃离圣殿门，在一家医院分娩。'],
+  ['证据','她身上有形态发生引擎造成的损伤，在格利克的监视下死去。她的案子把兰格曼夫妇引到了亚利桑那。']]],
+ ['Marta','刽子手','Outlast 2',[['武器','鹤嘴锄'],['阵营','诺斯']],[
+  ['女猎手','她在圣殿门追杀布雷克。在漫画中，一个与她相像的身影拖走了逃亡男孩的尸体。']]],
+ ['瓦尔','异端领袖','Outlast 2',[['阵营','异端']],[
+  ['对手','她领导着与诺斯为敌的教派，同样想得到琳恩。']]],
+ ['莱尔德','圣殿门居民','Outlast 2',[['登场','Outlast 2']],[
+  ['途中','布雷克在村中逃亡时与他相遇。']]],
+ ['尼克·特拉格','圣殿门居民','Outlast 2',[['登场','Outlast 2']],[
+  ['途中','布雷克遇到的又一个山谷中的受害者兼刽子手。']]],
+ ['杰西卡·格雷','童年好友','Outlast 2',[['地点','圣杰拉德学校'],['状态','已故（过去）']],[
+  ['回忆','她的死与卢特米尔克的侵害交织在一起，在幻象中纠缠着布雷克。']]],
+ ['卢特米尔克神父','神父','Outlast 2',[['地点','圣杰拉德学校']],[
+  ['恶魔','出现在布雷克记忆中、处于他罪疚核心的施暴者。']]]
+];
+
+const THEORIES=[
+ ['《逃生2》是超自然的吗？','漫画尾声强化了默克夫的解释：天线、无名氏身上形态发生引擎造成的损伤，以及作为传染媒介的宗教。尽管如此，Red Barrels 从未完全否定超自然的解读。','半官方'],
+ ['沃尔莱德后来怎样了？','它从比利转移到迈尔斯，之后又转移到一群蚂蚁身上，而蚂蚁再次出现在迈尔斯的公寓和圣殿门的天线上。社区认为，下一个重大威胁将由此而来。','官方 / 推测'],
+ ['落入默克夫之手的布雷克','尾声证实他活了下来，并被带到一处配有形态发生引擎的设施。很多人认为他会在下一部《逃生》中回归。','官方 + 推测'],
+ ['“爱丽丝”是谁？','在第9章中，一位默克夫女士名叫爱丽丝，而在第8赛季 Alice B. Avellanos 接管了计划。几乎所有粉丝都认为她们是同一个人。第3章中还出现了一个叫“A. Bradley Avellanos”的人。','极有可能'],
+ ['伊斯特曼故意放走了 Amelia','第5章显示，伊斯特曼签署了造成缺口的施工令。许多人认为他引发这次逃亡是为了给 Project Relapse 找借口。','有证据支持的理论'],
+ ['潜伏特工与真实历史','古巴、西贡和刚果的结局把重生后的试剂置于1960年代的真实冲突之中。社区将其与 MKUltra 联系在一起。','解读'],
+ ['皮科克的三位一体','韦尼克、沃尔莱德和诺斯分别对应圣父、圣子和圣灵。这被解读为默克夫第三阶段的计划：利用信仰进行大规模传染。','漫画正史'],
+ ['下一部《逃生》','Red Barrels 表示新的《逃生》正在开发中，尚无发售日期和剧情信息。《试炼》仍在持续推出新赛季。','未经证实']
+];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let read={};try{read=JSON.parse(localStorage.getItem('outlast-read')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('outlast-read',JSON.stringify(read))}catch(e){}};
+let q='',grp='all';
+const hl=s=>{s=esc(s);if(!q)return s;const r=new RegExp('('+esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');return s.replace(r,'<mark>$1</mark>')};
+const match=(...a)=>!q||a.flat(3).join(' ').toLowerCase().includes(q.toLowerCase());
+const empty='<p class="empty">本分区中没有与搜索匹配的内容。</p>';
+
+function partsHTML(key,g){
+ return g.parts.map((p,i)=>{const id=key+'-'+i;if(!match(p))return '';
+  const [t,s,ps,cx,tags,pdf]=p;
+  return `<details class="part" data-read="${!!read[id]}" ${q?'open':''}><summary><span class="num">${String(i+1).padStart(2,'0')}</span><span class="st"><h3>${hl(t)}</h3><small>${hl(s)}</small></span><label class="chk" onclick="event.stopPropagation()"><input type="checkbox" data-id="${id}" ${read[id]?'checked':''} aria-label="Marcar ${esc(t)} como leída">已读</label></summary><div class="body">${ps.map(x=>`<p>${hl(x)}</p>`).join('')}${cx?`<p class="cx">${hl(cx)}</p>`:''}${(tags||[]).map(x=>`<span class="tag">${hl(x)}</span>`).join('')}${pdf?`<br>${LOCAL?`<button type="button" class="pdf" data-pdf="${RB+pdf}" data-t="${esc(t)}">在此阅读完整漫画</button>`:''}<a class="pdf" href="${RB+pdf}" target="_blank" rel="noopener">或在官方网站打开（英文）→</a>`:''}</div></details>`}).join('');
+}
+function gameView(key){
+ const g=GAMES[key];let pre='',extra='';
+ if(key==='trials'){
+  pre=`<h3 class="sec">赛季与更新</h3><div class="seasons"><div class="h"><span>#</span><span>内容</span><span>日期</span><span>地图 · Prime Asset</span></div>${SEASONS.filter(s=>match(s)).map(s=>`<div><b>${s[0]}</b><span>${hl(s[2])}</span><span>${s[1]}</span><span>${hl(s[3])}</span></div>`).join('')}</div>
+  <h3 class="sec">活动</h3><div class="grid">${EVENTS.filter(e=>match(e)).map(e=>`<div class="card"><h3>${hl(e[0])}</h3><p>${hl(e[1])}</p></div>`).join('')}</div>
+  <p class="note">Pitcher、Biter 和 Jaeger 是出现在许多试炼中的特殊 Ex-Pops。部分试炼和地图的名称仅见于粉丝维基。</p><h3 class="sec">分段剧情</h3>`;
+  extra=`<p class="note">Prime Assets 的完整档案见“漫画：Murkoff Collections”。Amelia 有自己的专属标签页。</p>`;
+ }
+ if(key==='account'||key==='collections')extra=`<p class="note">本档案根据官方 PDF 撰写的摘要，并非对白翻译。英文原版可在此免费阅读： <a href="${RB}comic-books/" target="_blank" rel="noopener">redbarrelsgames.com/comic-books</a>.</p>`;
+ return `<div class="lead"><div><h2>${esc(g.title)}</h2><p>${hl(g.intro)}</p></div><div class="facts">${g.facts.map(f=>`<div><span>${f[0]}</span><b>${f[1]}</b></div>`).join('')}</div></div>${pre}${partsHTML(key,g)||empty}${extra}`;
+}
+function ameliaView(){
+ const steps=[
+  ['1934 · 伊利诺伊州罗克福德','Amelia 出生。她的母亲很早就失踪了，她由一个皮条客抚养长大，那人在她13岁时死于一场可疑的事故。她有诈骗和偷车的前科。她才华出众：在斯特鲁普测试中取得了超出量表的成绩。'],
+  ['自愿进入','她的伴侣达蒙·格林自愿参加默克夫的“治疗”后失踪。Amelia 来到慈善中心打听他的下落，离开后三天又作为志愿者回来。就这样，她以2427号试剂的身份来到了 Sinyala。'],
+  ['达蒙之死','历史精炼部主管克莱德·佩里在她已经藏起来时搜寻她。他审讯达蒙，录下过程，然后杀了他。达蒙的尸体顺着垃圾运输车来到 Amelia 所在之处。她决定摧毁 Sinyala。'],
+  ['1960年大逃亡','1960年4月，她通过垃圾坡道放走了许多试剂。佩里打伤了她，但她启动运输车，把他压在下面。她被抓获后被公开展示以儆效尤。在游戏中，这对应已下线的试炼 Escape, 1960。'],
+  ['Project Breach · 第2赛季','2024年12月，Amelia 从内部联系试剂们，在试炼中留下信息和线索，并组织了一次借助运尸列车的逃亡。默克夫的回应是在试炼中布满摄像头。她由 Caroline Dhavernas 配音。'],
+  ['Project Relapse · 第3赛季','伊斯特曼暂停重生，启动 Relapse，让试剂们更加依赖治疗。科伊尔再次抓住 Amelia，把她锁在睡眠室。'],
+  ['1961年大逃亡 · Break the Protocol','这是她故事线的结局。在消毒区会出现一个符号；装卸码头上电视显示该符号的那辆卡车通向好结局。选错卡车或时间耗尽，就会被科伊尔拖回去。该试炼已于2026年12月8日关闭。'],
+  ['如今','随着 Project Cerberus 推出，伊斯特曼退居幕后，Avellanos 接管了控制权。Red Barrels 尚未证实 Amelia 在1961年之后的下落。漫画第6至9章没有提到她。']
+ ].filter(s=>match(s));
+ return `<div class="lead"><div><h2>Amelia Collier</h2><p>她是唯一真正与 Lathe 计划正面对抗的人。她并非想要逃跑：她因爱而进入 Sinyala，并为摧毁它而留下。她的故事分布在 The Murkoff Collections 第4、5章以及游戏第2、3赛季中，最终在试炼 Escape, 1961 中落幕。</p></div>
+ <div class="doc"><h3>档案 · 2427号试剂</h3><dl><dt>姓名</dt><dd>Amelia Collier</dd><dt>出生</dt><dd>1934年6月3日，罗克福德（伊利诺伊州）</dd><dt>体格</dt><dd>1.60米 · 约58公斤</dd><dt>入院</dt><dd>自愿，有两份记录</dd><dt>关系</dt><dd>达蒙·格林（已死亡）</dd><dt>状态</dt><dd>1961年之后未经证实</dd></dl></div></div>
+ <div class="steps">${steps.map(s=>`<div><b>${hl(s[0])}</b>${hl(s[1])}</div>`).join('')||empty}</div>
+ <p class="note">资料来源：The Murkoff Collections 第4、5章（官方 PDF）、Red Barrels 的更新说明，以及关于逃亡结局的粉丝维基 theoutlasttrials.org。Amelia 的命运仍未揭晓。</p>`;
+}
+/* ---------- MAPAS (esquemas propios, no planos del juego) ---------- */
+const MAPS={
+ mm:{t:'巨山精神病院',sub:'逃生与告密者 · 科罗拉多，2013',nodes:[
+  ['entrada','入口与大门',90,60,'迈尔斯带着摄像机开车来到这里。正门被封锁，于是他爬上行政楼的一扇窗户进入。','outlast'],
+  ['admin','行政楼与图书馆',330,60,'《逃生》从这里开始：遭屠杀的警卫、被刺穿的士兵，以及与克里斯·沃克和马丁神父的初次相遇。《告密者》也在这里结束：沃尔莱德撕碎了杰里米·布莱尔，韦伦带着证据逃脱。','whistleblower'],
+  ['prision','监狱区',570,60,'牢门大开，病人四处游荡。迈尔斯必须穿过这里为大楼恢复供电，双胞胎也在此出现。','outlast'],
+  ['sotano','地下室与发电机',690,200,'在漆黑的地下室里，迈尔斯一边被追杀一边重启发电机。','outlast'],
+  ['masc','男子病区',570,330,'被水淹没、燃起大火。这里是理查德·特拉格的地盘，他剪掉了迈尔斯两根手指，随后被电梯压死。','outlast'],
+  ['patio','庭院与宿舍',330,330,'室外区域连接着各个楼区。这里的文件讲述了精神病院自1971年关闭以来的历史。','outlast'],
+  ['fem','女子区',90,330,'另一处过道区域。漫画中提到，每三名女员工中就有一人因实验而出现幻孕。','account'],
+  ['capilla','马丁神父的礼拜堂',90,200,'马丁把电梯钥匙交给迈尔斯，然后自尽。','outlast'],
+  ['lab','地下实验室',330,460,'Walrider 计划的核心：形态发生引擎、比利·霍普的水槽以及韦尼克。迈尔斯在这里成为沃尔莱德的新宿主。','outlast'],
+  ['cocinas','厨房与娱乐区',570,460,'食人魔弗兰克·马内拉手持骨锯追杀韦伦。','whistleblower'],
+  ['voc','职业训练区',690,330,'“新郎”埃迪·格鲁斯金的工坊。韦伦逃脱，格鲁斯金死于自己的机关。','whistleblower']],
+  links:[['entrada','admin'],['admin','prision'],['prision','sotano'],['sotano','voc'],['prision','masc'],['masc','patio'],['patio','fem'],['fem','capilla'],['capilla','admin'],['capilla','lab',1],['lab','cocinas'],['cocinas','voc'],['voc','masc']]},
+ sy:{t:'Sinyala 设施',sub:'逃生：试炼 · 亚利桑那，1959-1961',hub:'sueno',nodes:[
+  ['sueno','睡眠室',400,260,'计划的中枢。试剂们在试炼间隙在此休息，伊斯特曼也在这里主持各项疗法。在 Relapse 中，科伊尔把 Amelia 锁在这里。','trials'],
+  ['comisaria','警察局',0,0,'自最早的试炼起，这里就是莱兰·科伊尔和他电击警棍的地盘。','collections'],
+  ['orfanato','孤儿院',0,0,'以儿童为主题的场景，与 Mother Gooseberry 的世界相关。','collections'],
+  ['fabrica','玩具工厂',0,0,'最初的场景之一；也是 HUNT 模式的地图。','trials'],
+  ['muelles','码头 · 第1赛季',0,0,'Project Lupara：弗朗哥·巴尔比，“Il Bambino”登场。','collections'],
+  ['downtown','市中心 · 第2赛季',0,0,'Project Breach：Amelia 引导试剂们走向出口的试炼。','amelia'],
+  ['suburbios','郊区 · 第3赛季',0,0,'Project Relapse：Jaeger，即 Henrietta Grubbs 登场。','trials'],
+  ['mall','购物中心 · 第4赛季',0,0,'Project Diarchy：克雷斯连体双胞胎的地盘。','collections'],
+  ['resort','度假村 · 第5赛季',0,0,'Project Messiah：莉莉娅修女登场。','collections'],
+  ['tv','电视演播室 · 第6赛季',0,0,'Project Judas 与试炼 Silence the Idol。','trials'],
+  ['granja','监狱农场 · 第7赛季',0,0,'Project Boneyard：科伊尔携 Biter 回归。','trials'],
+  ['bunker','地堡实验室 · 第8赛季',0,0,'Project Cerberus：将军与 Mongrel。这是当前赛季。','collections'],
+  ['quimica','25号化学站',0,0,'草村医生与克雷斯兄妹在此工作，并在把他们变成 Prime Asset 之前用毒气放倒他们。','collections'],
+  ['lanzadera','运输车与垃圾场',0,0,'达蒙的尸体顺着这条垃圾通道来到 Amelia 身边，佩里也被困于此。这也是1960年大逃亡的路线。','amelia'],
+  ['despacho','伊斯特曼的办公室',0,0,'他在这里接见佩里，收藏部和历史精炼部也在这里统筹协调。','personajes']],
+  links:[]},
+ tg:{t:'圣殿门山谷',sub:'逃生2 与 Murkoff Account · 亚利桑那',nodes:[
+  ['crash','坠机地点',100,70,'布雷克和琳恩的直升机坠毁。飞行员被剥了皮，琳恩不见了。','outlast2'],
+  ['pueblo','Temple Gate',330,70,'沙利文·诺斯教派所在的村庄，他们深信世界末日即将来临。','outlast2'],
+  ['iglesia','诺斯的教堂',560,70,'教派的中心。最后，诺斯毒死了他的信徒。','account'],
+  ['antena','默克夫天线',700,210,'可能解释那些幻象的发射器。在尾声中，它爬满了蚂蚁，并被闪电击中。','account'],
+  ['herejes','异端的领地',560,350,'瓦尔领导的敌对教派，同样想得到琳恩。','outlast2'],
+  ['minas','矿井',330,350,'布雷克在天空变得越来越不可思议时逃经的隧道和谷仓。','outlast2'],
+  ['choza','分娩小屋',100,350,'琳恩在暴风雨中分娩，临死前说“什么都没有”。','outlast2'],
+  ['school','圣杰拉德学校（幻象）',100,210,'布雷克童年就读的天主教学校。它不在山谷中，只存在于他的幻象里：杰西卡·格雷和卢特米尔克神父。','outlast2'],
+  ['desierto','沙漠与医院',330,470,'无名氏从这里逃出，马里昂与她相遇，之后她死在医院。正是这个案子把兰格曼夫妇引到了山谷。','account']],
+  links:[['crash','pueblo'],['pueblo','iglesia'],['iglesia','antena'],['antena','herejes'],['herejes','minas'],['minas','choza'],['crash','school',1],['school','choza',1],['minas','desierto'],['pueblo','minas'],['antena','pueblo',1]]}
+};
+(()=>{const m=MAPS.sy,ring=m.nodes.filter(n=>n[0]!==m.hub);ring.forEach((n,i)=>{const a=-Math.PI/2+i*2*Math.PI/ring.length;n[2]=Math.round(400+330*Math.cos(a));n[3]=Math.round(260+205*Math.sin(a));m.links.push([m.hub,n[0]])})})();
+let mapSel={mm:'admin',sy:'sueno',tg:'pueblo'},mapCur='mm';
+function mapSVG(k){const m=MAPS[k],N=Object.fromEntries(m.nodes.map(n=>[n[0],n])),W=150,H=46;
+ const L=m.links.map(([a,b,d])=>`<line x1="${N[a][2]}" y1="${N[a][3]}" x2="${N[b][2]}" y2="${N[b][3]}" class="ln${d?' dash':''}"/>`).join('');
+ const G=m.nodes.map(n=>{const lines=n[1].length>22?[n[1].slice(0,n[1].lastIndexOf(' ',22)),n[1].slice(n[1].lastIndexOf(' ',22)+1)]:[n[1]];return `<g class="nd${mapSel[k]===n[0]?' on':''}${n[0]===m.hub?' hub':''}" data-node="${n[0]}" tabindex="0" role="button" aria-label="${esc(n[1])}"><rect x="${n[2]-W/2}" y="${n[3]-H/2}" width="${W}" height="${H}" rx="6"/>${lines.map((t,i)=>`<text x="${n[2]}" y="${n[3]+5+(i-(lines.length-1)/2)*15}">${esc(t)}</text>`).join('')}</g>`}).join('');
+ return `<svg class="mapsvg" viewBox="-10 20 820 490" role="group" aria-label="Mapa de ${esc(m.t)}">${L}${G}</svg>`}
+function mapsView(){const m=MAPS[mapCur],n=m.nodes.find(x=>x[0]===mapSel[mapCur]);
+ return `<div class="lead"><div><h2>地图</h2><p>系列三大场景的互动示意图。点击一个区域，查看那里发生了什么，并跳转到相应分区。这些图是我根据剧情设定绘制的概览，并非游戏中的地图。</p></div></div>
+ <div class="chips">${Object.entries(MAPS).map(([k,x])=>`<button type="button" data-map="${k}" aria-pressed="${k===mapCur}">${x.t}</button>`).join('')}</div>
+ <div class="mapwrap"><div><p class="msub">${esc(m.sub)}</p>${mapSVG(mapCur)}</div><aside class="facts mapinfo"><h3>${esc(n[1])}</h3><p>${esc(n[4])}</p><button type="button" class="pdf" data-go="${n[5]}">前往分区 →</button><p class="msub">${m.nodes.length} 个区域 · 虚线表示幻象或间接联系</p></aside></div>`}
+
+/* ---------- TEST DE LORE ---------- */
+const QUIZ=[
+ ['是谁给迈尔斯·阿普舍尔发了那封匿名邮件？',['西蒙·皮科克','韦伦·帕克','米歇尔·哈斯','Jeremy Blaire'],1,'接替哈斯的IT技术员韦伦·帕克，在《告密者》开头写下了这封邮件。','whistleblower'],
+ ['理查德·特拉格剪掉了迈尔斯的什么？',['一只耳朵','两根手指','舌头','一只脚'],1,'他用修枝剪剪掉了迈尔斯两根手指。','outlast'],
+ ['巨山精神病院位于美国哪个州？',['亚利桑那','德克萨斯','科罗拉多','俄克拉何马'],2,'它位于科罗拉多州莱克县的山区。','outlast'],
+ ['沃尔莱德的第一位宿主是谁？',['迈尔斯·阿普舍尔','克里斯·沃克','Billy Hope','埃迪·格鲁斯金'],2,'比利·霍普，唯一完成治疗的病人。','outlast'],
+ ['在 The Murkoff Account 第3期结尾，沃尔莱德转移到了什么身上？',['一条狗','一群蚂蚁','一座天线','保罗·马里昂'],1,'它只是换了宿主，转移到了一群蚂蚁身上。','account'],
+ ['保罗·马里昂和保琳·格利克被称为什么？',['两个保罗','清道夫','双胞胎','Alpha Gray'],0,'他们自2009年起在保险风险缓解部共事，被称为“两个保罗”。','account'],
+ ['克里斯·沃克在进入精神病院之前在哪家诊所工作？',['圣杰拉德学校','Spindletop','Sinyala','纳斯罗普'],1,'他是德克萨斯 Spindletop 诊所的警卫。','account'],
+ ['无名氏身上有什么纹身？',['倒十字架','轮中之轮','默克夫的标志','一只眼睛'],1,'轮中之轮，以西结的异象。','account'],
+ ['在皮科克的三位一体中，谁是圣子？',['诺斯','韦尼克','沃尔莱德','布雷克'],2,'韦尼克是圣父，沃尔莱德是圣子，诺斯是圣灵。','account'],
+ ['根据漫画尾声，《逃生2》之后布雷克怎么样了？',['死于暴风雨中','逃往墨西哥','被默克夫活着带走','加入了异端'],2,'他被发现时处于紧张性木僵状态，格利克下令把他转移到一处秘密设施。','account'],
+ ['Amelia Collier 是几号试剂？',['1959','2427','12540','15210'],1,'她是2427号试剂。12540和15210是科伊尔和巴尔比的招募档案编号。','amelia'],
+ ['Amelia 进入 Sinyala 时在寻找谁？',['她的母亲','达蒙·格林','克莱德·佩里','多丽丝'],1,'她自愿进入，是为了找到自己的伴侣达蒙·格林。','amelia'],
+ ['是谁杀死了达蒙·格林？',['莱兰·科伊尔','伊斯特曼','克莱德·佩里','弗朗哥·巴尔比'],2,'佩里杀了他，用他作诱饵。','amelia'],
+ ['普雷斯科特·怀特霍恩的座右铭是什么？',['TINA','LATHE','REC','GEISTER'],0,'TINA：There Is No Alternative（别无选择）。','collections'],
+ ['《逃生：试炼》第8赛季叫什么？',['Project Boneyard','Project Cerberus','Project Judas','Project Messiah'],1,'Project Cerberus 于2026年12月8日推出。','trials'],
+ ['第8赛季由谁接管计划？',['克莱德·佩里','鲁道夫·韦尼克','Alice B. Avellanos','莱兰·科伊尔'],2,'伊斯特曼退居幕后，Avellanos 接管了控制权。','trials'],
+ ['Sinyala 计划的内部名称是什么？',['Walrider 计划','Lathe 计划','以西结计划','Spindletop 计划'],1,'档案上盖着 Lathe 计划的印章。','murkoff'],
+ ['莉莉娅·博戈莫洛娃在战争中的绰号是什么？',['红寡妇','列宁格勒天使','螳螂','新娘'],1,'她是列宁格勒天使，藏身于尸体之间猎杀德国人。','collections'],
+ ['克雷斯连体双胞胎来自哪座城市？',['布法罗','费城','新奥尔良','罗克福德'],0,'来自布法罗，克雷斯化学公司就在那里。','collections'],
+ ['弗朗哥·巴尔比的霰弹枪叫什么？',['Lupara','Bambino','Wolf\'s Milk','Geister'],0,'一把短管霰弹枪，即 lupara。Wolf\'s Milk 是他的饮料。','collections'],
+ ['The Mother Gooseberry Hour 从哪一年开始播出？',['1942','1951','1959','1971'],1,'从1951年开始，在费城的一家地方电视台播出。','collections'],
+ ['沙利文·诺斯的教派叫什么？',['异端','Testament of the New Ezekiel','Murkoff Charity','圣杰拉德学校'],1,'Testament of the New Ezekiel；异端是瓦尔领导的敌对教派。','outlast2'],
+ ['克莱德·佩里为什么有一只蓝眼睛？',['天生的','因为小时候挨了一拳','那是默克夫的义眼','因为酸液'],1,'他母亲的一个情人戴着图章戒指打了他一拳。','collections'],
+ ['在默克夫重新开放之前，巨山精神病院是哪一年关闭的？',['1952','1960','1971','2009'],2,'它于1971年关闭，默克夫后来将其作为“慈善”机构重新开放。','outlast']
+];
+let qz=null,best=0;try{best=+localStorage.getItem('outlast-best')||0}catch(e){}
+const newQuiz=()=>{const idx=QUIZ.map((_,i)=>i).sort(()=>Math.random()-.5).slice(0,10);qz={idx,i:0,ok:0,pick:null}};
+function quizView(){
+ const head=`<div class="lead"><div><h2>剧情测验</h2><p>从 ${QUIZ.length}道关于游戏和漫画的题目中随机抽取十道。每个答案都链接到对应的讲解分区。</p></div><div class="facts"><div><span>最高分</span><b>${best} / 10</b></div></div></div>`;
+ if(!qz)return head+`<button type="button" class="pdf" data-quiz="start">开始测验</button>`;
+ if(qz.i>=qz.idx.length){const r=qz.ok>=9?'默克夫档案管理员':qz.ok>=6?'资深试剂':qz.ok>=3?'巨山精神病院病人':'初到圣殿门';
+  return head+`<div class="quiz"><h3>${qz.ok} / 10</h3><p>等级： <b>${r}</b></p><button type="button" class="pdf" data-quiz="start">再来一轮</button></div>`}
+ const [q,o,c,ex,go]=QUIZ[qz.idx[qz.i]],p=qz.pick;
+ return head+`<div class="quiz"><p class="msub">第 ${qz.i+1} /10题 · 答对 ${qz.ok} 题</p><h3>${esc(q)}</h3><div class="opts">${o.map((t,j)=>`<button type="button" data-opt="${j}" ${p!==null?'disabled':''} class="${p===null?'':j===c?'right':j===p?'wrong':''}">${esc(t)}</button>`).join('')}</div>${p!==null?`<p class="cx">${p===c?'正确。 ':'错误。 '}${esc(ex)} <button type="button" class="lnk" data-go="${go}">查看分区</button></p><button type="button" class="pdf" data-quiz="next">${qz.i<9?'下一题':'查看结果'}</button>`:''}</div>`}
+
+/* ---------- JUICIOS: escenarios, enemigos, equipo y estados ---------- */
+/* Entrada: [nombre, subtítulo, [[campo,valor]...], [[paso,texto]...]] */
+const TRIALS={
+ esc:{t:'场景与试炼',intro:'Sinyala 的每个场景都是一座巨大的布景，试剂们在其中完成“疗法”。这些分组来自社区，而非 Red Barrels；两个粉丝维基的说法也不总是一致，有冲突之处会注明。',items:[
+  ['睡眠室','试炼间隙的行动中心',[['类型','安全区'],['人员','工程师诺克斯'],['功能','Rigs、升级、装备与重生']],[
+   ['避难所','试剂们在疗法间隙在这里休息，并在登上前往试炼的运输车之前准备装备。'],
+   ['诺克斯','这位工程师出售 Rigs，换取升级时获得的代币。'],
+   ['重生','在柜台签署弃权书即可开始重生，最终通向五种结局之一。'],
+   ['剧情设定','在 Project Relapse 中，科伊尔把 Amelia 锁在这里以儆效尤。']]],
+  ['警察局','莱兰·科伊尔的地盘',[['Prime Asset','莱兰·科伊尔警长'],['试炼','Kill the Snitch · Vindicate the Guilty'],['HUNT 模式','五张首发地图之一'],['陷阱','科伊尔的电击板']],[
+   ['Kill the Snitch','“杀死告密者”。计划开始时的试炼：必须在警察局里除掉一名线人。'],
+   ['Vindicate the Guilty','“为罪人开脱”。在同一场景中进行的一场颠倒正义的疗法。'],
+   ['危险','科伊尔手持电击警棍巡逻，并布置每隔几秒通断一次的带电面板。']]],
+  ['监狱农场','第7赛季 · Project Boneyard',[['Prime Asset','莱兰·科伊尔'],['特殊敌人','Biter'],['试炼','Locksock the Warden'],['MK 挑战','Exfiltrate the Prison（第8赛季）'],['日期','14 jul. 2026']],[
+   ['Locksock the Warden','第7赛季的试炼：受害者是典狱长，他是目标而非敌人。'],
+   ['Biter','他随本赛季登场，也出现在 MK 挑战 Bribe the Judges 和 Cancel the Broadcast 中。'],
+   ['第8赛季','新增 MK 挑战 Exfiltrate the Prison。']]],
+  ['孤儿院','Mother Gooseberry 的地盘',[['Prime Asset','Mother Gooseberry'],['试炼','Cleanse the Orphans · Grind the Bad Apples'],['HUNT 模式','首发地图']],[
+   ['Cleanse the Orphans','“净化孤儿”。在孤儿院里完成令人不安的任务。'],
+   ['Grind the Bad Apples','“碾碎烂苹果”。必须在玩具生产区让机器运转起来。'],
+   ['危险','Gooseberry 说个不停，所以可以凭声音找到她。她的电钻会造成流血，还会留下爆炸鸭子作为陷阱。']]],
+  ['游乐园','Fun Park',[['Prime Asset','Mother Gooseberry'],['试炼','Pleasure the Prosecutor · Pervert the Futterman'],['冲突','另一个维基将 Pleasure the Prosecutor 列在市中心（第2赛季）']],[
+   ['Pleasure the Prosecutor','“取悦检察官”。'],
+   ['Pervert the Futterman','“玷污富特曼”。围绕菲莉丝的家族和她的木偶展开。']]],
+  ['玩具工厂','原始场景',[['HUNT 模式','首发地图'],['试炼','资料来源中未经证实']],[
+   ['当前用途','出现在 MK 挑战中，也是 HUNT 模式的五张地图之一。没有关于其试炼的可靠清单。']]],
+  ['法院','Courthouse',[['敌人','手持警卫锤的大型 Grunt'],['试炼','资料来源中未经证实']],[
+   ['法庭','游戏的原始场景。手持锤子的大型 Grunt 在此看守。']]],
+  ['码头与市中心','弗朗哥·巴尔比的地盘',[['Prime Asset','弗朗哥·巴尔比'],['试炼','Poison the Medicine（第1赛季）· Liquidate the Union（第3赛季）· Kill the Politician（第4赛季）'],['冲突','一个维基把它们归在市中心；另一个则分在码头、郊区和购物中心']],[
+   ['Poison the Medicine','“给药物下毒”。随弗朗哥的赛季 Project Lupara 推出。'],
+   ['Liquidate the Union','“清算工会”。第3赛季，Project Relapse。'],
+   ['Kill the Politician','“杀死政客”。第4赛季，Project Diarchy。'],
+   ['危险','弗朗哥朝任何声响开枪，并在场景中布满连着炸药的绊线。']]],
+  ['购物中心与电视演播室','克雷斯兄妹的地盘',[['Prime Asset','奥托与阿罗拉·克雷斯'],['试炼','Despoil the Auction（第5赛季）· Silence the Idol（第6赛季）· Escape'],['陷阱','挂在天花板上的催吐袋']],[
+   ['Despoil the Auction','“洗劫拍卖会”。赛季列表将其列在度假村。'],
+   ['Silence the Idol','“让偶像闭嘴”，在电视演播室。第6赛季，Project Judas。'],
+   ['危险','两人加起来拥有360度视野。阿罗拉投掷毒药瓶，奥托用锯子攻击。']]],
+  ['设施','Liliya Bogomolova 的地盘',[['Prime Asset','Liliya Bogomolova'],['试炼','Rebirth'],['登场','第5赛季 Project Messiah']],[
+   ['Rebirth','“毕业”前的最后一次疗法。'],
+   ['危险','莉莉娅藏在人体模特之间，扑向靠近或背对她的人。']]],
+  ['地堡实验室','第8赛季 · Project Cerberus',[['Prime Assets','普雷斯科特·怀特霍恩与 Mongrel'],['试炼','Defile the Blood Bag'],['MK 挑战','Exfiltrate the Prison · Escape the Beloved'],['日期','8 dic. 2026']],[
+   ['Defile the Blood Bag','“亵渎血袋”。与通过血液追踪试剂的 Mongrel 相呼应。'],
+   ['危险','Mongrel 布置使人流血的陷阱，并循着血迹追踪。']]],
+  ['Amelia 的逃亡','Escape, 1960 与 Escape, 1961',[['Escape, 1960','已于2025年4月22日下线'],['Break the Protocol','1961年的结局，已于2026年12月8日关闭']],[
+   ['1960','第一次逃亡，最终被默克夫封堵。'],
+   ['1961','在消毒区会出现一个符号。码头上电视显示该符号的那辆卡车通向好结局；选错或时间耗尽，就会被科伊尔拖回去。']]],
+  ['MK 挑战','短挑战',[['第7赛季','Bribe the Judges · Cancel the Broadcast'],['第8赛季','Exfiltrate the Prison · Escape the Beloved'],['其他','Solve the Murder · Escape the Lies · Eliminate the Legacy · Stop the Broadcast']],[
+   ['是什么','在现有场景中进行的、以目标为基础的短挑战。每个赛季都会新增。'],
+   ['Solve the Murder','在住宅区进行的一次调查。']]]
+ ]},
+ ene:{t:'敌人',intro:'Ex-Pops 是被默克夫重新编程的失败试剂。Prime Assets 是拥有自己领地的王牌猎手。每个条目下方说明：它如何发现你，以及如何避开它。',items:[
+  ['普通 Ex-Pops','Grunts',[['类型','基础敌人'],['察觉方式','声音与光线'],['能否击杀','不能：会再出现']],[
+   ['行为','有的沿固定路线巡逻并搜查藏身处，有的原地看守某个目标，还有的埋伏在储物柜或床下。'],
+   ['如何避开','蹲伏移动，随手关门（开门会耽误它们的时间），并翻越障碍来甩掉它们。']]],
+  ['大型 Grunt','Big Grunt',[['类型','强化 Ex-Pop'],['武器','法院中的锤子']],[
+   ['行为','比普通 Grunt 更聪明：它会堵住去路或在关键位置守候，而不是一味追赶。']]],
+  ['Pouncer','伏击者',[['类型','特殊敌人'],['藏身处','储物柜、床、衣柜']],[
+   ['攻击','当你从附近经过时，它会从藏身处扑出来。'],
+   ['对策','靠近之前先往藏身处扔一块砖头或一个瓶子；被它抓住时也能借此脱身。']]],
+  ['Screamer','尖叫者',[['类型','特殊敌人']],[
+   ['攻击','它一动不动，直到被什么东西惊醒；它的尖叫会让附近的试剂陷入混乱，并吸引其他敌人。（仅单一来源）']]],
+  ['Pusher','毒气者',[['类型','特殊敌人'],['效果','精神错乱']],[
+   ['攻击','它从白色百叶窗后出来，释放一种不会造成身体伤害、却会消耗理智并引来 Skinner Man 的毒气。']]],
+  ['Skinner Man','幻觉',[['类型','幻觉，并非实体'],['登场','理智耗尽时'],['可见性','仅受影响者可见']],[
+   ['作用','它会跟着你，越靠近就越像骷髅。你无法攻击它，也无法逃离它；与它面对面会持续掉血。'],
+   ['对策','恢复理智：光线、拉开距离以及升级后的 Rig Heal。它也出现在重生的中国结局中。']]],
+  ['Night Hunter','夜间猎手',[['类型','特殊敌人'],['装备','夜视镜']],[
+   ['攻击','在黑暗中狩猎。'],
+   ['对策','寻找有光的区域，它在那里会变得脆弱。']]],
+  ['Pitcher','投掷者',[['类型','特殊敌人'],['登场','第2赛季 Project Breach']],[
+   ['攻击','投掷燃烧瓶留下火焰区域，近距离时会喷火。'],
+   ['对策','切断它的视线并快速逼近。']]],
+  ['Biter','咬人者',[['类型','特殊敌人'],['登场','第7赛季 Project Boneyard'],['调整','2026年9月调整了速度']],[
+   ['外观','没有手臂，长着机械下颚，脖子上拴着铁链。速度快得惊人。'],
+   ['剧情设定','据一个维基称，他们是做苦役的囚犯，为抗议而扯掉了自己的手臂，后被默克夫“修复”。'],
+   ['对策','切断它的视线，利用陷阱或干扰物。']]],
+  ['Jaeger','Henrietta Grubbs',[['类型','特殊敌人'],['登场','第3赛季 Project Relapse'],['剧情设定','杀不死的囚犯（Collections 第5章）']],[
+   ['行为','她是一名随时知道你位置的猎手；她靠近时会响起警报声。最好把她引离目标。（仅单一来源）']]],
+  ['Hammerhead','重型特殊敌人',[['类型','特殊敌人']],[
+   ['行为','攻击力极强，也很耐打。不要和它硬碰硬。（仅单一来源）']]],
+  ['Berserker','盲眼特殊敌人',[['类型','特殊敌人']],[
+   ['行为','它看不见：靠声音和距离来狩猎。保持距离，不要发出声响。']]],
+  ['莱兰·科伊尔','Prime Asset',[['武器','电击警棍'],['场景','警察局 · 监狱农场']],[
+   ['攻击','被他击中后你的 Rig 会暂时失效。他会布置间歇通电的电击板。'],
+   ['对策','Rig Stun 能让他停顿几秒。用砖头或瓶子砸坏电击板的按钮，或用 Jammer 入侵它们。']]],
+  ['Mother Gooseberry','Prime Asset',[['武器','木偶富特曼医生口中的电钻'],['场景','孤儿院 · 游乐园']],[
+   ['攻击','电钻会造成流血。她的爆炸鸭子会膨胀，你一靠近就会爆炸。'],
+   ['对策','Stun 也能让木偶失效。用砖头从远处引爆鸭子，用绷带或 Heal 止血。']]],
+  ['弗朗哥·巴尔比','Prime Asset',[['武器','霰弹枪（lupara）'],['场景','码头 / 市中心']],[
+   ['攻击','他是唯一能远程攻击的敌人：朝任何声响开枪，但开枪时无法移动，每打两发就要装弹。他会布置连着炸药的绊线。'],
+   ['对策','用 X-Ray 预判他的到来，用 Barricade 拖住他。注意：他从 Stun 中恢复得比其他人快。']]],
+  ['奥托与阿罗拉·克雷斯','双人 Prime Asset',[['武器','毒药瓶（阿罗拉）和锯子（奥托）'],['场景','购物中心 · 电视演播室']],[
+   ['攻击','两人加起来拥有360度视野。毒药会让你呕吐、掉血，并在原地动弹不得。'],
+   ['对策','解毒剂，或带 Detox 升级的 Rig Heal。']]],
+  ['Liliya Bogomolova','Prime Asset',[['伪装','混在人体模特中伪装'],['场景','设施']],[
+   ['攻击','如果你靠近或背对她，她就会扑向你。'],
+   ['对策','使用 X-Ray 时，真正的她有完整的骨骼，而人体模特没有。Jammer 和 Amp Evasive Maneuver 同样有用。']]],
+  ['怀特霍恩与 Mongrel','第8赛季 Prime Assets',[['登场','8 dic. 2026'],['场景','地堡实验室']],[
+   ['Mongrel','他布置捕兽夹：必须连续按键才能挣脱，并会让你流血。此外他还会循着血腥味追踪。'],
+   ['将军','他用声音向 Mongrel 下达命令；Mongrel 只服从他一人。他的具体机制在资料中尚无记载。']]],
+  ['冒名者','Invasion 与 HUNT 模式',[['类型','其他玩家'],['线索','头顶上的名字略有不同']],[
+   ['是什么','冒充试剂来破坏和杀死队伍的玩家。在 HUNT 中，试剂和冒名者在两轮各10分钟的对局中互相搜寻，同时毒气逐渐缩小地图。']]]
+ ]},
+ equ:{t:'物品、Rigs 与 Amps',intro:'你在试炼中可以找到和携带的东西。每类只能带一个 Rig 和一个 Amp；在登上运输车之前选择。',items:[
+  ['砖头','投掷物',[['类型','消耗品']],[['用途','逼出 Pouncer，远程引爆 Gooseberry 的鸭子，砸坏科伊尔的电击板，搭配 Amp Lock Breaker 还能打开上锁的容器。']]],
+  ['瓶子','投掷物',[['类型','消耗品']],[['用途','制造声响把敌人从你身边引开，也可用于对付陷阱和 Pouncer。']]],
+  ['绷带','治疗',[['类型','消耗品']],[['用途','止血（Gooseberry、Mongrel）。']]],
+  ['解毒剂','治疗',[['类型','消耗品']],[['用途','清除克雷斯兄妹的毒素。']]],
+  ['注射器','治疗',[['类型','消耗品']],[['用途','恢复生命值；在 Escalation 中很稀缺。其确切效果在资料中没有记载。']]],
+  ['电池','能量',[['类型','消耗品']],[['用途','搭配 Amp Short Circuit 可为 Rig 充能。']]],
+  ['Rig 充能器','能量',[['位置','工具箱']],[['用途','恢复 Rig 的电量。']]],
+  ['文档','收集品',[['位置','散布在各个试炼中'],['可通过以下方式看到','X-Ray']],[['剧情设定','扩展计划和伊斯特曼故事的默克夫档案。']]],
+  ['Rig Stun','投掷装置',[['效果','使附近的敌人麻痹'],['满级时','约7秒，并可摧毁陷阱']],[['用途','对付科伊尔和 Gooseberry 的最佳选择。如果没有命中任何人，冷却会更快。']]],
+  ['Rig Blind','烟雾地雷',[['效果','致盲触发者']],[['用途','预先布置在逃跑路线上。']]],
+  ['Rig Heal','治疗云雾',[['效果','治疗附近的队友'],['升级','更大范围、Detox（解毒）、治疗精神错乱']],[['用途','对付克雷斯兄妹和 Skinner Man 必不可少。']]],
+  ['Rig X-Ray','透视墙壁',[['效果','显示敌人、目标和文件'],['升级','与队伍共享']],[['用途','激活时持续消耗电量。能分辨莉莉娅和人体模特。']]],
+  ['Rig Barricade','加固门',[['次数','2 (3 mejorado)']],[['用途','敌人需要花时间才能破坏它，并会被眩晕。可以收回再重新布置。']]],
+  ['Rig Jammer','入侵',[['效果','让陷阱反过来对付敌人，并能打开门和箱子'],['升级','Pacemaker、Rewire']],[['用途','对付科伊尔的电击板非常有用。据一个维基称，升级版能复活你自己和队友。']]],
+  ['工具类 Amps','每局一个',[['选项','Noise Reduction、Lock Breaker、Short Circuit、Backpack、Slippers']],[['效果','跑步和开门时噪音更小、用砖头打开箱子、用电池为 Rig 充能、多一个物品栏位，以及踩碎玻璃不发出声音。']]],
+  ['技能类 Amps','每局一个',[['选项','Smash、Evasive Maneuver、Strong Arm、Incognito 等']],[['效果','更快翻越路障、挣脱抓取（冷却100秒）、击晕目击者，以及更快地蹲伏移动。']]],
+  ['医疗类 Amps','每局一个',[['选项','Boosted、Last Chance、Self Revive、Bandage Expert、Surplus']],[['效果','开局获得一个随机增益、以1点生命存活、每场试炼一次自我复活、更快包扎，以及找到更多物品。']]]
+ ]},
+ est:{t:'状态',intro:'试炼中可能影响你的效果以及消除方法。',items:[
+  ['精神错乱','理智耗尽',[['原因','黑暗、Pusher 的毒气、某些敌人'],['治疗','升级后的 Rig Heal、光线']],[['效果','Skinner Man 出现，且只有你能看见。']]],
+  ['流血','持续伤害',[['原因','Gooseberry 的电钻、Mongrel 的陷阱'],['治疗','绷带、Amp Bandage Expert']],[['效果','你会逐渐掉血；在第8赛季，Mongrel 会循着血迹追踪你。']]],
+  ['中毒','恶心',[['原因','阿罗拉的毒药瓶和克雷斯兄妹悬挂的陷阱'],['治疗','解毒剂或带 Detox 的 Heal']],[['效果','你会呕吐、掉血，并短暂动弹不得。']]],
+  ['Rig 失效','无法使用 Rig',[['原因','被科伊尔的警棍击中']],[['效果','一段时间内无法使用 Rig。']]],
+  ['火焰','烧伤',[['原因','Pitcher 的燃烧瓶和火焰']],[['效果','阻断道路的火焰区域。']]],
+  ['迷失方向','眩晕',[['原因','弗朗哥的射击和 Screamer 的尖叫']],[['效果','你会短暂失去控制，而其他敌人趁机逼近。']]]
+ ]}
+};
+let trialTab='esc';
+
+/* Retratos simbólicos originales (líneas, lienzo 120x150, centro ~60,70) */
+const SYMS={
+ cam:'<rect x="24" y="52" width="56" height="36" rx="4"/><circle cx="46" cy="70" r="11"/><circle cx="46" cy="70" r="4"/><path d="M80 60l18-9v38l-18-9z"/><circle cx="30" cy="47" r="3" fill="#ff3b30" stroke="none"/>',
+ laptop:'<rect x="30" y="44" width="60" height="38" rx="3"/><path d="M22 90h76l-6 8H28z"/><path d="M40 56h22M40 64h34M40 72h16"/>',
+ eye:'<path d="M18 72c14-20 70-20 84 0c-14 20-70 20-84 0z"/><circle cx="60" cy="72" r="13"/><circle cx="60" cy="72" r="6" fill="#5fb0ff" stroke="none"/><path d="M60 46v-10M40 50l-6-8M80 50l6-8"/>',
+ bolt:'<path d="M66 30L40 76h18l-8 44 32-54H62z"/><circle cx="60" cy="74" r="40" stroke-dasharray="4 6"/>',
+ drill:'<path d="M28 60h44l8 6-8 6H28z"/><path d="M80 66h14l8 2-8 2H80"/><rect x="34" y="72" width="16" height="26" rx="4"/><path d="M50 82h10"/>',
+ shells:'<rect x="34" y="40" width="20" height="52" rx="3"/><rect x="34" y="84" width="20" height="10"/><rect x="62" y="46" width="20" height="52" rx="3"/><rect x="62" y="90" width="20" height="10"/><path d="M40 50h8M68 56h8"/>',
+ flasks:'<path d="M34 38h14M37 38v22l-12 30h32L45 60V38"/><path d="M72 38h14M75 38v22l-12 30h32L83 60V38"/><path d="M48 74h24" stroke-dasharray="3 3"/><path d="M30 84h24M68 84h24" opacity=".6"/>',
+ rosary:'<circle cx="60" cy="58" r="26" stroke-dasharray="1 7" stroke-width="5" stroke-linecap="round"/><path d="M60 84v30M50 96h20"/>',
+ derrick:'<path d="M44 112L60 36l16 76M48 94h24M52 74h16M56 54h8M48 94l20-20M52 74l12-20"/><path d="M28 112h64"/><path d="M84 60c8 8 8 18 0 24" opacity=".6"/>',
+ chain:'<rect x="20" y="60" width="28" height="16" rx="8" transform="rotate(-20 34 68)"/><rect x="44" y="64" width="28" height="16" rx="8"/><path d="M80 66c6-2 12 0 18 6M80 82c6 2 12 0 18-6" /><path d="M76 58l4 4M76 90l4-4"/>',
+ swarm:'<g fill="#7dff9a" stroke="none">'+Array.from({length:70},(_,i)=>{const a=i*2.4,r=4+i*0.55;return `<circle cx="${(60+Math.cos(a)*r).toFixed(1)}" cy="${(72+Math.sin(a)*r*1.2).toFixed(1)}" r="${(1.8-i/60).toFixed(2)}"/>`}).join('')+'</g>',
+ cross:'<path d="M60 30v84M38 54h44"/><path d="M30 118h60" opacity=".6"/>',
+ shears:'<circle cx="40" cy="96" r="10"/><circle cx="66" cy="100" r="10"/><path d="M46 88L82 34M60 92L58 38c10 6 20 16 24 26"/>',
+ micro:'<path d="M40 112h48M64 112V94M50 94h28"/><path d="M54 90l16-46 10 4-16 46z"/><path d="M74 42l4-10"/><circle cx="56" cy="102" r="3"/>',
+ tank:'<rect x="38" y="30" width="44" height="86" rx="20"/><g fill="#7dff9a" stroke="none"><circle cx="52" cy="90" r="3"/><circle cx="64" cy="76" r="2.5"/><circle cx="56" cy="60" r="2"/><circle cx="68" cy="48" r="2"/></g><path d="M60 116v8"/>',
+ needle:'<path d="M30 104L88 40"/><ellipse cx="86" cy="42" rx="3" ry="6" transform="rotate(42 86 42)"/><path d="M86 42c-30-4-46 10-40 30s30 18 26 40"/>',
+ cutlery:'<path d="M44 34v28c0 6 4 8 4 8v42M40 34v22M48 34v22M52 34v22c0 6-4 8-4 8"/><path d="M76 34c10 8 10 34 0 40v38"/>',
+ tie:'<path d="M50 30h20l-4 10 10 60-16 16-16-16 10-60z"/><path d="M54 30l6 10 6-10" /><path d="M44 66h6M70 66h6" opacity=".5"/>',
+ book:'<path d="M60 44c-10-8-26-8-36-4v62c10-4 26-4 36 4c10-8 26-8 36-4V40c-10-4-26-4-36 4z"/><path d="M60 44v62M32 56h18M32 66h18M70 56h18M70 66h18"/>',
+ pick:'<path d="M28 58c18-22 46-22 64 0" /><path d="M60 40l-4 74"/><path d="M28 58l6-4M92 58l-6-4"/>',
+ mic:'<rect x="48" y="30" width="24" height="44" rx="12"/><path d="M40 64c0 18 40 18 40 0M60 82v24M46 106h28"/>',
+ swing:'<path d="M26 34h68M40 34l4 60M80 34l-4 60M40 94h40"/><path d="M60 110v6" opacity=".5"/>',
+ church:'<path d="M60 26v14M54 32h12"/><path d="M36 62l24-22 24 22v50H36z"/><path d="M52 112V88h16v24"/><circle cx="60" cy="68" r="6"/>',
+ faceless:'<ellipse cx="60" cy="66" rx="24" ry="30"/><path d="M42 58h36M40 66h40M42 74h36" stroke-dasharray="2 4"/><path d="M28 116c4-16 16-22 32-22s28 6 32 22"/>',
+ briefcase:'<rect x="26" y="52" width="68" height="46" rx="4"/><path d="M48 52v-8h24v8M26 70h68"/><rect x="54" y="66" width="12" height="8"/>',
+ collar:'<ellipse cx="60" cy="70" rx="34" ry="12"/><ellipse cx="60" cy="74" rx="34" ry="12"/><path d="M60 86v14"/><circle cx="60" cy="104" r="5"/>',
+ siren:'<path d="M42 92V68c0-14 36-14 36 0v24z"/><path d="M34 92h52v8H34z"/><path d="M30 56l-8-6M90 56l8-6M60 44v-12M26 74H16M94 74h10"/>',
+ flask:'<path d="M50 34h20M53 34v26l-18 44h50L67 60V34"/><path d="M44 90h32" opacity=".6"/><circle cx="58" cy="96" r="2" fill="#7dff9a" stroke="none"/>',
+ keys:'<circle cx="46" cy="52" r="14"/><path d="M56 62l30 30M74 80l6-6M80 86l6-6"/><circle cx="46" cy="52" r="4"/>',
+ folder:'<path d="M26 44h24l6 8h38v54H26z"/><rect x="40" y="70" width="40" height="18" transform="rotate(-8 60 79)"/>',
+ tape:'<rect x="24" y="50" width="72" height="44" rx="4"/><circle cx="46" cy="72" r="8"/><circle cx="74" cy="72" r="8"/><path d="M36 94l6-10h36l6 10"/>',
+ drop:'<path d="M60 32c14 24 24 38 24 52a24 24 0 0 1-48 0c0-14 10-28 24-52z"/><path d="M50 88c0 6 4 10 10 10" opacity=".6"/>',
+ monitor:'<rect x="26" y="38" width="68" height="48" rx="3"/><path d="M52 86l-4 14h24l-4-14M40 100h40"/><path d="M36 52h20M36 60h30M36 68h14"/>',
+ crystal:'<path d="M60 30l22 26-22 58-22-58z"/><path d="M38 56h44M60 30l-8 26 8 58 8-58z"/>',
+ pendulum:'<path d="M60 28l-14 60"/><circle cx="44" cy="96" r="8"/><path d="M36 112c16 8 32 8 48 0" stroke-dasharray="3 4"/><path d="M60 28l14 60" opacity=".35"/>',
+ bars:'<rect x="28" y="36" width="64" height="78"/><path d="M42 36v78M56 36v78M70 36v78M84 36v78"/>',
+ wheels:'<circle cx="60" cy="72" r="34"/><circle cx="60" cy="72" r="20"/><circle cx="60" cy="72" r="6"/><path d="M60 38v68M26 72h68"/>',
+ crown:'<path d="M30 96V54l15 16 15-26 15 26 15-16v42z"/><path d="M30 104h60"/>',
+ bottle:'<path d="M54 30h12v16c8 4 12 10 12 18v46H42V64c0-8 4-14 12-18z"/><path d="M42 76h36"/>',
+ horns:'<path d="M48 64C36 56 30 40 36 28c4 14 12 20 20 26M72 64c12-8 18-24 12-36-4 14-12 20-20 26"/><circle cx="60" cy="80" r="16"/>',
+ knife:'<path d="M40 104l40-64c6 6 6 16 0 24L52 104z"/><path d="M34 98l16 12"/>',
+ badge:'<path d="M60 30l26 10v24c0 22-14 36-26 44-12-8-26-22-26-44V40z"/><path d="M60 50l5 10 11 1-8 8 2 11-10-5-10 5 2-11-8-8 11-1z"/>',
+ mask:'<path d="M32 50c0-14 56-14 56 0v24c0 20-12 34-28 34S32 94 32 74z"/><path d="M42 66h12M66 66h12M50 92h20"/><path d="M60 36v-8" />',
+ pen:'<path d="M38 104l46-62 8 6-46 62-10 4z"/><path d="M30 112h40" opacity=".6"/>',
+ tag:'<path d="M30 56l24-24h36v36L66 92z"/><circle cx="78" cy="44" r="5"/><path d="M48 78l-14 14"/>'
+};
+const SYMOF={'亨德里克·乔利埃特·伊斯特曼':'faceless','Alice B. Avellanos':'briefcase','克莱德·佩里':'eye','Amelia Collier':'chain','达蒙·格林':'tape','莱兰·科伊尔':'bolt','菲莉丝·富特曼':'drill','弗朗哥·巴尔比':'shells','Henrietta Grubbs':'siren','奥托与阿罗拉·克雷斯':'flasks','Liliya Bogomolova':'rosary','普雷斯科特·怀特霍恩':'derrick','草村医生':'flask','多丽丝':'keys','乔治·尼科尔斯':'folder','特殊 Ex-Pops':'collar','迈尔斯·阿普舍尔':'cam','韦伦·帕克':'laptop','克里斯·沃克':'badge','马丁·阿尔欣博神父':'cross','理查德·“里克”·特拉格':'shears','鲁道夫·韦尼克':'micro','Billy Hope':'tank','沃尔莱德':'swarm','双胞胎':'knife','埃迪·格鲁斯金':'needle','弗兰克·马内拉':'cutlery','Jeremy Blaire':'tie','保罗·马里昂':'folder','保琳·格利克':'pen','西蒙·皮科克':'mask','爱丽丝·马里昂':'drop','米歇尔·哈斯':'monitor','蒂芙尼·霍普':'crystal','克莱莫尔医生':'pendulum','奥马尔·阿卜杜勒·马利克':'bars','布雷克·兰格曼':'cam','琳恩·兰格曼':'mic','沙利文·诺斯':'book','安娜·李':'wheels','Marta':'pick','瓦尔':'horns','莱尔德':'crown','尼克·特拉格':'bottle','杰西卡·格雷':'swing','卢特米尔克神父':'church'};
+
+const WIKI={'亨德里克·乔利埃特·伊斯特曼':'Hendrick_Joliet_Easterman','Alice B. Avellanos':'A._Bradley_Avellanos','克莱德·佩里':'Clyde_Perry','Amelia Collier':'Amelia_Collier','莱兰·科伊尔':'Leland_Coyle','菲莉丝·富特曼':'Mother_Gooseberry','弗朗哥·巴尔比':'Franco_Barbi','Henrietta Grubbs':'Jaeger','奥托与阿罗拉·克雷斯':'Otto_and_Arora_Kress','Liliya Bogomolova':'Liliya_Bogomolova','普雷斯科特·怀特霍恩':'Prescott_Whitehorn','特殊 Ex-Pops':'Ex-Pop','迈尔斯·阿普舍尔':'Miles_Upshur','韦伦·帕克':'Waylon_Park','克里斯·沃克':'Chris_Walker','马丁·阿尔欣博神父':'Martin_Archimbaud','理查德·“里克”·特拉格':'Richard_Trager','鲁道夫·韦尼克':'Rudolf_Wernicke','Billy Hope':'William_Hope','沃尔莱德':'Walrider','双胞胎':'The_Twins','埃迪·格鲁斯金':'Eddie_Gluskin','弗兰克·马内拉':'Frank_Manera','Jeremy Blaire':'Jeremy_Blaire','布雷克·兰格曼':'Blake_Langermann','琳恩·兰格曼':'Lynn_Langermann','沙利文·诺斯':'Sullivan_Knoth','安娜·李':'Anna_Lee','杰西卡·格雷':'Jessica_Gray','卢特米尔克神父':'Father_Loutermilch'};
+const wikiURL=n=>'https://outlast.fandom.com/wiki/'+(WIKI[n]||'Special:Search?query='+encodeURIComponent(n));
+const photoHTML=(n,g)=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%9973;const ini=n.replace(/["()]/g,'').split(' ').filter(w=>/^[A-ZÁÉÍÓÚ]/.test(w)).map(w=>w[0]).join('').slice(0,2);
+ return `<figure class="photo" aria-hidden="true"><svg viewBox="0 0 120 150"><rect width="120" height="150" fill="#060b07"/><circle cx="60" cy="72" r="56" fill="#123a1c" opacity=".55"/><circle cx="60" cy="72" r="34" fill="#1a4a26" opacity=".45"/><g fill="none" stroke="#7dff9a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${SYMS[SYMOF[n]]||SYMS.folder}</g><text x="104" y="140" text-anchor="end" font-family="Special Elite,monospace" font-size="11" fill="#c9ffd5" opacity=".8">${esc(ini)}</text><g stroke="#c9ffd5" stroke-width="2" fill="none" opacity=".6"><path d="M8 22V8h14M98 8h14v14M112 128v14H98M22 142H8v-14"/></g></svg><figcaption>${g==='Trials'?'SINYALA':'MURKOFF'} · 编号 ${String(h).padStart(4,'0')}<br><span>档案中无照片</span></figcaption></figure>`};
+
+const dossierHTML=(x)=>`<details class="part dossier" ${q?'open':''}><summary><span class="num">${esc(x[0].split(' ').map(w=>w[0]).join('').slice(0,2))}</span><span class="st"><h3>${hl(x[0])}</h3><small>${hl(x[1])}</small></span></summary><div class="body"><div class="doc"><h3>档案 · ${esc(x[0].toUpperCase())}</h3><dl>${x[2].map(f=>`<dt>${esc(f[0])}</dt><dd>${hl(f[1])}</dd>`).join('')}</dl></div><div class="steps">${x[3].map(st=>`<div><b>${hl(st[0])}</b>${hl(st[1])}</div>`).join('')}</div></div></details>`;
+function trialsView(){const T=TRIALS[trialTab],it=T.items.filter(x=>match(x));
+ return `<div class="lead"><div><h2>逃生：试炼 的试炼</h2><p>Sinyala 的场景、试炼、敌人、装备与状态，更新至第8赛季。</p></div><div class="facts"><div><span>场景</span><b>${TRIALS.esc.items.length}</b></div><div><span>敌人</span><b>${TRIALS.ene.items.length}</b></div><div><span>物品、Rigs 与 Amps</span><b>${TRIALS.equ.items.length}</b></div></div></div>
+ <div class="chips">${Object.entries(TRIALS).map(([k,v])=>`<button type="button" data-ttab="${k}" aria-pressed="${k===trialTab}">${v.t}</button>`).join('')}</div>
+ <p>${esc(T.intro)}</p>${it.map(dossierHTML).join('')||empty}
+ <p class="note">资料来源：两个粉丝维基（outlasttrials.wiki 和 the-outlast-trials.wiki，2026年12月查阅）、媒体攻略以及 Red Barrels 的赛季更新说明。每场试炼的详细阶段在可获取的资料中没有记载，因此未收录。仅来自单一来源的内容已标注。</p>`}
+
+/* ---------- DOCUMENTOS: índice de coleccionables por juego ----------
+   Entrada: [tipo N=nota D=documento G=grabación, título original, ubicación, sección relacionada] */
+const DOCS={
+ o1:{t:'Outlast',sub:'31篇迈尔斯笔记 + 31份文件',chap:[
+  ['行政楼',[
+   ['D','The Whistleblower','在车里，抵达时（自动获得）','whistleblower',"韦伦·帕克发给迈尔斯的匿名邮件。他曾在巨山担任顾问，揭发默克夫的非法实验：一项走得太远的梦境疗法，以及为了钱而被摧残的病人。正是这封信开启了调查。"],
+   ['N','Mount Massive Asylum','下车并穿过大门时','outlast',"迈尔斯抵达时的第一篇笔记。他概述了精神病院的历史：1971年在政府的秘密运作下关闭，2009年被默克夫以虚假的慈善名义重新开放；他怀疑有信号干扰器，也嗅到了一个大新闻。"],
+   ['D','Project Walrider Patient Status for William Hope','A 214 室，第一个开口之后','personajes',"19岁的比利·霍普的临床报告：由他本人主导的清醒梦、形态发生引擎创纪录的活跃度，以及血液和睡眠异常。令人担忧的是，比利知道他母亲提起的诉讼，据推测是通过特拉格的梦得知的。"],
+   ['N','I\'m Inside','图书馆：被刺穿的士兵','outlast',"迈尔斯进入时的笔记：尸体、排成一列的头颅和被吊起来的科学家。一名垂死的特工警告他快逃，迈尔斯不禁思索默克夫如何靠一栋满是精神病人的建筑赚钱。"],
+   ['D','Warrant for Seizure','接待处柜台，坠落之后','murkoff',"一份内部命令：因灾难性故障和污染风险，将精神病院的全部控制权交给默克夫的私人安保，并要求放弃对公司的一切诉讼。"],
+   ['D','Project Walrider Patient Status report for Chris Walker','A 111 档案室','personajes',"克里斯·沃克的报告，他是前宪兵、阿富汗战争老兵：引擎在他身上不再有进展，他患有皮疹，并且毁掉了自己的脸，以为这样能看得更真切。"],
+   ['N','Broken Men and Dead Television','三个病人面对电视机的房间','outlast',"迈尔斯看到病人盯着没有信号的电视时写下的笔记：他们在屠杀中幸存下来，但心智已是一片空白。"],
+   ['N','The Witness','保安室旁的卫生间','outlast',"迈尔斯在被沃克袭击后身受重伤，醒来时面对马丁神父，后者称他为自己的使徒。他怀疑那些用血写的信息是写给他的。"],
+   ['D','Project Walrider Profitability Report','A 126 室，最里面的办公桌','murkoff',"法务部的邮件：尽管出现死亡和日益加剧的暴力，Walrider 计划依然利润丰厚，而病人遭到遗弃，使得任何诉讼都不太可能发生。"],
+   ['N','Big Fucking Guy','保安室：拍下克里斯·沃克','personajes',"迈尔斯关于追杀他的巨人的笔记：他找到了克里斯·沃克的档案，明白精神病院里的大部分血都是此人造成的，但并非全部。"],
+   ['D','MKULTRA CIA Hypnotic Homicide','地下室，楼梯下方的房间','murkoff',"中情局 MKULTRA 计划一份真实文件（1954）的摘录：一名女病人被催眠后去“射杀”另一名女病人，事后两人都忘记了一切。"]]],
+  ['监狱区',[
+   ['N','Father Martin\'s Cell','醒来时的软墙病房','personajes',"迈尔斯在马丁神父牢房中的笔记：他发现韦尼克才是一切的中心，尽管此人据说多年前就已死去。"],
+   ['N','Necromantic','穿过缺口后，在一个平台上','outlast',"迈尔斯的一则简短笔记，他看到一个病人亵渎尸体后感到恶心：死亡开始在他看来已是这里可能发生的事情中最不坏的一种。"],
+   ['D','Father Martin, Finger Painter','粉刷墙壁的病人旁边的黑暗走廊','personajes',"一名医生的邮件，请求恢复艺术项目：自从项目取消后，马丁神父的救世主妄想急剧恶化。他暗示默克夫更希望病人与外界彻底隔绝。"],
+   ['D','Purge Gate Maintenance Memo','破窗后的办公室','outlast',"一份简短备忘录，坚持保留排污闸门，这是 Walrider 计划安全的关键。"],
+   ['N','Total Security','通往淋浴间钥匙的走廊','outlast',"迈尔斯看到沃克将一名员工斩首后的笔记：他听到沃克在谈论安全和控制，不禁怀疑沃克是在试图解决问题，而不是制造问题。"],
+   ['D','Dr Wernicke Death Certificate','淋浴区（各攻略说法不一）','personajes',"鲁道夫·韦尼克的死亡证明，1918年生于德国：官方记录他于2009年2月死于心力衰竭，无亲属。"],
+   ['D','Dr Wernicke Obituary','第二层第一间牢房，床头柜','personajes',"韦尼克的讣告：一位与纳粹战争机器有关联的德国科学家，1949年移民美国，曾在洛斯阿拉莫斯工作，最终在科罗拉多为默克夫从事“慈善工作”。"],
+   ['N','Walrider','淋浴间，从洞里掉下去之后','murkoff',"迈尔斯关于那个到处都写着的词的笔记：它不仅是默克夫的一个计划，病人们还把它描述为山中的精灵或恶魔，而迈尔斯觉得自己见过它。"]]],
+  ['下水道',[
+   ['D','The Gospel of Sand','隧道之后，一处有光的区域下方','outlast',"马丁神父写在一张表格上的文字：他宣称沃尔莱德是真正的神，是他得到的启示，阻止传播这一启示是不可饶恕的罪。"],
+   ['N','The Doctor is Dead','排空下水道后左侧的门','outlast',"迈尔斯的笔记：病人们知道韦尼克已经死了，其中一人问他一个死去的医生在做什么实验。迈尔斯开始思索 Walrider 计划到底是什么。"],
+   ['D','Still Bleeding','被淹区域，栈道旁的侧室','outlast',"一名在下水道中奄奄一息的病人的遗言：他们曾答应以治疗换取自由，而他相信他们被当作祭品来召唤恶魔。"]]],
+  ['男子病区',[
+   ['N','A Feast for Flies','病区标志后面的停尸间','outlast',"迈尔斯发现一个堆满数百具尸体和苍蝇的房间时的笔记。他怀疑这就是马丁神父许诺给他的“出口”。"],
+   ['N','Organized Torture','刑讯室旁的黑暗房间','outlast',"迈尔斯关于墙上写着的刑讯说明的笔记：有人——特拉格——在有条不紊地主持这些折磨。"],
+   ['D','Project Walrider Cost Report','医务室，最里面的角落','murkoff',"里克·特拉格的一份恐怖报告，他以施虐的幽默吹嘘自己通过杀死数十人来“精简人员”，并靠肢解学习解剖学。"],
+   ['N','Dr. Rick Trager','床底下，特拉格行动时','personajes',"迈尔斯失去两根手指后的笔记：特拉格折磨并杀害病人，说话却像个高管，因此他怀疑此人在发疯之前是默克夫的高层。"],
+   ['D','Request for Reassignment','卫生间，右侧隔间','outlast',"一名护工的第三份调岗申请：他揭发了暗箱操作、可能存在的虐待以及在地下室失踪的病人，并威胁要去找媒体。"],
+   ['N','Death of Trager','电梯，在他死后','personajes',"迈尔斯看到特拉格被电梯压死后写下的一则黑色幽默笔记。"],
+   ['D','Persecutorial Delusions','更衣室，黑暗的角落','outlast',"特拉格的邮件，命令“接受”那名申请调岗护工的“辞职”，并将他作为终身病人收治以封住他的嘴。"],
+   ['N','Let It Burn','着火的食堂','outlast',"迈尔斯看到一名病人宁愿被烧死也不愿继续留在精神病院后的笔记。他明白自己不是唯一的受害者。"],
+   ['D','Psychopathological Proximity Stress Disorder Pamphlet','火灾后的黑暗房间','murkoff',"默克夫的宣传册，鼓励出现幻觉的员工去找主管谈话，暗示与病人的接触也会影响员工。"],
+   ['N','Fingers','厨房侧室','outlast',"迈尔斯在厨房发现一碗手指时写下的简短笔记，这些手指很可能来自特拉格的受害者。"]]],
+  ['庭院',[
+   ['D','MKULTRA Program Excerpt','离开大楼前的办公室','murkoff',"中情局 MKULTRA 计划的真实摘录：探讨催眠和在梦中下达的命令能否迫使人做出不道德的行为、抹除记忆并改变人格。"],
+   ['D','Our Own Personal Calvary','室外，路灯后的楼梯','outlast',"马丁神父给迈尔斯的信：他让迈尔斯不要自怜，把他的苦难比作背负十字架之路，并告诉他自己在前方等他。"],
+   ['N','The Thing in the Dark','维修棚','murkoff',"迈尔斯的一则极短笔记：他觉得自己在棚子里看到了沃尔莱德。"],
+   ['N','Don\'t Drink the Water','沃克之后的隧道，血泉','outlast',"迈尔斯面对一座盛满鲜血的喷泉时的笔记：那些低语开始变得有意义，他感到一种令人不安的冲动，想要去寻找静电噪音。"]]],
+  ['女子病区',[
+   ['N','The Sound in the Machine','洗衣房，砰砰作响的机器','outlast',"迈尔斯在一台离心机旁的笔记：它的嗡嗡声和沃尔莱德出现时他听到的一模一样，闭上眼睛时他能看到某种黑色、油腻的东西。"],
+   ['D','Walrider and Nightmares','长走廊，楼梯下方','murkoff',"默克夫面向员工的关于沃尔莱德神话的说明文件：将其与德国民间传说中压在睡梦者胸口的梦魇恶魔联系起来。"],
+   ['N','No Safe Place','轮椅房间，电梯','outlast',"迈尔斯关于一名死在卡住的电梯里、周围堆满食物的病人的笔记：他把自己关起来以求安全，却依然死了。"],
+   ['D','Project Paperclip Excerpt','地下室，黑暗的房间','murkoff',"关于回形针行动的真实摘录，该计划将德国科学家带到美国。它解释了韦尼克是如何来到美国的。"],
+   ['D','You Promised Me a Rose Garden','三楼，最里面的双层床','outlast',"一名1950和60年代女病人的日记：她在催眠治疗中莫名出现割伤，员工中还有政府的人，这将其与 MKULTRA 联系在一起。"],
+   ['N','Lies','用血写字、点着蜡烛的房间','outlast',"迈尔斯在一个写满“谎言”一词的房间里的笔记：马丁神父在那里杀了一个人，而一些旧的政府档案不见了。迈尔斯开始怀疑 MKULTRA 和精神控制。"]]],
+  ['返回行政楼',[
+   ['D','Billy\'s Dreams','通风管道，侧边办公室','personajes',"员工间的邮件：比利声称在梦中与已故的韦尼克交谈，后者告诉他德国民间传说中唯一能杀死沃尔莱德的东西。他的妄想在用药后反而加重。"],
+   ['D','The Spirit Breach','图书馆，带电脑的办公桌','murkoff',"一封1938年的纳粹信件：韦尼克的形态发生引擎不仅能再生细胞，还打开了一道通往灵界的裂缝，召唤出了一个幽灵。"],
+   ['N','The Wernicke Exit Interview','剧场：拍下放映内容','personajes',"迈尔斯看到韦尼克的一段旧访谈后写的笔记：引擎只对受过创伤的实验体有效，而病人们正是利用它来召唤沃尔莱德。"],
+   ['D','Necrotizing Fasciitis','走廊尽头，有光的房间','outlast',"关于精神病院爆发食肉菌感染的邮件；一名员工得知后辞职。"],
+   ['N','Static Prayer','台球室，第一扇门','outlast',"迈尔斯看到一名病人在静电噪音中祈祷时写的笔记：他也许相信马丁神父的福音，也许只是比自己更清楚地听到了同样的东西。"],
+   ['D','The Gospel of Judas','B 329 室，三楼','outlast',"马丁神父的祷文：他把自己作为祭品献给沃尔莱德，并祈求他的使徒迈尔斯见证这一切、传播他的福音。"],
+   ['N','The Passion of Father Martin','礼拜堂，拿到电梯钥匙之后','personajes',"迈尔斯看到马丁神父在礼拜堂自尽后的笔记：他不会怀念这个人，但现在他有了出路，也有了一个要讲的故事。"]]],
+  ['地下实验室',[
+   ['N','Under the Mountain','电梯后的第一个房间','outlast',"迈尔斯发现实验室时的绝望笔记：他请找到他尸体的人不要相信任何人，并用他的摄像机来指控默克夫。"],
+   ['D','The Pride of Wisdom','第一个房间的办公桌','murkoff',"夹在韦尼克文件中的一段《弗兰肯斯坦》节选，讲述追求知识者的傲慢。映照出他的作品和他的罪疚。"],
+   ['D','Variant Postmortem','左侧第二间实验室','murkoff',"尸检报告：经过十四个案例，疗法仍无法创造出稳定的有意识群体。精疲力竭的作者批评依赖一个老糊涂纳粹的理论。"],
+   ['N','Morphogenic Formula','隧道里的黑板，警报响起之前','murkoff',"迈尔斯看到黑板上写着引擎公式时的笔记：区区几个方程，就能把人变成噩梦工厂。"],
+   ['N','Death of the Soldier','警报响起时','outlast',"迈尔斯看到沃尔莱德把克里斯·沃克撕成碎片后的笔记；他希望沃克没有落入另一个地狱。"],
+   ['D','Gods and Monsters','消毒之后，办公桌','murkoff',"韦尼克给员工的便条：他禁止他们崇拜那个群体，因为这样的存在看起来就像一位神，并提醒他们自己是科学家。"],
+   ['N','Wernicke\'s Machine','球形机器所在的房间','murkoff',"迈尔斯面对引擎时的笔记：他不知道如何摧毁它，但明白比利是一切的中心，于是决定结束他。"],
+   ['N','Billy Hope','悬挂在机器中的比利','personajes',"迈尔斯看到舱中的比利时的笔记：他应该才23岁左右，看起来却像一个五十岁的废人。杀死他将是一种慈悲。"],
+   ['D','Morphogenic Engine Chamber Precautions','比利旁边，机器室','murkoff',"比利所在舱体的维护表：他依赖生命维持液、一台发电机和一套安全系统，一旦关闭就会死去。"],
+   ['N','Life Support','生命维持室','outlast',"迈尔斯面对比利的生命维持罐时的笔记：一台只为维持一个病人生命的庞大机器。他决定摧毁它。"],
+   ['D','The Modern Prometheus','第二层，转动阀门之前','murkoff',"韦尼克文件中另一段《弗兰肯斯坦》节选，警示追求超越人类极限的知识的危险。"],
+   ['D','Permission To Proceed','电气面板旁的控制台','outlast',"比利实验的授权书：他不知道母亲死于“诱发的”心脏骤停，他同意参加是因为相信她会得到补偿。韦尼克认为他潜力巨大。"],
+   ['N','Death of Hope','比利的舱体，最后','outlast',"迈尔斯的最后一篇笔记：随着比利死去，沃尔莱德瓦解了。无论能否逃出去，他都感到自由。"]]]]},
+ wb:{t:'告密者',sub:'18篇韦伦笔记 + 13份文件',chap:[
+  ['医院',[
+   ['N','If I die','章节开始','whistleblower',"韦伦的第一篇笔记，拿起摄像机时自动获得。经过引擎之后他神志恍惚，向妻子丽莎道歉，并希望如果自己死了，她能找到摄像机和揭发默克夫的证据。"],
+   ['N','A Radio in the prison','医院（据攻略）','whistleblower',"韦伦得知监狱里有一台短波电台，便紧紧抓住这一线希望。他后悔只把消息泄露给了极少数记者，而没有向全世界揭发默克夫。"],
+   ['N','The Doctors are sick','医院','whistleblower',"看到一个人在医院的气闸里被活活打死后，韦伦得出结论：医生和病人之间已经没有区别，疯狂在蔓延，唯一让他宽慰的是受害者不是自己。"],
+   ['D','Resignation of Waylon Park','医院','personajes',"杰里米·布莱尔的邮件：韦伦被正式登记为因精神疾病辞职。布莱尔威胁丽莎·帕克，如果她深究就取消家庭保险，并要求她的任何询问都转给他本人。"],
+   ['N','In the Cannibal\'s Kitchen','厨房','personajes',"看到弗兰克·马内拉在厨房杀人后，韦伦请求丽莎不要去看他的尸体，让孩子们记住完整的他——他清楚那个食人魔看着他时的饥饿。"],
+   ['D','Gender Selection in Mount Massive Contractors','医院','account',"关于一名女员工诉讼的内部法律咨询。它揭示形态发生引擎会让女性出现假孕，且往往致命；默克夫秘密调离或解雇了她们，并计划为诉讼伪造文件。"],
+   ['D','God and Family','医院','whistleblower',"一封1961年医生写给医院牧师的信。他承诺通过给捣乱的病人注射镇静剂或做脑叶切除术来保证安全，并认为牧师的布道能为当时的催眠疗法提供支持。"],
+   ['N','Varying Effects','医院','murkoff',"看到一个变异体淹死一名医生后，韦伦意识到默克夫正在用韦尼克的引擎制造怪物。他想起曾有一位医生提到过不可预测的后果，后悔当初没有听进去。"],
+   ['D','Lesser Known Ecological Aspects of Humanity','医院','whistleblower',"一份1957年中情局报告的摘录，关于在政治行动中使用精神化学药物（MKULTRA）。一张1958年的便条提议资助韦尼克和 Walrider 计划，将其与该计划及纳粹科学联系起来。"],
+   ['D','Project Walrider Patient Status Report for Frank Manera','医院','personajes',"弗兰克·马内拉的临床报告：引擎对他效果甚微，他梦见孤立与背叛，体重大幅下降。他只对韦尼克一段关于饮血的催眠脚本有反应，医生们建议对他强制喂食。"]]],
+  ['娱乐区',[
+   ['N','Satisfaction','娱乐区','whistleblower',"韦伦听到马内拉的一声嚎叫，联想到自己在引擎中感受到的那种饥饿与毁灭的冲动。他试图忘掉这些，紧紧抓住回到丽莎身边的念头。"],
+   ['N','This is what the game is','娱乐区','whistleblower',"看着一个变异体玩弄一颗被砍下的头，韦伦胡思乱想起数学，回忆起全家为了接受这份工作前往科罗拉多的旅程。他开始失去理智。"],
+   ['D','The Walrider Delusion','娱乐区','murkoff',"员工间的邮件：一名从未接触过引擎的警卫开始看到沃尔莱德，之前一名医生也是如此。这表明这种现象无需直接接触就会传染。"]]],
+  ['监狱',[
+   ['N','Down, Down, Down','监狱','whistleblower',"韦伦看到马丁神父在监狱墙上用血写字。他对默克夫的贪婪怒不可遏，希望布莱尔去死，并明白电台根本不存在：他只剩下逃跑这一条路。"],
+   ['D','Miscarried Profits','监狱','account',"布莱尔给里克·特拉格的邮件：读到引擎导致致命假孕的报告后，他看到了商机，提议用女性做实验以提高 Walrider 计划的利润。"]]],
+  ['晾晒场',[
+   ['D','The Groom','晾晒场','personajes',"埃迪·格鲁斯金写下的文字，一首反复念叨的恐怖童谣，讲述在他的桌上缝合身体，把男人变成新娘。反映了他的执念。"],
+   ['D','Kill Us','晾晒场','whistleblower',"职业训练区入口处一名病人的绝望留言：他哀求别人杀了他们并烧掉这栋楼，因为留在这里比死还难受。"],
+   ['N','Burning Lights','晾晒场','whistleblower',"韦伦看到他为了翻越围栏而切断的电又恢复了。他断定没有人在控制这座精神病院，而某种东西想把他困在这里。"],
+   ['N','An Easy way out','晾晒场','whistleblower',"看到一具尸体从面前坠落后，韦伦承认自己有了自杀的念头，也失去了揭露真相的信念；只有孩子们让他没有放弃。"]]],
+  ['职业训练区',[
+   ['N','Wise Man','职业训练区','whistleblower',"面对职业训练区阁楼上的一具吊尸，韦伦觉得自己越想逃就陷得越深，自杀开始显得合情合理。"],
+   ['D','Patient Dennis','职业训练区','personajes',"两名医生之间关于病人丹尼斯的邮件，他有四个痴迷于一场洪水的人格。其中一人认为这是为了博取关注的伪装，建议继续电击治疗。"],
+   ['N','What fresh hell','职业训练区','whistleblower',"韦伦发现一具被肢解的尸体，被摆成戏仿分娩的样子。他把它与自己孩子的出生相比，断定所有这些恐怖都源于对利润的贪婪。"],
+   ['N','An unwilling bride','职业训练区','personajes',"险些逃过格鲁斯金的锯子后，韦伦对自己的使命产生了怀疑：他担心讲出发生的事会传播感染，宁愿让这个地方自行腐烂。"],
+   ['D','Project Walrider Patient Status Report of Eddie Gluskin','职业训练区','personajes',"格鲁斯金的临床报告：尽管有记录显示他遭受过父亲和叔叔的虐待，他仍描述了一个田园诗般的童年；他否认杀害了那些女性，并说自己能听到沃尔莱德——医生们将此归因于他想讨好别人的欲望。"],
+   ['N','Blue Beard\'s Wives','职业训练区','personajes',"韦伦看到体育馆里挂满被格鲁斯金肢解的男人，请求丽莎摧毁这个地方和默克夫。标题暗指蓝胡子的故事。"],
+   ['N','A Widower','职业训练区','personajes',"韦伦发现格鲁斯金已死，被刺穿并开膛破肚，他坦言自己忍不住想因如释重负而笑出来。"]]],
+  ['出口',[
+   ['N','A Burning Church','出口','whistleblower',"韦伦远远看到一座他从不知道存在的礼拜堂在燃烧，不禁自问：在需要神的时候，神在哪里。"],
+   ['N','Serve and Protect','出口','whistleblower',"韦伦看到默克夫的雇佣兵在检查特拉格的尸体，意识到他们和所有人一样无助。他一心只想逃跑。"],
+   ['D','Beyond Hope','出口','personajes',"默克夫法务部的邮件：准备让韦尼克悄然退场，并将三名病人——清醒梦者——转移到一个利润丰厚的新项目，而痴迷于比利·霍普的韦尼克从未注意到这一点。"],
+   ['D','Three Blind Dreamers','出口','murkoff',"将三名病人转移到默克夫另一处设施的命令，要求最高安保、镇静处理和高压舱。它警告说，尽管他们失明且毁容，仍然具有感知能力，并且他们不再属于 Walrider 计划。"],
+   ['N','Jeremy Blaire','出口','personajes',"最后一篇笔记：韦伦在出口处发现受伤并哀求帮助的布莱尔。尽管他试着同情这个背叛了自己的人，但他决定，没有什么能阻止他逃出去、回到丽莎身边。"]]]]},
+ o2:{t:'Outlast 2',sub:'约55份文件和42段录像',chap:[
+  ['创世记 · 坠机',[
+   ['G','The Jane Doe Story Part 1','序章（自动）','account',"直升机上的强制录像：琳恩在飞越亚利桑那州哈瓦苏派保留地时介绍她关于“无名氏”受害者的报道，直到布雷克中断录制。"],
+   ['G','The Jane Doe Story Part 2','序章（自动）','account',"第二段强制录像：琳恩解释说，有人发现一名年轻孕妇赤脚在偏僻公路上游荡，这时一道白光击中直升机，画面中断。"],
+   ['G','The Wreckage','直升机残骸','outlast2',"布雷克拍下燃烧的直升机残骸。琳恩的尸体不在其中，于是他坚信她还活着。"],
+   ['G','The Crucified Pilot','坠机点旁','outlast2',"布雷克拍下飞行员被剥皮、绑在树上的尸体，对施暴者的残忍感到惊恐。"],
+   ['G','The Impossible Town','山谷景色','outlast2',"布雷克远远拍下圣殿门：在一片据说无人居住的地区竟有一个村庄，他意识到自己并不孤单。"],
+   ['D','My Dear Sweet Ellie','坠机区域','outlast2',"一名男子写给妻子的遗书：他透露夫妻俩把孩子作为祭品献给了诺斯，他无法承受这份罪疚。"],
+   ['D','Dear Father','坠机区域','outlast2',"一名女信徒写给诺斯的信，讲述她看到一个怪异的“太阳”孕育出恐怖之物的幻象。她坦白自己用漂白剂弄瞎了一个男人，并描述恐惧与欲望在她心中交织。"],
+   ['G','Remembering The Lost','坠机区域','outlast2',"布雷克拍下一道挂满玩偶和照片的铁丝网，那是一面悼念受害者的墙，他感觉有人在注视着自己。"],
+   ['D','Midwife\'s Lament','坠机区域','outlast2',"教派关于即将出生的婴儿的赞美诗，他们认为那是“仇敌”之子：宣告将在黎明时分于圣殿门杀死他。"],
+   ['D','Knoth\'s Gospel Ch. 8','坠机区域','personajes',"诺斯福音第8章：将以色列的历史回顾为一连串战争与背叛，神要求他为自己堕落的子民流下血泪。"],
+   ['D','Visions Come','坠机区域','outlast2',"一名信徒写给爱人的信：他请她坚强，因为按照诺斯的说法，罪孽会出现在梦中，而清醒时的幻象预示着天堂之前的大灾难。"]]],
+  ['创世记 · 院落与田野',[
+   ['G','The Compound','院落','outlast2',"布雷克拍下院落的入口，那是一座庞大的乡村版梵蒂冈，他不明白为什么没有人知道它的存在。"],
+   ['D','New Gospels, Part 1','院落','outlast2',"福音的片段，讲述“仇敌”如何腐化了诺斯最钟爱的门徒瓦尔，并下令折磨异端。"],
+   ['D','Val\'s Secret','院落','personajes',"一名女信徒的信：瓦尔私下向她提出了亵渎神明的性要求，她请求诺斯派人去监视他们下一次见面。"],
+   ['D','New Gospels, Part 2','院落','outlast2',"关于瓦尔的同一段落的涂改草稿：显示诺斯亲手一遍遍书写和改写他的福音，满是修改和咒骂。"],
+   ['G','Suicide Note','学校的幻象','outlast2',"杰西卡留在学校黑板上的信息。摄像机只拍到静电噪音，倒放时能听到卢特米尔克感谢上帝让那个女孩死去的声音。"],
+   ['G','Interrogation','田野','outlast2',"布雷克描述玛尔塔如何将一个谈论寻找琳恩和一座礼拜堂的男人活活打死。"],
+   ['D','Ethan\'s Letter','田野','outlast2',"伊桑写给表亲的信：他发誓自己因为安娜·李病得很重才把她送到了“鳞者”那里，并请表亲说服诺斯相信他没有撒谎。"],
+   ['G','Crucified Heretics','田野','outlast2',"布雷克拍下被剥皮并钉在木桩上的异端，其中包括一个女孩。"],
+   ['D','Knoth\'s Gospel Ch. 5','田野','personajes',"第5章：诺斯讲述了一个异象，一股火焰旋风向他展示了一个不可能存在的生物，那是基督受难的形象。"],
+   ['G','Marta','田野','personajes',"布雷克拍下玛尔塔用鹤嘴锄拖着一具尸体，并记下她留下的烟和焚香的气味。"],
+   ['D','Letter from Husband','田野','outlast2',"一名丈夫写给妻子的信：他责备她自从他们的小女儿按诺斯的命令被杀后就对他冷淡，并警告她自己会“纠正”她。"],
+   ['D','Val\'s Journal Pt. 1','田野','personajes',"瓦尔的日记，一月：越来越多生病的信徒最终被送去“鳞者”那里，瓦尔收养了他们的孩子，孤儿已超过四十人。他开始做奇怪的梦。"],
+   ['D','Temple Gate Anima Cristi','大雕像旁，谷仓之后','outlast2',"教派改编的天主教祷文：信徒们祈求诺斯和基督让他们做好与魔鬼战斗的准备。"],
+   ['G','Dead Birds','异端的洞穴','outlast2',"布雷克拍下死鸟，想起一位老师曾把鸟鸣视为上帝存在的证据。"],
+   ['G','Cavern Temple','异端的洞穴','outlast2',"在洞穴神殿里，布雷克想起卢特米尔克神父曾说是杰西卡自己造成的，而他是在保护她。"]]],
+  ['创世记 · 圣殿门广场',[
+   ['G','New Temple Gate','郊外，穿过岩石通道之后','outlast2',"布雷克拍下异端的村庄，从那里能看见礼拜堂，他不禁想知道这一切究竟延伸到多远。"],
+   ['D','Val\'s Journal Pt. 3','村庄广场','personajes',"瓦尔的日记，三月：诺斯把杀害儿童美化为殉道。瓦尔梦见割断他们的喉咙，醒来时却很兴奋，这是他堕落的征兆。"],
+   ['D','Letter from Val to Knoth','村庄广场','personajes',"瓦尔的决裂信：他称诺斯是骗子、瘾君子和杀害儿童的凶手，并宣布自己已带着追随者离开，去侍奉另一位“父”。"],
+   ['D','Knoth\'s Gospel Ch. 6','村庄广场','personajes',"第6章：神宣布诺斯为新以西结，与伟大的先知们比肩，注定要向不信者降下血之洪水。"],
+   ['D','Val\'s Journal Pt. 5','村庄广场','personajes',"瓦尔日记的最后一篇，六月：他已完全投身于新的神，誓言要净化世界，并在狂喜中割断了诺斯牲畜的喉咙。"],
+   ['D','Sundries From the Sinful World','村庄广场','outlast2',"两名信徒之间的信：在外面为他们卖诺斯药片的男孩拿青霉素开玩笑，暗示这位先知患有性病。"],
+   ['G','Temple Gate','村庄标牌，电梯之后','outlast2',"布雷克拍下村庄的标牌，村子由沙利文·诺斯创立，他自称现代以西结，已备好刀刃对付“仇敌”。"],
+   ['D','Garden Note','村庄广场','outlast2',"信徒之间的便条：有人把所有葡萄汽水都拿去礼拜堂参加诺斯的庆典，这预示着之后的集体服毒自杀。"],
+   ['G','Hanged Jessica','幻象：杰西卡之死','personajes',"布雷克看到杰西卡吊死在学校里。只剩下静电噪音，以及卢特米尔克倒放的声音，他把自己受到的诱惑归咎于那个女孩。"]]],
+  ['创世记 · 礼拜堂与通往矿井的路',[
+   ['G','The Show Room','礼拜堂','outlast2',"布雷克拍下一个摆满观众座椅的房间和一具女尸，并暗示他是在事情发生后才看到她的。"],
+   ['D','Accept My Suicide','礼拜堂','outlast2',"一名女子的遗书，她因为任由一个孩子溺死而备受折磨。她怀着诺斯的孩子，相信自己腹中怀的是敌基督。"],
+   ['D','Gospel Duty','礼拜堂（各攻略说法不一）','outlast2',"教派告示：纸张只能用于抄写诺斯的福音，偷窃或浪费纸张将以血来惩罚。"],
+   ['G','Why You Have to Die','礼拜堂','outlast2',"在学校里，布雷克喃喃念着关于天堂、被杀害的孩子和一段单恋的零碎话语，课桌盖子自己打开了。"],
+   ['D','Lesson Plan','礼拜堂','outlast2',"教派的教案：教导孩子们不要害怕自己的献祭——这能保证他们上天堂——并怀疑他们自己可能就是“仇敌”。"],
+   ['D','A Letter to Mom','礼拜堂','outlast2',"一个女孩写给母亲的信，满是错别字：她哀求母亲不要让他们杀了她，因为老师已经告诉了她他们要做什么。"],
+   ['D','Knoth\'s Gospel Ch. 10','礼拜堂','personajes',"第10章：诺斯讲述他如何在新墨西哥召集门徒，在躲避当局的同时接纳了形形色色的罪犯。"],
+   ['D','Temple Gate Act of Contrition','十字架和楼梯旁的基座','outlast2',"教派版本的痛悔经：信徒为冒犯先知请求宽恕，并接受甚至渴望惩罚。"],
+   ['D','Val\'s Journal Pt. 4','礼拜堂','personajes',"瓦尔的日记，六月：他背弃了诺斯的神，以一种带有情欲和暴力的狂热投身于一个无名的存在。"],
+   ['G','The Chapel','礼拜堂','outlast2',"布雷克拍下礼拜堂，讽刺地说这里本该是一处圣所。"],
+   ['D','Rest These Bones','礼拜堂','outlast2',"教派的挽歌，唱的是被该隐之罪烙印的骸骨，以及与魔鬼斗争的义务。"],
+   ['D','Letter from Nick to Knoth','礼拜堂','personajes',"尼克代笔、莱尔德写给诺斯的信：他感谢送来的福音，却责备诺斯不再给病人送“圣礼”，并附带了一句隐晦的威胁。"],
+   ['G','Torture','礼拜堂','outlast2',"布雷克拍下一处刑讯现场，痛斥总是通过伤害女人来惩罚男人。"],
+   ['D','Knoth\'s Gospel Ch. 2','通往矿井的路','personajes',"第2章：诺斯要求绝对服从，并宣称亚当的血脉已被该隐的血脉所玷污。"],
+   ['D','Val\'s Journal Pt. 2','通往矿井的路','personajes',"瓦尔的日记，三月：他收养的孩子中有六个被献祭。诺斯唱歌时，瓦尔割断了一个男人的喉咙，并开始怀疑神的沉默。"],
+   ['D','Knoth\'s Gospel Ch. 1','通往矿井的路','personajes',"第1章：沙利文自称新以西结，被拣选来带领他的子民，在从原住民手中夺来的土地上对抗“仇敌”。"],
+   ['G','The Abattoir','通往矿井的路','outlast2',"布雷克拍下屠宰场：人的尸体挂在钩子上风干。"],
+   ['D','To Marta, My Avenging Angel','通往矿井的路','personajes',"诺斯写给玛尔塔的信：他告诉她瓦尔的背叛，命令她追捕瓦尔，将他和他的追随者毫不留情地杀死。"],
+   ['D','Outside Marta\'s Chapel','通往矿井的路','personajes',"诺斯写给玛尔塔——他自她童年起就最宠爱的人——的信：他平息她对信仰的怀疑，向她保证杀人并不是罪。"],
+   ['G','A Game of Hangman','幻象：内心的恶魔','outlast2',"学校里只剩下静电噪音：倒放的卢特米尔克在感谢上帝赐予他生命和才能。"]]],
+  ['约伯记',[
+   ['G','Road to the Old Mine','鳞者','outlast2',"布雷克拍下通往矿井的路，异端们把琳恩带去了那里。"],
+   ['D','Scalled Bound','鳞者','outlast2',"一名女信徒的信：她出现了梅毒症状，担心被流放到“鳞者”那里，并透露诺斯与女追随者们发生关系。"],
+   ['G','The Locusts','鳞者','outlast2',"蝗灾过后，布雷克描述蝗虫如何钻进他的嘴里，仿佛想把他抬起来。"],
+   ['D','Welcome to Plague','鳞者','outlast2',"尸体旁的告示：莱尔德警告说，他惩罚了那个把他的“祝福”当作疾病并企图逃跑的人。"],
+   ['G','Sickness Here, God Bless','鳞者','outlast2',"布雷克拍下一块隔离告示，注意到这些人在死前就已经腐烂了。"],
+   ['D','Our Quarantine','鳞者','outlast2',"“鳞者”隔离区的欢迎手册：把性病说成是对罪孽的灵性惩罚，否认其有任何医学原因。"],
+   ['D','Knoth\'s Gospel Ch. 4','鳞者','personajes',"第4章：诺斯讲述他面对神的声音时的恐惧与羞耻，神则把一切归咎于他父亲的罪孽来安慰他。"],
+   ['D','Knoth\'s Gospel Ch. 9','鳞者','personajes',"第9章：神在一个异象中拖着诺斯穿越过去、现在和一个黑暗的未来。"],
+   ['D','The Hegemon','鳞者','outlast2',"一份针对莱尔德的檄文，指控他把“鳞者”带向感染和毁灭。"],
+   ['G','The Symbiote','鳞者','outlast2',"布雷克拍下一个像小孩子一样的畸形生物，却认不出那是什么。"],
+   ['G','A Sickness in St. Sybil','学校行政楼（幻象）','outlast2',"学校里只剩下静电噪音：倒放的卢特米尔克感谢他的天赋以及与孩子们相处的时光，暗指他的侵害。"],
+   ['G','Ruptures','求救','outlast2',"学校里只剩下静电噪音：倒放的卢特米尔克感谢上帝允许他与孩子们分享他的“天赋”。"],
+   ['D','Paradise Soon','最后的晚餐（仅见于一份攻略）','outlast2',"诺斯写给莱尔德的信：他拒绝再提供食物和酒，承诺苦难很快会在天堂结束，并给尼克送去一份礼物。"],
+   ['D','The Trap','最后的晚餐（仅见于一份攻略）','outlast2',"布雷克想起挂在尖刺上的皮肉碎片，以及自己没能及时抓住她：这是童年时对杰西卡之死的罪疚。"],
+   ['D','Memo to a Corpse','最后的晚餐','outlast2',"尸体旁的便条：死者的兄弟控诉莱尔德和尼克因为他洒了酒而杀了他。"],
+   ['D','Gospel of the Scalled Christ','最后的晚餐','outlast2',"“鳞者”的福音：把身体如孩童般的莱尔德描述为诺斯最宠爱的“施洗者”。"],
+   ['G','The Hanged Man','最后的晚餐','outlast2',"布雷克拍下一具吊尸，把它错当成杰西卡，开始怀疑当年真正发生了什么。"],
+   ['D','I Took Your Rope','最后的晚餐','outlast2',"一份讽刺的遗书：有人拿走了滑轮上的绳子去上吊，还嘲笑诺斯的吝啬。"],
+   ['G','Til Death Do Us Part','最后的晚餐','outlast2',"布雷克想起他的父亲在母亲死后一个月也去世了，而他并没有生病。"],
+   ['G','Roots and Branches','学校屋顶（幻象）','outlast2',"学校里只剩下静电噪音：倒放的卢特米尔克感谢自己能陪伴孩子们走向成年，又一次暗指他的侵害。"]]],
+  ['耶利米哀歌 · 湖',[
+   ['D','Come With These Men','需要从下方爬过的房子','outlast2',"诺斯写给瓦尔的信：他请瓦尔自首，承诺不会让他承受不必要的痛苦，并保证自己依然爱他。"],
+   ['D','Old Traveler','湖中小岛','outlast2',"2015年一名技术员的日记，他在湖边测量微波塔的信号。揭示了默克夫的实验和一个可能存在的反馈回路。"],
+   ['D','The Enemy Waits','左边的房子，小船附近','outlast2',"湖边的文件：一名信徒请求两名同伴回去警告诺斯，那里潜伏着连信仰都无法面对的恐怖。"],
+   ['D','Towers of Metal','小船前的洞穴','outlast2',"湖边的文件：一名猎人向诺斯报告矿井后面有伪装起来的金属塔，他在附近产生幻象并失去了知觉。"],
+   ['D','Knoth\'s Gospel Ch. 3','树干旁，小船撞击之后','personajes',"第3章：将诺斯得到启示的时间定在1971年11月，当时他是阿尔伯克基一个负债累累的鞋匠。"]]],
+  ['士师记',[
+   ['G','Rain of Blood','欢迎','outlast2',"布雷克拍下血雨，尽量不踩到血以免留下脚印。"],
+   ['D','Knoth\'s Gospel Ch. 13','欢迎','personajes',"第13章：列举末日的征兆，比如接生婆磨利刀子，以及最受爱戴的门徒堕落，暗指瓦尔。"],
+   ['G','Pulse','计算机教室（幻象）','outlast2',"学校里只剩下静电噪音：倒放的卢特米尔克暗示是另一个人杀了杰西卡，罪责是共同的。"],
+   ['D','Knoth\'s Gospel Ch. 12','升天','personajes',"第12章：号召人们硬起心肠、磨利刀子、不要害怕那些预示敌基督到来的幻象。"],
+   ['G','I Have Lots of Friends','图书馆（幻象）','outlast2',"学校里只剩下静电噪音：倒放的卢特米尔克透露杰西卡是被谋杀的，不是自杀，而他保守了这个秘密。"],
+   ['D','Knoth\'s Gospel Ch. 7','布雷克对抗机器','personajes',"第7章：异象中的生物派诺斯作为以西结，去见一个虚假以色列的牧者们。"]]],
+  ['利未记',[
+   ['G','Descent','下降','outlast2',"在矿井里，布雷克觉得自己被困住、无路可逃，不过至少离琳恩很近。"],
+   ['D','Knoth\'s Gospel Ch. 11','下降','personajes',"第11章：预言“仇敌”——一个长着蜘蛛眼睛的生物——将由一位殉道的母亲在以西结的土地上生下。"],
+   ['G','Skinned Man','下降','outlast2',"布雷克在矿井里拍下一个被剥了皮的男人，明白异端们曾住在这里，并害怕自己已经找到了琳恩。"],
+   ['G','Skin Wallpaper','下降','outlast2',"布雷克拍下覆满人皮的墙壁，在那些面孔中寻找琳恩、他自己和杰西卡的脸。"],
+   ['D','Knoth\'s Gospel Ch. 14','下降','personajes',"第14章：敌基督将是一个女孩，她会在子宫中苏醒，若以西结不用刀与火杀死她，她就会腐化大地。"],
+   ['G','The Bone Arbor','下降','outlast2',"布雷克拍下一座骷髅拱门，思索着爱神与恨神其实是一回事。"],
+   ['D','The Atheist','瓦尔的重生','personajes',"一名被割掉舌头的信徒的信：追随瓦尔并再次做起噩梦之后，他对一切都失去了信仰。"],
+   ['D','Knoth\'s Gospel Ch. 15','瓦尔的重生','personajes',"福音的最后一章：一条基督之血的河流将医治列国，“仇敌”将永远倒下。"]]],
+  ['启示录',[
+   ['G','The Storm','琳恩所在洞穴的出口','outlast2',"童年的布雷克以为自己把杰西卡救出了学校，并说服自己那不是他的错。"],
+   ['G','Fire in the Sky','礼拜堂附近','outlast2',"天空在燃烧，婴儿即将出生。布雷克想起琳恩曾把杰丝当作小妹妹。"],
+   ['G','Dead Prophets','诺斯，最后','personajes',"诺斯死后，布雷克反复告诉自己，不能指望一个孩子做到什么，那一切都不是他的错。"],
+   ['G','She Will Never Die','礼拜堂后的院子','outlast2',"最后一段录像：布雷克向琳恩保证，女孩会平安无事，并会长大去完成她的使命。"]]]]},
+ tr:{t:'逃生：试炼',sub:'16个文件夹中的290份证据',chap:[["通往 Sinyala 之路（THE ROAD TO SINYALA）", [["D", "Easterman CIA Interview 1", "在试炼中随机出现的证据", "personajes", "1953年芝加哥一次审讯的记录：中情局特工杰姆森·劳勒就“洗脑”问题试探伊斯特曼，以及为什么在朝鲜的美国战俘选择留在共产党一方。"], ["D", "Easterman CIA Interview 2", "在试炼中随机出现的证据", "personajes", "审讯的后续：劳勒和伊斯特曼一致认为，共产主义和纳粹主义有着相同的信仰机制，它渗透进文化、广告和药物之中。"], ["D", "Easterman CIA Interview 3", "在试炼中随机出现的证据", "personajes", "劳勒提起伊斯特曼的兄弟在朝鲜之死，伊斯特曼不接受那是自杀；劳勒提出让他去香港研究被北朝鲜洗脑的实验对象。"], ["D", "Arrived in Hong Kong", "在试炼中随机出现的证据", "personajes", "伊斯特曼从香港写给妻子艾琳的信（1953）：描述他对受创战俘的首批访谈，以及他执意要推翻兄弟斯坦利所谓自杀的执念。"], ["D", "Science Opportunity", "在试炼中随机出现的证据", "personajes", "巨山的奥利维耶·巴兰奇克写信邀请伊斯特曼去洛斯阿拉莫斯；邀请中暗含着如果他拒绝就让他闭嘴的威胁。"], ["D", "Los Alamos", "在试炼中随机出现的证据", "personajes", "伊斯特曼在新墨西哥的日记：读了韦尼克博士那些似乎在谈论幽灵的笔记后，他感到困惑，因为那些结果都经过了验证。"], ["D", "The Horror in the Clay", "在试炼中随机出现的证据", "personajes", "日记：伊斯特曼在圣达菲找到一本通俗小说集，把洛夫克拉夫特那段著名的开篇套用在他在洛斯阿拉莫斯的新同事身上。"], ["D", "The Sake of the Future", "在试炼中随机出现的证据", "personajes", "伊斯特曼关于韦尼克的日记：有人警告他不要谈论韦尼克的纳粹过去，他怀疑韦尼克用微波和视觉刺激进行的实验，并承认自己对此人着迷。"], ["D", "Personnel Report", "在试炼中随机出现的证据", "personajes", "提交给默克夫董事会的报告，列出 LATHE 计划每月的死伤人数（囚犯、员工、访客），并建议立即关闭。"], ["D", "Transference", "在试炼中随机出现的证据", "personajes", "伊斯特曼的日记：他指责斯卡菲奥蒂密谋对付他，淡化 LATHE 的死亡人数，并警告如果计划失败，所有实验体都将被处理掉。"], ["D", "Lemonade", "在试炼中随机出现的证据", "personajes", "伊斯特曼决定改造 LATHE：把 Prime Assets 和 Ex-Pop 当作锻造新实验体的铁砧，这些新实验体“毫无特别之处”，而他将像神一样在幕后引导他们。"], ["D", "The Pivot, Part 1", "在试炼中随机出现的证据", "personajes", "与 Avellanos 和斯卡菲奥蒂会谈的记录：伊斯特曼解释说 Prime Assets 太有魅力了，他需要的是白纸一张的人，迷失而无助的人。"], ["D", "The Pivot, Part 2", "在试炼中随机出现的证据", "personajes", "伊斯特曼将他未来的实验体描述为温顺、被麻醉的边缘人；Avellanos 提起损失的数百万，伊斯特曼坚持说他们可以创造历史。"], ["D", "A Vertical Slice of the Human Brain", "在试炼中随机出现的证据", "personajes", "伊斯特曼写给巴兰奇克（抄送劳勒）的信，请求他建议继续资助 Sinyala，并宣布将进行一次操作性条件反射的概念验证。"], ["D", "The Unborn Homunculus", "在试炼中随机出现的证据", "personajes", "伊斯特曼绝望的日记：尸检显示刺激与损伤之间毫无关联；唯一不变的是对“Skinner Man”的共同幻象。他担心计划被关闭。"], ["D", "Homunculus", "在试炼中随机出现的证据", "personajes", "写给巴兰奇克的狂喜信件：验证成功了；顶叶损伤使得调整“皮层小人”并在大脑中植入预设行为成为可能。"], ["D", "Lathe Two Begins", "在试炼中随机出现的证据", "personajes", "官方备忘录：董事会和中情局批准 LATHE TWO，将疗法更名为“潜在能动性疗法”（Latent Agency Therapy），并要求与 MKULTRA、MKDELTA 和 MKNAOMI 共享结果。"], ["D", "Skinner Man Research", "在试炼中随机出现的证据", "personajes", "伊斯特曼的日记：LATHE 2 进展顺利；巴兰奇克要求他与回形针团队共享关于 Skinner Man 的数据，伊斯特曼否认这个形象与自己有关。"], ["D", "Latent Agency Design Part 1", "在试炼中随机出现的证据", "personajes", "斯卡菲奥蒂与伊斯特曼的会谈：伊斯特曼区分了创造一种行为与创造一种心理“情结”，后者把痛苦与一个故事结合在一起。"], ["D", "Latent Agency Design Part 2", "在试炼中随机出现的证据", "personajes", "伊斯特曼提议利用极端而矛盾的禁忌（以惩罚示爱、以暴力施怜）来掏空实验体的意义并植入情结。"], ["D", "Latent Agency Design Part 3", "在试炼中随机出现的证据", "personajes", "伊斯特曼解释说试炼的环境几乎不会改变：科伊尔和 Gooseberry 会以为自己统治着各自的世界，由此形成一座暴力熔炉，烧毁试剂的人格。"], ["D", "Scarfiotti Recommendation", "在试炼中随机出现的证据", "personajes", "西德尼·戈特利布（中情局）写给布拉德利·Avellanos 的信，推荐海军工程师摩西·斯卡菲奥蒂担任亚利桑那项目的设计师，并有艾伦·杜勒斯背书。"], ["D", "Scarfiotti Job Interview (excerpt)", "在试炼中随机出现的证据", "personajes", "斯卡菲奥蒂的求职面试：他称赞迪士尼乐园是引导人们在空间中移动的“行为建筑”，这一理念将启发试炼的设计。"], ["D", "Spoils of War, Part 1", "在试炼中随机出现的证据", "personajes", "伊斯特曼1954年在柏林的日记：他认为战争真正的战利品是文化，并赞赏纳粹的宣传和领导力。"], ["D", "Spoils of War, Part 2", "在试炼中随机出现的证据", "personajes", "第二篇，醉酒时所写：伊斯特曼认为广岛和核灭绝的威胁证明了如今一切皆被允许。"], ["D", "Idealogical Remodeling", "在试炼中随机出现的证据", "personajes", "在香港的日记：伊斯特曼研究中国的洗脑，得出结论认为大规模的“思想改造”更为有效；受害者是破碎的孩子，而不是被编程的机器。"], ["D", "Doctor Skinner", "在试炼中随机出现的证据", "personajes", "伊斯特曼讲述，在给一名士兵服用苯丙胺后，治疗因幽灵般的“斯金纳医生”出现而中断；那名实验体脸上从此凝固着恐惧的表情。"], ["D", "To Sinyala", "在试炼中随机出现的证据", "personajes", "1955年的日记：伊斯特曼来到亚利桑那沙漠中那座将成为 Sinyala 的仓库，规划设施，要求一名建筑师，表现得十分乐观。"], ["D", "Orbem Solis", "在试炼中随机出现的证据", "personajes", "服用LSD之后，伊斯特曼得出结论：真正的魅力需要让人无法认知且致命危险，就像太阳一样，会刺瞎注视它的人。"], ["D", "Charismatic Authority", "在试炼中随机出现的证据", "personajes", "受圣保罗启发，伊斯特曼主张魅力不是神赐的天赋，而是可以被制造并用作武器的东西；劳勒对他的工作表示怀疑。"], ["D", "The Eyes of Dr. Wernicke", "在试炼中随机出现的证据", "personajes", "伊斯特曼描述韦尼克那种富有魅力、近乎萨满的气场，他的眼睛似乎会改变大小；他不禁思考这种吸引力对他的科学是有益还是有害。"]]], ["Gooseberry 与科伊尔（GOOSEBERRY & COYLE）", [["D", "Gooseberry at Holmesburg", "在试炼中随机出现的证据", "collections", "克莱德·佩里发给 Avellanos 的电传：他在霍姆斯堡监狱找到了菲莉丝·富特曼（Mother Gooseberry），她因克利格曼医生的皮肤病学实验而毁容，却出人意料地健康。"], ["D", "Gooseberry Background", "在试炼中随机出现的证据", "collections", "克莱德·佩里关于菲莉丝·富特曼生平的电传：牙医之女，用木偶逗病人，主持“The Mother Gooseberry Hour”，在警方突袭时用电钻杀死了两名警察。"], ["D", "The Raid on Futterland", "在试炼中随机出现的证据", "collections", "1955年关于突袭 Futterland 演播室的剪报：Mother Gooseberry 被控用她的“牙科滴剂”让孩子们对麻醉药成瘾，并被控绑架和共谋。"], ["D", "Gooseberry Interview", "在试炼中随机出现的证据", "collections", "佩里报告说菲莉丝头脑清醒、极具魅力，会在孩童角色和借木偶出现的亡父角色之间切换，能支配囚犯和看守；他推荐她加入 LATHE。"], ["D", "Coyle Surveillance, Part 1 of 2", "在试炼中随机出现的证据", "collections", "佩里对俄克拉何马警长莱兰·科伊尔的监视报告：残酷的童年、三K党成员身份、战争期间他所在连队的可疑死亡，以及转入警界。"], ["D", "Coyle Surveillance, Part 2 of 2", "在试炼中随机出现的证据", "collections", "第二部分：科伊尔靠监狱劳役和敲诈发家，他的几任妻子和家人都死于可疑的情况，而他极具魅力、广受欢迎。"], ["D", "Coyle Interview", "在试炼中随机出现的证据", "collections", "佩里假装行贿与科伊尔会面；科伊尔识破骗局，把他痛打一顿，打断了他的手指。即便如此，佩里仍推荐他加入 LATHE。"], ["D", "Prime Asset Context", "在试炼中随机出现的证据", "collections", "伊斯特曼与克莱德·佩里的对话：伊斯特曼向他解释，Prime Assets 必须是魅力和信仰的极端来源，稀有且极其危险。"], ["D", "Hitler Versus Mussolini", "在试炼中随机出现的证据", "collections", "伊斯特曼引用荣格对墨索里尼（只是受欢迎）与希特勒（真正有魅力）的比较，要求佩里找到能把人群变成暴民的“巫师”。"]]], ["实验种群（EXPERIMENTAL POPULATION）", [["D", "Charity Savings", "在试炼中随机出现的证据", "juicios", "Avellanos 给斯卡菲奥蒂的便条：董事会非常喜欢用慈善中心来填充试炼所节省的税款，这些中心还能用来掩藏中情局的不透明资金。"], ["D", "Charity Outreach", "在试炼中随机出现的证据", "juicios", "备忘录：数十家默克夫慈善救助中心已在美国许多城市招募“病人”，并对公众隐藏公司的品牌。"], ["D", "Experimental Population Transit", "在试炼中随机出现的证据", "juicios", "默克夫收购了一家牲畜运输公司，用运牛车厢把被注射镇静剂、蒙着头的志愿者运往 Sinyala，以降低成本。"], ["D", "Guidelines", "在试炼中随机出现的证据", "juicios", "LATHE TWO 的备忘录，引入按原型和强化程度对 Ex-Pop 进行分类，以便将其分配到试炼的各个环境中。"], ["D", "General Ex-Pop", "在试炼中随机出现的证据", "juicios", "普通原型档案：“可以消失”的男人（瘾君子、囚犯、异见者、流浪汉），几乎未经强化，被视为可抛弃的。"], ["D", "Heavy Ex-Pop", "在试炼中随机出现的证据", "juicios", "Heavy 档案：出于军事目的被注射激素、拉长四肢的青少年；体型巨大、心智幼稚，被训练得服从命令。"], ["D", "Pouncers", "在试炼中随机出现的证据", "juicios", "Pouncer 档案：巨山中被用于“读心”实验的偏执病人，他们把金属扎进皮肤，像捕食者一样潜伏。"], ["D", "Screamers", "在试炼中随机出现的证据", "juicios", "Screamer 档案：源自纳粹的剥夺睡眠实验和改变声带的治疗，它们发出引起恐慌的尖叫。"], ["D", "Imposters", "在试炼中随机出现的证据", "juicios", "冒名者档案：戴着乳胶面具模仿试剂的 Ex-Pop，用来教会试剂不要相信任何人；他们手持简易刀具。"], ["D", "Berzerkers", "在试炼中随机出现的证据", "juicios", "Berserker 档案：一项梅毒武器化实验中的囚犯，失明且疯狂，以极端的力量和攻击性作为补偿。"], ["D", "Pushers", "在试炼中随机出现的证据", "juicios", "Pusher 档案：被化学品逼疯的 Sinyala 前员工，配备喷雾器来散播他们自己调配的致幻混合物。"], ["D", "Night Hunters", "在试炼中随机出现的证据", "juicios", "Night Hunter 档案：植入了基于纳粹“Vampir”技术的夜视装置的士兵，他们自认为是神话生物或一种新的掠食物种。"], ["D", "Molotovs", "在试炼中随机出现的证据", "juicios", "Molotov 档案：火神的崇拜者，背着汽油罐，从面具中喷火，并感激烧伤带来的痛苦。"], ["D", "Biters", "在试炼中随机出现的证据", "juicios", "Biter 档案：劳改营的前囚犯，在莉莉娅·博戈莫洛娃的影响下自残愈演愈烈；他们的手臂被截去，并被铁链锁住。"], ["D", "Autotomy", "在试炼中随机出现的证据", "juicios", "简短便条：因自残而接受治疗的实验体在强化后必须受到监视，任何试图说话的举动，哪怕只是一声咕哝，都必须记录在案。"]]], ["美国世纪（THE AMERICAN CENTURY）", [["D", "Freedom in Global Leadership", "在试炼中随机出现的证据", "trials", "Avellanos 向董事会提出的方案（1949）：为资助亚洲反共势力的中情局网络提炼海洛因，作为无限的收入来源和法律保护伞。"], ["D", "Agency Partners", "在试炼中随机出现的证据", "trials", "Avellanos 写给劳勒的信：得知中情局在寻找另一家承包商后，他以威胁的语气提醒对方，两人都握有对方的把柄。"], ["D", "Collateral Damage", "在试炼中随机出现的证据", "trials", "剪报：德克萨斯一座基地的一名飞行员在接受一位“白衣女子”的口香糖后陷入空白状态，屠杀了一家人，暗示这是一次精神控制实验。"], ["D", "Blowback", "在试炼中随机出现的证据", "trials", "劳勒写给 Avellanos 的信，他对圣安东尼奥的罪行感到恶心：中情局正在努力不让媒体把它与空军基地或他们的活动联系起来。"], ["D", "Pushback", "在试炼中随机出现的证据", "trials", "Avellanos 的回信：他把屠杀轻描淡写为一次小挫折，并提出 Sinyala 作为解决方案，让这类实验远离公众和国会的视线。"], ["D", "Dien Bien Phu", "在试炼中随机出现的证据", "trials", "伊斯特曼、Avellanos 与劳勒的会谈（1955）：他们向中情局推销 LATHE，称其为一种“部署信仰”、制造意见领袖的无声武器，可替代在印度支那的核战争。"], ["D", "Tool of Belief", "在试炼中随机出现的证据", "trials", "续：Avellanos 主张在国内用于对抗共产主义，伊斯特曼认为魅力决定了第二次世界大战的结局；劳勒仍有疑虑。"], ["D", "Vietnam", "在试炼中随机出现的证据", "trials", "伊斯特曼的日记（1959）：面对为越南订购的、被训练成在城市环境中自毁的试剂，他思索世界正开始模仿试炼。"], ["D", "The Mines", "在试炼中随机出现的证据", "trials", "劳勒从摩洛哥打来电话：中情局请求默克夫在非洲提供协助，事关几座对抢先苏联至关重要的铀矿。"], ["D", "Bay of Pigs, Prelude", "在试炼中随机出现的证据", "trials", "劳勒透露苏联已经知道猪湾入侵计划，但行动仍将继续；Avellanos 暗示默克夫在古巴有自己的利益。"], ["D", "Bay of Pigs, Aftermath", "在试炼中随机出现的证据", "trials", "猪湾行动失败后，Avellanos 写给劳勒的一封讽刺信件，遗憾他们的资产不在现场，并建议关注阿尔及利亚。"]]], ["变异者（VARIATORS）", [["D", "A Visitor", "在试炼中随机出现的证据", "juicios", "伊斯特曼的日记：韦尼克在睡眠室里徘徊，观察熟睡的试剂，甚至参与他们的治疗；伊斯特曼视其为对 LATHE 2 的威胁。"], ["D", "We Need Nightmares", "在试炼中随机出现的证据", "juicios", "Avellanos 与劳勒的通话：他们介绍了与韦尼克在洛斯阿拉莫斯的实验室共同创建的 GEISTER 计划；中情局批准了，因为它需要“噩梦”作为武器。"], ["D", "GEISTER Proposal to Board", "在试炼中随机出现的证据", "juicios", "Avellanos 向董事会提议，利用试剂之间（如0877号）对“Skinner Man”的共同幻觉，因为它具有巨大的商业潜力。"], ["D", "GEISTER Approval", "在试炼中随机出现的证据", "juicios", "董事会批准 GEISTER，由韦尼克和洛斯阿拉莫斯负责；一张手写便条警告董事会抱有危险的期望。"], ["D", "Cuban Adventure", "在试炼中随机出现的证据", "juicios", "Avellanos 写给劳勒的信，为一次在古巴使用试剂、却杀错目标的行动辩护，称其为一次有用且廉价的实地试炼。"], ["D", "Snow in Cuba", "在试炼中随机出现的证据", "juicios", "劳勒说戈特利布仍为古巴的事大发雷霆，但他手上有兰利的一份新分析，提议在拉斯维加斯见面，以便抓住机会。"], ["D", "Cold Future, 1 of 2", "在试炼中随机出现的证据", "juicios", "劳勒向 Avellanos 展示分析报告，显示核战争的可能性很高，还会出现气温极端的核冬天；Avellanos 露出微笑。"], ["D", "Cold Future, 2 of 2", "在试炼中随机出现的证据", "juicios", "Avellanos 推断中情局想要即使冻死也要完成任务的特工，并承诺默克夫会提供，只是价格不菲。"], ["D", "Endless Winter", "在试炼中随机出现的证据", "juicios", "Avellanos、斯卡菲奥蒂与伊斯特曼就建造冬季试炼进行会谈；斯卡菲奥蒂暗示劳勒对 Avellanos 有私人兴趣，他们预计试剂的死亡人数将大幅增加。"], ["D", "Gottlieb is Uncomfortable", "在试炼中随机出现的证据", "juicios", "戈特利布告诉斯卡菲奥蒂，他在一次试炼中听到一名实验体说出了他的名字，并提议引进一位与731部队有关的日本医生。"], ["D", "Chemicals in Translation, 1 of 2", "在试炼中随机出现的证据", "juicios", "Avellanos 与草村纯医生的会面（有翻译在场），草村索要戈林随身携带的那种药物，并赋予战争药物一种灵性价值。"], ["D", "Chemicals in Translation, 2 of 2", "在试炼中随机出现的证据", "juicios", "草村解释说，他想通过强制做梦或想象中的创伤来放大身体创伤；翻译几乎无法理解他的想法。"], ["D", "Toxic Shock Approved", "在试炼中随机出现的证据", "juicios", "董事会批准在伊斯特曼领导下、由草村担任顾问的 TOXIC SHOCK 计划，并警告员工将使用一种极其危险的气体。"], ["D", "New Friends", "在试炼中随机出现的证据", "juicios", "Avellanos 写给巴兰奇克的信，请他把草村介绍给韦尼克，并建议加强安保，因为草村往往会“沉迷于他的爱好”（下毒）。"], ["D", "The Opportunist", "在试炼中随机出现的证据", "juicios", "伊斯特曼为古巴的惨败辩解；Avellanos 透露那名试剂只完成了其中一起谋杀，另外七起是一个投机的黑帮分子干的。"], ["D", "Lupa", "在试炼中随机出现的证据", "juicios", "Avellanos 查明那个投机者是路易斯安那一个绰号“Lupara”或“Lupa”的黑帮分子，并宣布将派克莱德·佩里去调查他。"], ["D", "Politicians", "在试炼中随机出现的证据", "juicios", "伊斯特曼情绪失控，殴打了一名员工，同时叫喊着他们创造的是领袖和殉道者，而不是毒气战的士兵，Prime Assets 才是关键。"], ["D", "Family Archetypes", "在试炼中随机出现的证据", "juicios", "伊斯特曼向 Avellanos 提议在同一场试炼中集结多名 Prime Assets；Avellanos 认为这既不负责任又致命，但对这个主意露出了微笑。"], ["D", "The Prod and the Toaster", "在试炼中随机出现的证据", "juicios", "斯卡菲奥蒂写给技术员科尼利厄斯·诺克斯的信，要求他加固试炼中的机器，因为科伊尔警长会用电击警棍让“烤面包机”失灵。"], ["D", "Prime Time Cleanup", "在试炼中随机出现的证据", "juicios", "备忘录：董事会批准 PRIME TIME，在同一场试炼中同时释放多名 Prime Assets；清洁人员翻倍，预计试剂会出现精神错乱。"], ["D", "Her Handwriting", "在试炼中随机出现的证据", "juicios", "关于 Amelia 涂鸦泛滥的会议：试剂们已将她奉为救世主般的人物；伊斯特曼提议重启 Prime Time，包括弗朗哥在内。"], ["D", "Thought Leaders", "在试炼中随机出现的证据", "juicios", "伊斯特曼提议在草村的协助下将某位 Prime Asset 引入试炼；斯卡菲奥蒂认为这很危险，而 Avellanos 想把它作为塑造政客的技术卖给中情局。"], ["D", "Stare Down the Sun", "在试炼中随机出现的证据", "juicios", "伊斯特曼胡言乱语的日记：“凝视太阳”之后，他在镜中看到自己秃头重生，把荣格与太阳崇拜混为一谈，自命为一位重生的神。"], ["D", "Mirror Image", "在试炼中随机出现的证据", "juicios", "伊斯特曼亲自试用克雷斯的药物 MIVIM，它能让视觉颠倒；他描述了这次体验，并指出安全漏洞已被堵上。"], ["D", "Drowning", "在试炼中随机出现的证据", "juicios", "伊斯特曼的日记：有人要求他削弱他的“孩子们”对火的喜爱；他自称历史的奴隶，并构想出一种在污秽液体中溺水的疗法。"], ["D", "Deep Burn Authorization", "在试炼中随机出现的证据", "juicios", "董事会批准 DEEP BURN；对试剂使用的“水”不可饮用，来源于人和动物，员工必须进行消毒。"], ["D", "Too Many Pyromaniacs", "在试炼中随机出现的证据", "juicios", "劳勒向 Avellanos 抱怨，派往实地的试剂不分青红皂白地纵火，而不是精准的刺客，有暴露中情局的风险。"], ["D", "Biohazard Hardened", "在试炼中随机出现的证据", "juicios", "给斯卡菲奥蒂的报告：生物废物清除区已完工，出口密封、有监控，处决装置的花费超出了预算。"], ["D", "Revision Therapy", "在试炼中随机出现的证据", "juicios", "董事会在严格保密下批准修正疗法（REVISION THERAPY），甚至对巨山、洛斯阿拉莫斯和中情局也隐瞒结果。"], ["D", "Revision Conception", "在试炼中随机出现的证据", "juicios", "伊斯特曼的日记：Amelia 依然活在试剂们的想象中，他得出结论：必须由他们亲手摧毁她。"], ["D", "Beyond Invasion", "在试炼中随机出现的证据", "juicios", "Avellanos 告诉伊斯特曼，也门的一次暗杀未遂揭示了反制行动的市场空白，并给了他预算；伊斯特曼已经有了一个主意。"], ["D", "Hot and Bothered", "在试炼中随机出现的证据", "juicios", "伊斯特曼警告说，试剂们正在把莉莉娅奉为救世主，打破了家庭的平衡，他提议建立一个任何 Prime Asset 都能成为他们神明的体系。"], ["D", "Project Prime Roulette", "在试炼中随机出现的证据", "juicios", "董事会批准 PRIME ROULETTE，对参与的试剂加强监视，以防出现模仿言语或幻听。"], ["D", "Guff", "在试炼中随机出现的证据", "juicios", "一名外科医生向伊斯特曼报告，一名脊柱粉碎的试剂仍然神志清醒，并说着一种未知的语言；伊斯特曼要求见他。"], ["D", "Raisins", "在试炼中随机出现的证据", "juicios", "斯卡菲奥蒂要求诺克斯减少试炼中抽血机的事故，那台机器会把实验体抽干得“像葡萄干一样”。"]]], ["Sinyala 人力资源部（SINYALA H.R.）", [["D", "REAGENT 0877 SURVEILLANCE", "在试炼中随机出现的证据", "trials", "克莱德·佩里关于对已释放的0877号试剂第28天监视的电传：生活规律，激活测试结果令人满意；他请求调岗。"], ["D", "Reagent 0946 Surveillance Part 1", "在试炼中随机出现的证据", "trials", "佩里报告0946号试剂奇怪的一天：他踩到一只掉下来的鸟，又哭又笑，声称是自己用意念把它弄下来的；激活测试顺利通过。"], ["D", "Reagent 0946 Surveillance Part 2", "在试炼中随机出现的证据", "trials", "佩里报告，在看到0946号试剂尾随几个青少年后，他不得不将其清除；他建议将其归档为条件反射训练失败。"], ["D", "Reagent 0877 To Los Alamos", "在试炼中随机出现的证据", "trials", "Avellanos 命令佩里抓捕0877号试剂——一名神父的忏悔让此人引起了关注——并把他带到洛斯阿拉莫斯。"], ["D", "Reagent 0877 Send More", "在试炼中随机出现的证据", "trials", "巴兰奇克向伊斯特曼索要更多像0877号这样的试剂，后者的梦境疗法给了回形针科学家们灵感。"], ["D", "Reagent 0877 Penicilin", "在试炼中随机出现的证据", "trials", "巴兰奇克警告 Avellanos，韦尼克的实验室对 Sinyala 的试剂有着可疑的执念，纳粹科学家们也藏着秘密。"], ["D", "Request For Transfer", "在试炼中随机出现的证据", "trials", "克莱德·佩里写给董事会的信：在一次监视中腿部和颅骨严重受伤后，他辞去收藏部的职务，请求调岗。"], ["D", "Typos", "在试炼中随机出现的证据", "trials", "佩里向伊斯特曼抱怨泄露出去的内部文件中有错字、日期抄错和历史错误，并威胁要去找董事会。"], ["D", "A Leak, Part 1", "在试炼中随机出现的证据", "trials", "Avellanos 告诉佩里，数百份内部文件出现在了试炼的环境中；他们怀疑有内鬼或某个发了疯的员工。"], ["D", "A Leak, Part 2", "在试炼中随机出现的证据", "trials", "Avellanos 认为试剂们被大量使用了失忆药物，风险不大，但承认存在内鬼，并提议佩里组建历史精炼部。"], ["D", "A Leak, Part 3", "在试炼中随机出现的证据", "trials", "Avellanos 为新部门确定了三项任务：查明泄密源头、从试炼中收回文件，以及散布虚假信息以对抗反默克夫的叙事。"], ["D", "All but One", "在试炼中随机出现的证据", "trials", "佩里审讯技术员诺克斯：除了 Night Hunter 之外，所有 Ex-Pop 原型的档案都泄露了，而1958年的记录指向的正是他。"], ["D", "Shuttle Switching System", "在试炼中随机出现的证据", "trials", "伊斯特曼向董事会提交了用于升级疗法（ESCALATION THERAPY）的环境间运输车系统预算，这一疗法会把试炼串联起来；他还预先把安全故障归咎于斯卡菲奥蒂。"], ["D", "Escalation", "在试炼中随机出现的证据", "trials", "伊斯特曼的日记：他厌倦了各种要求，构想将试炼串联起来；他在一位同事周围看到一圈蛇冠，承认自己需要放松。"], ["D", "Collection Setbacks", "在试炼中随机出现的证据", "trials", "Avellanos 写给西拉斯·尼斯利（巨山人力资源部）的信，提议交换实验体；在附言中她提到了克莱德·佩里之死。"], ["D", "Behavioral Markers", "在试炼中随机出现的证据", "trials", "尼斯利饶有兴趣地回信，提到韦尼克秘密前往海地，并送来了候选人，其中包括一名以前就和韦尼克打过交道的年轻女子。"], ["D", "Reviewing and Selecting", "在试炼中随机出现的证据", "trials", "伊斯特曼和尼斯利审阅 Prime Asset 候选人；他们谈到一名俄国女子，她的经历（列宁格勒围城、森林中的一件事）尚无法证实。"], ["D", "Acolytes or Investors", "在试炼中随机出现的证据", "trials", "尼斯利解释说，那名女子的细节来自一个被她控制的男人，那人来的时候已经支离破碎；会面期间伊斯特曼一直纠缠尼斯利。"], ["D", "Her Tongue", "在试炼中随机出现的证据", "trials", "他们谈到候选人舌头的异常（类似蛇的舌头）；着迷的伊斯特曼不顾成本和风险，下令把她带到 Sinyala。"], ["D", "Bizarre Millionaire Suicide", "在试炼中随机出现的证据", "trials", "瑞士剪报：百万富翁雅克·特雷古埃离奇死亡，他的财富据说在捐赠中化为乌有，暗示他与莉莉娅有关。"], ["D", "TV is the Future", "在试炼中随机出现的证据", "trials", "Avellanos 和劳勒谈论加里·鲍尔斯事件造成的损害以及与 Lupara 合作的古巴行动；Avellanos 向中情局提议利用电视操纵政治。"], ["D", "TV Proposal", "在试炼中随机出现的证据", "trials", "Avellanos 告诉斯卡菲奥蒂，中情局买下了伊斯特曼的电视方案，这是一条直通美国人头脑的途径。"], ["D", "TV Puppets 1 of 2", "在试炼中随机出现的证据", "trials", "伊斯特曼认为肯尼迪的魅力只是来自电视，并提议打造两个电视“木偶”来操控整个政治马戏团。"], ["D", "TV Puppets 2 of 2", "在试炼中随机出现的证据", "trials", "伊斯特曼详述了试炼中的试炼等场景，其中有在幕后操纵的一次性明星；斯卡菲奥蒂明白他指的是克雷斯双胞胎。"], ["D", "Dulles Thrilled", "在试炼中随机出现的证据", "trials", "Avellanos 和巴兰奇克庆祝卢蒙巴遇刺——默克夫参与其中并将向中情局开账单——并对肯尼迪进行揣测。"], ["D", "The General", "在试炼中随机出现的证据", "trials", "劳勒要求 Avellanos 加快抓捕“The General”，此人的活动在斯普特尼克之后变得咄咄逼人，可能暴露中情局的援助。"], ["D", "Calling All Patriots", "在试炼中随机出现的证据", "trials", "在科伊尔家中发现的一份极端民族主义传单，号召爱国者参加军事训练；佩里的一张便条排除了其与 The General 的直接联系。"], ["D", "Ant Farm", "在试炼中随机出现的证据", "trials", "劳勒说肯尼迪不会派兵去老挝，而杜勒斯想在丛林中自行其是；他认为如果默克夫能控制住问题，其新项目将非常理想。"]]], ["未来逃生的幽灵（GHOSTS OF OUTLAST FUTURE）", [["D", "The Horny Cobbler", "在试炼中随机出现的证据", "murkoff", "佩里在沃斯堡监视1616号试剂：他因猥亵一名女顾客被解雇，出现记忆空白，手拿金属物品转圈，直到总是朝向西北方。"], ["D", "Albuequerque", "在试炼中随机出现的证据", "murkoff", "简短电传：1616号试剂变卖了自己的财物，搭上一辆前往阿尔伯克基的巴士。"], ["D", "A Lethal Trigger", "在试炼中随机出现的证据", "murkoff", "在阿尔伯克基，1616号用前后矛盾的资料找工作，并与一名女子去了酒店；激活测试导致了致命后果，需要清理。"], ["D", "Built for Comfort", "在试炼中随机出现的证据", "murkoff", "1616号试剂（自称“沙利文”）与酒店那名女子之间的调情对话记录（可能是理查德·特拉格/沙利文的起源）。"], ["D", "Human Compass", "在试炼中随机出现的证据", "murkoff", "1616号什么都不记得，继续充当“人肉罗盘”；佩里在地图上标出他的方向，这些方向都汇聚在 Sinyala 附近，仿佛他在接收某个信号。"], ["D", "Myasis", "在试炼中随机出现的证据", "murkoff", "佩里告诉伊斯特曼，他在洛斯阿拉莫斯看到前0877号试剂的伤口里有蛆，而此人正与韦尼克商谈自己的疗法；伊斯特曼勃然大怒。"], ["D", "Eccentricities of Hygiene", "在试炼中随机出现的证据", "murkoff", "员工通知：由洛斯阿拉莫斯负责的前0877号试剂将于二月观摩试炼；不必为他古怪的举止和卫生习惯感到惊慌。"]]], ["Lupara（LUPARA）", [["D", "AKA Il Bambino", "在试炼中随机出现的证据", "collections", "Avellanos 发给佩里的电传：中情局失去了黑帮老大萨尔瓦托雷·巴尔比之子弗朗哥·巴尔比的踪迹；电传概述了他的情况，并警告他十分危险。"], ["D", "Age Twelve", "在试炼中随机出现的证据", "collections", "佩里报告弗朗哥的过去：12岁首次杀人，当过杀手和讨债人，犯有出于性动机的罪行，与父亲的妻子有私情，颅骨有缺陷。"], ["D", "Counter-Revolutionary", "在试炼中随机出现的证据", "collections", "佩里证实弗朗哥曾随中情局参与对古巴的反卡斯特罗突袭，滥杀无辜，因此被逐出行动。"], ["D", "The Gator Hook", "在试炼中随机出现的证据", "collections", "佩里探访佛罗里达的一家低档酒吧 Gator Hook Lounge，那里的妓女向他描述了弗朗哥的嗜好和阳痿，认为他很危险。"], ["D", "Honey Island", "在试炼中随机出现的证据", "collections", "佩里监视一名与弗朗哥有来往的妓女，发现她已遇害，而藏在尸体下面的弗朗哥伏击了他，使他身受重伤。"], ["D", "Get Barbi", "在试炼中随机出现的证据", "collections", "正在从颅骨和腿部手术中康复的佩里确认了弗朗哥·“Lupara”·巴尔比的位置，并在极其谨慎的前提下推荐他加入 LATHE。"], ["D", "The Heroin Angle", "在试炼中随机出现的证据", "collections", "劳勒和 Avellanos 谈论古巴危机带来的中情局资金，以及弗朗哥在海洛因生意中的出色表现。"], ["D", "What's Paying for This", "在试炼中随机出现的证据", "collections", "Avellanos 给斯卡菲奥蒂的便条：新环境必须是一座由试剂运作的真正的海洛因提炼厂，因为一切都靠它来买单。"], ["D", "Integrity of the Enclosure", "在试炼中随机出现的证据", "collections", "斯卡菲奥蒂要求董事会为提炼厂环境加强安保，因为试剂将接触到腐蚀性化学品和炸药，并预先把责任推给伊斯特曼。"], ["D", "Angelina", "在试炼中随机出现的证据", "collections", "伊斯特曼坚持把码头环境中的那艘船命名为“Angelina”，取自弗朗哥的继母兼情人，并要求它漂浮在某种液体上，作为子宫的象征。"], ["D", "Totem", "在试炼中随机出现的证据", "collections", "关于是否让弗朗哥保留霰弹枪的讨论：伊斯特曼认为拿走它就等于阉割他；他们商定给他空包弹。"], ["D", "Teething", "在试炼中随机出现的证据", "collections", "弗朗哥用骨头碎片和牙齿当弹药；面带病容的伊斯特曼决定把“他的玩具”留给他，因为它能在试剂身上引发大脑活动。"], ["D", "Considering the Totem", "在试炼中随机出现的证据", "collections", "伊斯特曼的日记：他提议向NASA提供可抛弃的飞行员，并让一名下属用弗朗哥的枪指着自己，以感受其精神力量。"], ["D", "Not Unpleasant", "在试炼中随机出现的证据", "collections", "伊斯特曼描述把弗朗哥霰弹枪的枪管含进嘴里时的着迷感受，把枪管比作一位魅力人物的凝视。"]]], ["Amelia（AMELIA）", [["D", "The Eighth Word", "在试炼中随机出现的证据", "amelia", "一份试炼报告：1733号试剂在一具尸体上刻下一串词语（所有人、贪婪、悔恨……），直到 Ex-Pop 袭击了她。"], ["D", "An Apology", "在试炼中随机出现的证据", "amelia", "对垂死的1733号试剂的审讯：她在麻醉中向“Amelia”请求原谅，却否认知道那是谁；不久后死去。"], ["D", "Mr. Fixit", "在试炼中随机出现的证据", "amelia", "斯卡菲奥蒂审问诺克斯，关于一台来历不明、出现在试炼中并发出奇怪静电声的收音机，诺克斯把它拿走并烧掉了磁带。"], ["D", "Biohazard", "在试炼中随机出现的证据", "amelia", "备忘录：PROJECT COUNTDOWN 使生物废物量急剧增加，清理小组要求更多资源。"], ["D", "Chum", "在试炼中随机出现的证据", "amelia", "斯卡菲奥蒂因“碎肉桶”以及结核病和肝炎的爆发要求增加清理预算；Avellanos 以预算已定为由拒绝。"], ["D", "CAYGO", "在试炼中随机出现的证据", "amelia", "备忘录：试剂们将在试炼中收集生物废物，作为有奖励的“子项目”，但不得进入废物运输车。"], ["D", "Finely Textured Beef", "在试炼中随机出现的证据", "amelia", "Avellanos 通报购买了工业粉碎机，将尸体绞成浆糊埋在沙漠里，同时关闭旧的废物处理厂。"], ["D", "Collateral Psychosis", "在试炼中随机出现的证据", "amelia", "员工通知：长期接触试剂通行区的精神活性物质可能导致精神错乱；受影响者可能会被转入 Ex-Pop。"], ["D", "Maskless", "在试炼中随机出现的证据", "amelia", "备忘录：四名试剂进入码头的一场试炼，只出来了三个，第四个连尸体都没有；此外还发现一个没戴面具、昏迷不醒的 Pusher。"], ["D", "Lab Rat", "在试炼中随机出现的证据", "amelia", "克莱德·佩里报告，四名试剂中有三人的记录被删除，并且有环境之外的活动迹象：他断定有一名试剂逃跑了。"], ["D", "Blame", "在试炼中随机出现的证据", "amelia", "Avellanos 和伊斯特曼对逃亡事件感到震惊，向董事会隐瞒了此事，并认为斯卡菲奥蒂可能知道周界的薄弱之处。"], ["D", "The Snitch", "在试炼中随机出现的证据", "amelia", "伊斯特曼字迹颤抖的日记：0877号试剂告诉他，逃亡的传闻几周前就在流传；他对失控这件事耿耿于怀。"], ["D", "Interrogations", "在试炼中随机出现的证据", "amelia", "佩里报告，接受审讯的三名试剂坚称他们进去时就没有第四个人；酷刑对他们几乎不起作用。"], ["D", "Amelia", "在试炼中随机出现的证据", "amelia", "伊斯特曼的日记：在对同伙实施麻痹性创伤疗法时，0741号试剂说出了逃亡者的名字——Amelia，他们把她奉为先知。"], ["D", "Co-Conspirator", "在试炼中随机出现的证据", "amelia", "Avellanos 在档案中发现1733号试剂几个月前就提到过 Amelia；心烦意乱的伊斯特曼要求阅读记录。"], ["D", "CO-CONSPIRATOR INTERROGATION 1 OF 2", "在试炼中随机出现的证据", "amelia", "1959年对1733号试剂关于她所写词语的审讯：她解释说她的朋友把悔恨视为自由意志的证明，并在威胁下说出了她的名字：Amelia。"], ["D", "CO-CONSPIRATOR INTERROGATION 2 OF 2", "在试炼中随机出现的证据", "amelia", "1733号解释说“贪婪”是对手的弱点，并把 Amelia 比作摩西——她本可以独自得救，却拯救了所有人。"], ["D", "RIP Clyde Perry", "在试炼中随机出现的证据", "amelia", "给董事会的报告：历史精炼部主管克莱德·佩里因公殉职；在编造出一个体面的死因之前，他将保留职位。"], ["D", "Amelia Captured", "在试炼中随机出现的证据", "amelia", "警报通知：2427号试剂 Amelia Collier 已被抓获；继续封锁，暂停重生计划，搜捕她的同伙。"], ["D", "What You Get", "在试炼中随机出现的证据", "amelia", "伊斯特曼的日记：佩里把 Amelia 逼入绝境，自己却被碾死在轨道上；Amelia 被公开展示，以儆效尤。"], ["D", "Speaking of Crucifixions", "在试炼中随机出现的证据", "amelia", "一次会议上，Avellanos 和伊斯特曼为把 Amelia 吊在睡眠室当作威慑性的“耶稣”辩护；斯卡菲奥蒂认为这很下流。"], ["D", "Enough Rope", "在试炼中随机出现的证据", "amelia", "伊斯特曼计划给试剂们“放线”，让他们自相残杀；Avellanos 估计逃跑的试剂有数百名，伊斯特曼拿出了1616号（诺斯）的档案。"], ["D", "Our Shepherd", "在试炼中随机出现的证据", "amelia", "伊斯特曼提议激活1616号试剂诺斯——此人富有魅力，且离 Sinyala 不远——让他作为牧者，出于一个隐秘的目的召集逃跑的试剂。"], ["D", "Here be Dragons", "在试炼中随机出现的证据", "amelia", "伊斯特曼的日记：Amelia 的同伙、0741号试剂西奥·诺达克什么都不记得，但伊斯特曼直觉存在一个隐秘的网络，并把这种情形比作相信龙的存在。"], ["D", "Emergent Will", "在试炼中随机出现的证据", "amelia", "伊斯特曼就“egregor”审问0741号——一种拥有自己意志、令 Amelia 的追随者着魔的集体心智——并要求知道她在计划什么。"], ["D", "Urgent Care", "在试炼中随机出现的证据", "amelia", "备忘录：伊斯特曼下令将因缺氧和脱水的 Amelia 从睡眠室放下来送去紧急救治，并实施最高级别安保。"], ["D", "Construction Report", "在试炼中随机出现的证据", "amelia", "斯卡菲奥蒂向董事会报告漏洞已封堵；他们留下了一个通往未使用环境 PROJECT SCAVENGER 的缺口，并在准备一个新环境。"], ["D", "Smiling in Her Sleep", "在试炼中随机出现的证据", "amelia", "伊斯特曼的日记：昏迷中的 Amelia 面带安详的微笑，这让他恼火；他计划加深麻痹性创伤疗法。"], ["D", "Outpatient, 1 of 2", "在试炼中随机出现的证据", "amelia", "Amelia 从医院区消失了；伊斯特曼拒绝向管道中释放毒气，因为他不想让她成为殉道者，并在 Avellanos 面前自残。"], ["D", "Outpatient, 2 of 2", "在试炼中随机出现的证据", "amelia", "流着血的伊斯特曼指责 Avellanos 在 Amelia 失踪时恰好在医院区对他隐瞒了什么。"], ["D", "Amelia Again", "在试炼中随机出现的证据", "amelia", "伊斯特曼服用异丙嗪后的日记：他怀疑莉莉娅或 Avellanos 是 Amelia 逃亡的同谋，并听到了低语声。"], ["D", "Shard", "在试炼中随机出现的证据", "amelia", "搜查报告：在 Ex-Pop 区域发现一块镜片碎片，与 Amelia 戴的眼镜相似。"], ["D", "Fumigation", "在试炼中随机出现的证据", "amelia", "通知：运输车暂停运行，以紧急安装墙间熏蒸系统；安保加强，违者将受惩罚。"], ["D", "A Mole", "在试炼中随机出现的证据", "amelia", "伊斯特曼谈到逃亡后试剂与员工之间的阴谋，以及他自己安插在试剂中的一个内线，但拒绝透露其编号；他要活捉 Amelia。"], ["D", "Blood Drive Review", "在试炼中随机出现的证据", "amelia", "Avellanos 提议使用新的血液分析系统寻找 Amelia；伊斯特曼怀疑 Avellanos 知道她的某些情况。"], ["D", "Ashes", "在试炼中随机出现的证据", "amelia", "伊斯特曼偏执的日记：他怀疑 Avellanos 让 Amelia 消失了，也许已被焚化，并对她破口大骂。"], ["D", "Engineering Problems", "在试炼中随机出现的证据", "amelia", "Avellanos 和斯卡菲奥蒂谈论东南亚的地缘政治紧张局势以及管道熏蒸：药剂是致命的，他们已经发现了三具尸体。"], ["D", "Decomposition", "在试炼中随机出现的证据", "amelia", "伊斯特曼的眼线0877号试剂告诉他，好几名试剂声称是 Skinner Man 帮助 Amelia 逃脱的；伊斯特曼要他假装爱上她。"], ["D", "Gyres", "在试炼中随机出现的证据", "amelia", "伊斯特曼胡言乱语的日记：他停用了克雷斯的药物，在沙漠中挖出装满残骸的桶寻找 Amelia 的尸体，并看到了相对圆锥的幻象。"], ["D", "Mishaps", "在试炼中随机出现的证据", "amelia", "安全报告：医院区一连串看似无关的事件导致了八分钟的安保失效，让 Amelia 得以消失。"], ["D", "Like Ants", "在试炼中随机出现的证据", "amelia", "0877号未能查出 Amelia 的同伙，他把这场阴谋比作蚂蚁在建造某种复杂的东西，却没有一只知道自己在做什么；伊斯特曼感到身体不适。"], ["D", "Blue Print Scraps", "在试炼中随机出现的证据", "amelia", "心烦意乱的伊斯特曼为设施图纸失踪一事指责斯卡菲奥蒂；他们争论泄密问题以及试剂收集这些图纸的目的。"], ["D", "Off The Rails", "在试炼中随机出现的证据", "amelia", "斯卡菲奥蒂告诉 Avellanos，伊斯特曼用铁锹撬开了装残骸的桶；Avellanos 断定伊斯特曼已经精神失常，必须秘密将他撤下。"], ["D", "Lethal Gas Alert", "在试炼中随机出现的证据", "amelia", "紧急警报：员工区域的致命毒气熏蒸系统发生灾难性故障；包含撤离代码（试炼 Escape 1961 的线索）。"], ["D", "Reagent Intruders", "在试炼中随机出现的证据", "amelia", "警报：数量不明的试剂从睡眠室闯入了员工区域；有人死于毒气，全面封锁，授权使用致命武力。"], ["D", "I'm Not Done", "在试炼中随机出现的证据", "amelia", "伊斯特曼写给他的试剂们的秘密信件：他知道他们计划把他送去科罗拉多，他拒绝被撤下，向他们表白爱意，并要求他们活下去。"], ["D", "Transfer Pt. 1", "在试炼中随机出现的证据", "amelia", "Avellanos 和巴兰奇克让伊斯特曼（目的地巨山）和斯卡菲奥蒂处于镇静状态；Avellanos 正式宣布 Amelia 死亡，并下令继续进行试炼。"], ["D", "Transfer Pt. 2", "在试炼中随机出现的证据", "amelia", "Avellanos 透露伊斯特曼放出了被改造成 Mongrel 的佩里去追捕 Amelia，造成数人死亡；她计划利用他开展新的试炼。"]]], ["1960年大逃亡（ESCAPE EVENT, 1960）", [["D", "Hangover", "在试炼中随机出现的证据", "amelia", "伊斯特曼的日记：在默克夫的一场新年派对上，他们见到了新的 Prime Asset，之后他的头发开始一缕缕地脱落。"], ["D", "Thalium", "在试炼中随机出现的证据", "amelia", "伊斯特曼在白大褂口袋里发现了铊：有人在派对上给他下了毒；他怀疑戈特利布、斯卡菲奥蒂或员工，并用普鲁士蓝治疗。"], ["D", "Suis Generis", "在试炼中随机出现的证据", "amelia", "伊斯特曼讲述普鲁士蓝的效果，并提到戈特利布对 Pusher 们调制的药物混合物产生了兴趣。"], ["D", "More Precise Detonation", "在试炼中随机出现的证据", "amelia", "Avellanos 向劳勒展示 PROJECT COUNTDOWN 的爆炸项圈原型，它会提前引爆；对话暴露了两人的亲密关系。"], ["D", "Grease a Guillotine", "在试炼中随机出现的证据", "amelia", "斯卡菲奥蒂和伊斯特曼施压诺克斯修复爆炸项圈的信号故障；诺克斯表示抗拒，对话中提到了伊斯特曼的“前妻”。"], ["D", "Sleepwalker", "在试炼中随机出现的证据", "amelia", "伊斯特曼发现自己几个月前就和艾琳离婚了，却毫无印象；他被记忆空白吓坏了，感到孤独和失控。"], ["D", "Etcetera", "在试炼中随机出现的证据", "amelia", "Avellanos 和伊斯特曼决定秘密审问多丽丝——一名享有特殊“安排”的试剂——并派佩里去，但不得伤害她。"], ["D", "Dead End", "在试炼中随机出现的证据", "amelia", "佩里提议调查与多丽丝和 Amelia 有关的 Henrietta；伊斯特曼坚称 Henrietta 已经死了，无关紧要。"], ["D", "Henrietta Grubbs", "在试炼中随机出现的证据", "amelia", "关于0985号试剂 Henrietta Grubbs 的报告：她与0486号试剂的恋情使她变得无法控制，她袭击了科伊尔，受伤后被扔进了一辆废物运输车。"], ["D", "A Fruitful Conversation", "在试炼中随机出现的证据", "amelia", "佩里向伊斯特曼报告，他与多丽丝·里特（0486）谈过了，拿到了 Amelia 的姓氏，因为泄密问题他更愿意当面谈。"], ["D", "Invisible Tentacles", "在试炼中随机出现的证据", "amelia", "伊斯特曼偏执的日记：他认为斯卡菲奥蒂是一切的幕后黑手，多年来一直在破坏他，并把 Amelia 藏在设施里。"], ["D", "Amelia's Beau", "在试炼中随机出现的证据", "amelia", "佩里把 Amelia Collier（2427）的档案交给 Avellanos，并提到一位格林先生——她酗酒的伴侣——他将毫不留情地去审问此人。"], ["D", "Chemical Arousal", "在试炼中随机出现的证据", "amelia", "草村写给伊斯特曼的信，在一次前景可观的 Toxic Shock 重复实验后，建议批准为克雷斯化学公司提供更多材料。"], ["D", "Bigger Fish to Fry", "在试炼中随机出现的证据", "amelia", "草村坚持认为克雷斯的化学工艺是个机会；Avellanos 以一件超出他权限的紧急事务为由把他打发走了。"], ["D", "Clandestine Abuse", "在试炼中随机出现的证据", "amelia", "佩里和 Avellanos 谈论伊斯特曼的每况愈下，他靠杜松子酒和安非他命睡在办公室里；Avellanos 监视着他，并决定把 Amelia 的事告诉斯卡菲奥蒂。"], ["D", "Useful Fictions", "在试炼中随机出现的证据", "amelia", "劳勒向 Avellanos 透露，伊斯特曼的兄弟从未去过朝鲜；Avellanos 认为洗脑的故事是一个有助于激励他的有用虚构。"], ["D", "Stanley Easterman", "在试炼中随机出现的证据", "amelia", "Avellanos 解释说斯坦利之前就曾试图自杀，母亲隐瞒了此事，而兄弟俩童年时都遭受过虐待。"], ["D", "Documents for Easterman", "在试炼中随机出现的证据", "amelia", "伊斯特曼的命令：在试炼中发现的所有文件都必须抄送给他，任何企图对他隐瞒的行为（尤其是斯卡菲奥蒂、Avellanos 或佩里）都将受到惩罚。"], ["D", "Total Lies", "在试炼中随机出现的证据", "amelia", "伊斯特曼混乱的日记：他认为默克夫往他脑中植入了关于妻子和兄弟的谎言来操纵他，并死死抓住“控制”这个念头。"], ["D", "Internal Security", "在试炼中随机出现的证据", "amelia", "斯卡菲奥蒂很晚才得知 Amelia 逃跑的消息，因被怀疑而感到受辱；他归咎于伊斯特曼，Avellanos 则要求加强试炼的安保。"], ["D", "Degrees of Shock", "在试炼中随机出现的证据", "amelia", "斯卡菲奥蒂提议安装兼作运动传感器的摄像头，向试剂的 ESOP 释放电流；Avellanos 想拿 Amelia 杀一儆百。"], ["D", "Program Surveillance", "在试炼中随机出现的证据", "amelia", "董事会批准内部使用的 PROGRAM SURVEILLANCE，并要求清理小组识别所有尸体的身份。"], ["D", "Shuttle Operation", "在试炼中随机出现的证据", "amelia", "斯卡菲奥蒂和佩里大打出手；要控制运输车，他们需要伊斯特曼锁在他那间严防死守的办公室里的打孔卡。"], ["D", "Easterman Recovered", "在试炼中随机出现的证据", "amelia", "佩里报告他们强行闯入了伊斯特曼的办公室，发现他赤身裸体、满身是血，胡言乱语地念叨着太阳和 Skinner Man；他们不得不给他注射镇静剂并把他绑起来。"], ["D", "Degree of Urgency", "在试炼中随机出现的证据", "amelia", "Avellanos 在医务室审问被绑着的伊斯特曼；他说自己在兄弟、妻子和疗法的事情上都受了骗，并威胁要揭露她与劳勒的私情。"], ["D", "Annihiliation and Opportunity", "在试炼中随机出现的证据", "amelia", "伊斯特曼崩溃后的日记：他感到自己被净化又被毁灭，没有家人也没有事业，却头脑清醒，深信一切皆被允许。"], ["D", "Reagents Escaped", "在试炼中随机出现的证据", "amelia", "紧急警报：数量不明的试剂从试炼环境中逃脱；全面封锁，授权使用致命武力。"], ["D", "A Little Mess", "在试炼中随机出现的证据", "amelia", "Avellanos 和佩里必须向董事会报告伤亡情况，但她确信默克夫不会关闭如此赚钱的项目；首要任务是 Amelia，佩里将获得晋升。"], ["D", "Casualties of Escape", "在试炼中随机出现的证据", "amelia", "自4月21日以来的伤亡统计：Ex-Pop、安保人员、科学家和维修人员，44名以上试剂死亡，失踪者更多。"], ["D", "Delayed Conferences", "在试炼中随机出现的证据", "amelia", "Avellanos 因危机请劳勒推迟访问 Sinyala，同时也让两人的私人关系降温。"], ["D", "Schizo-Piss Bufotenin", "在试炼中随机出现的证据", "amelia", "伊斯特曼的日记：他服用了克雷斯从精神分裂症患者尿液中蒸馏出的蟾毒色胺，产生了强烈的幻象，并决心找到 Amelia。"]]], ["牛头怪（MINOTAUR）", [["D", "The Kress Estate", "在试炼中随机出现的证据", "collections", "佩里从布法罗发来的关于“布法罗牛头怪”的电传：与克雷斯庄园有关的数十年连环谋杀，当局想要掩盖；他认为这对默克夫是个机会。"], ["D", "Subtle Tools", "在试炼中随机出现的证据", "collections", "戈特利布写给 Avellanos 的信：草村向他谈起 Sinyala 的化学进展，而“克雷斯工艺”可能用于长期的条件反射训练。"], ["D", "Kress Precursor", "在试炼中随机出现的证据", "collections", "草村解释说，克雷斯妹妹分离出了一种会产生绝望感的合成麦司卡林的效果；Avellanos 禁止他在告诉她之前向戈特利布透露任何事情。"], ["D", "Narcotics and Politics", "在试炼中随机出现的证据", "collections", "伊斯特曼和 Avellanos 谈论克雷斯双胞胎的化学天才，他们很少在实验室工作，其余时间都用在彼此身上。"], ["D", "A Vector on Political Will", "在试炼中随机出现的证据", "collections", "Avellanos 拒绝再与劳勒亲热；他们谈论与苏联的紧张关系和肯尼迪，她提出了一个“政治意志的载体”：克雷斯化学公司。"], ["D", "A Deal with Hoover", "在试炼中随机出现的证据", "collections", "Avellanos 透露牛头怪的罪行是克雷斯双胞胎犯下的，默克夫与胡佛达成协议为他们掩盖，以换取奥托和阿罗拉。"], ["D", "Kress Ambitions", "在试炼中随机出现的证据", "collections", "Avellanos 讲述了克雷斯兄妹的政治野心（奥托想当州长），并给劳勒看了一张双胞胎的照片，把他吓坏了。"], ["D", "Kennedy Magic", "在试炼中随机出现的证据", "collections", "Avellanos 认为伟大的政治家把服从包装成选择来兜售，并提议在 Sinyala 开展一个政治项目，把一个上瘾的“信徒”送进白宫。"], ["D", "Political Products", "在试炼中随机出现的证据", "collections", "与斯卡菲奥蒂和解的伊斯特曼称赞他把封闭式购物中心设计成试炼：一座永远出不去的消费大教堂。"], ["D", "Fritz Haber", "在试炼中随机出现的证据", "collections", "克雷斯双胞胎与草村谈话的录音：阿罗拉讲述了他们与弗里茨·哈伯的通信，他们把哈伯视为化学导师。"], ["D", "Drugs and Fear", "在试炼中随机出现的证据", "collections", "草村盛赞哈伯-博施法；阿罗拉坦言，目睹希特勒的崛起激发了他们对权力的渴望。"]]], ["Invasion（INVASION）", [["D", "Upcoming Modifications", "在试炼中随机出现的证据", "juicios", "致工程部的备忘录：为即将到来的疗法调整重新设计植入之门，不得与 Ex-Pop 或 Prime Assets 的门重叠。"], ["D", "Who Do You Trust", "在试炼中随机出现的证据", "juicios", "伊斯特曼的日记：试剂们仍然梦见 Amelia 和逃亡，他们彼此信任而不信任他；他决定先夺走他们的东西，再赐予他们。"], ["D", "Penisneid", "在试炼中随机出现的证据", "juicios", "伊斯特曼想起叔叔送给他的折刀，得出结论：给试剂们发刀将是完美的信任图腾，尽管他知道这很不负责任。"], ["D", "Putting a Knife In It", "在试炼中随机出现的证据", "juicios", "Avellanos 给伊斯特曼看被激活的试剂引发火灾而非干净利落暗杀的档案；伊斯特曼想到刀子，露出了微笑。"], ["D", "Imposter Reagent Insertion", "在试炼中随机出现的证据", "juicios", "安全备忘录：冒名者试剂在镇静和催眠状态下进出试炼，离开时必须收缴其面具和武器。"], ["D", "Give them Weapons", "在试炼中随机出现的证据", "juicios", "安保崩溃后，巴兰奇克向伊斯特曼和 Avellanos 转达了董事会对 PROJECT INVASION 的疑虑；伊斯特曼为给试剂发武器辩护，称其为信任的礼物。"], ["D", "Disassociation", "在试炼中随机出现的证据", "juicios", "Avellanos 透露中情局要求训练试剂使用刀具；伊斯特曼解释说，戴上面具后他们会以另一个身份杀人，最终只信任他一个人。"], ["D", "Kill for Me", "在试炼中随机出现的证据", "juicios", "斯卡菲奥蒂问试剂们为什么会自相残杀；伊斯特曼回答说，面具意味着自我的死亡，他们会做他下令的任何事。"], ["D", "Skinner Man Changes", "在试炼中随机出现的证据", "juicios", "备忘录：在 GEISTER 临时回归期间，科学家必须记录试剂对 Skinner Man 的情绪反应变化，这些变化与 INVASION 的暴力有关。"]]], ["莉莉娅修女（SISTER LILIYA）", [["D", "Guided by Voices", "在试炼中随机出现的证据", "collections", "伊斯特曼怀疑莉莉娅以不可能的精确度追踪试剂是在作弊；斯卡菲奥蒂否定了这一点，并暗示她所说的话中有某种超自然的东西。"], ["D", "Liliya's Charms", "在试炼中随机出现的证据", "collections", "韦尼克写给 Avellanos 的信，警告莉莉娅·博戈莫洛娃是一名极其危险的病人，能深度操纵周围的人，不过他承认自己有科学上的好奇。"], ["D", "The Ventriloquists", "在试炼中随机出现的证据", "collections", "伊斯特曼的日记：他鄙视尼斯利；莉莉娅不回答他的问题，却会低声细语地投射自己的声音，他把她与 Gooseberry 相比，认为她们都是原型力量的腹语者。"], ["D", "Fructuous Mistakes", "在试炼中随机出现的证据", "collections", "与尼斯利就收容莉莉娅进行的会议，她被人工制造的寒冷包围；尼斯利转达了韦尼克对她“富有成果的错误”的兴趣。"], ["D", "Advent Files for Knisely", "在试炼中随机出现的证据", "collections", "Avellanos 的便条，授权尼斯利复制 PROJECT MESSIAH 和 ADVENT OF BOGOMOLOVA 的记录。"], ["D", "Wernicke's Interest, 1 of 2", "在试炼中随机出现的证据", "collections", "伊斯特曼在堆满书籍的办公室里接待尼斯利，试探他对莉莉娅的兴趣，一边给他倒咖啡，一边给他看日本春宫画。"], ["D", "Wernicke's Interest, 2 of 2", "在试炼中随机出现的证据", "collections", "已被下药的尼斯利嘲笑韦尼克的纳粹过去，并透露韦尼克相信莉莉娅会产生一个“egregor”；伊斯特曼反应很差。"], ["D", "A Lovely, False Messiah", "在试炼中随机出现的证据", "collections", "伊斯特曼承认给尼斯利下了药；他鄙视韦尼克的 egregor 理论，计划把莉莉娅当作假救世主，抹去 Amelia 留下的希望。"], ["D", "Whispers", "在试炼中随机出现的证据", "collections", "伊斯特曼的日记：低语声从未停止；他试用克雷斯的一种药物未果，最后靠自残和一片贴近眼睛的刀片让自己平静下来。"], ["D", "The Orphanage", "在试炼中随机出现的证据", "collections", "中情局特工乔治·尼科尔斯在巴黎的日记（1952）：他调查莉莉娅的童年及其与特雷古埃家族损失的关系。"], ["D", "Investigate Bogomolova", "在试炼中随机出现的证据", "collections", "艾伦·杜勒斯的信，授权尼科尔斯调查莉莉娅·博戈莫洛娃，她可能是数百万美国资金失踪的关键。"], ["D", "The Feral Girl", "在试炼中随机出现的证据", "collections", "一篇1939年文章的译文：一家孤儿院征集关于一名11岁野孩子的信息，她被发现时遭到囚禁、不会说话，身旁有一具女尸。"], ["D", "The Orphan", "在试炼中随机出现的证据", "collections", "尼科尔斯找到了一位孤儿院的同伴：那个女孩就是莉莉娅，她学会说话后自称能听到神的声音，并徒步出发去解放圣彼得堡。"], ["D", "Spiritual Guide", "在试炼中随机出现的证据", "collections", "尼科尔斯采访了特雷古埃家一名被严重残害的男仆，他崇拜莉莉娅——这位百万富翁的精神导师——并说她在一处山间小屋。"], ["D", "Gifts for Liliya", "在试炼中随机出现的证据", "collections", "尼科尔斯的简短便条：他声称听到了莉莉娅的声音，她已经知道一切，只要他献上礼物，她就会任由他带走。"], ["D", "The Hummingbird", "在试炼中随机出现的证据", "collections", "尼科尔斯发现，战后莉莉娅曾跟随一名绰号“蜂鸟”的纳粹军官，此人是对针头上瘾的施刑者，两人都在意大利失去了踪迹。"], ["D", "Defending Advent, 1 of 2", "在试炼中随机出现的证据", "collections", "伊斯特曼展示了接触过莉莉娅的试剂的脑损伤：听到她说话时，他们会把她的话当作自己的内心独白。"], ["D", "Defending Advent, 2 of 2", "在试炼中随机出现的证据", "collections", "伊斯特曼提议让莉莉娅参与更多疗法，作为心灵的“肥料”；斯卡菲奥蒂警告这会带来安全风险。"], ["D", "Liliya's Effect", "在试炼中随机出现的证据", "collections", "伊斯特曼的日记：接触过莉莉娅的试剂变得自信、渴望且富有魅力；他自己也感到焕发活力，甚至重新长出了头发。"], ["D", "Mannequins, Puppets", "在试炼中随机出现的证据", "collections", "伊斯特曼思索人体模特、木偶和替身作为疗法关键的意义，视莉莉娅为它们的化身，并描述了令人不安的梦境。"], ["D", "Advent Authorized", "在试炼中随机出现的证据", "collections", "董事会批准 ADVENT OF BOGOMOLOVA，结果仅限内部，并对参与的试剂进行24小时监视。"]]], ["原始资料（PRIMARY SOURCES）", [["D", "Babylon", "藏在试炼的某个场景中", "trials", "Sister Liliya 本人写下的隐晦文字，藏在一个环境中：一首充满圣经意象（牛犊、苦水、巴比伦）的诗，预言统治众王的那座城将会陷落。"], ["D", "In the Walls", "藏在试炼的某个场景中", "trials", "科伊尔警长满是错字的笔记：服用安非他命后，他难以区分真实与想象，并听到墙里有一个女人的声音对他说“快了”。"], ["D", "Numbers", "藏在试炼的某个场景中", "trials", "阿罗拉·克雷斯在一次争吵后写给双胞胎兄弟奥托的道歉信；她承认他们曾以为自己凌驾于默克夫的游戏之上，并向他表白了偏执的爱。"]]], ["Boneyard（BONEYARD）", [["D", "Coyle's Privileges, 1 of 2", "在试炼中随机出现的证据", "juicios", "关于在新的监狱农场试炼中赋予科伊尔凌驾于典狱长之上的权力的会议；斯卡菲奥蒂担心收容问题，Avellanos 则把监狱视为一门大生意。"], ["D", "Coyle's Privileges, 2 of 2", "在试炼中随机出现的证据", "juicios", "Avellanos 和斯卡菲奥蒂回顾说 INVASION 只让试剂们变得更具攻击性；伊斯特曼坚持“控制的弹簧”，并否认 Sinyala 是一座监狱。"], ["D", "Boneyard Authorization", "在试炼中随机出现的证据", "juicios", "董事会批准 THE BONEYARD；科伊尔将定期接受血液检测和青霉素治疗，他对重复试炼的热情不应使安保松懈。"], ["D", "We Will Build a Bunker", "在试炼中随机出现的证据", "juicios", "伊斯特曼引用斯卡菲奥蒂关于主题公园就像冰山的说法，提议建造一个地堡试炼，为应对未来的战争（包括核战争）做好地下生活的准备。"], ["D", "Moses Convalescing", "在试炼中随机出现的证据", "juicios", "Avellanos 探望正从审讯中恢复的斯卡菲奥蒂；他哭了，她则命令他回去工作，完成配有 The General 和 Mongrel 的地堡。"]]], ["Cerberus（CERBERUS）", [["D", "Ruff Me Up", "在试炼中随机出现的证据", "collections", "在背景调查中于一本地下杂志上发现的克莱德·佩里征友广告，暴露了他的受虐癖好。"], ["D", "Whitehorn???", "在试炼中随机出现的证据", "collections", "暴怒的劳勒在一份预算中发现普雷斯科特·怀特霍恩（The General）神志清醒，并已被纳入默克夫的计划，他发誓要阻止此事，因为这对中情局构成风险。"], ["D", "Lawler Meets Mongrel, 1 of 3", "在试炼中随机出现的证据", "collections", "劳勒造访 Sinyala，评估最近一场灾难造成的损失，把责任推给已被撤下的伊斯特曼，并要求除掉怀特霍恩；Avellanos 想给他看样东西。"], ["D", "Lawler Meets Mongrel, 2 of 3", "在试炼中随机出现的证据", "collections", "Avellanos 让劳勒看了 Mongrel——被改造的克莱德·佩里——他将作为隧道战资产陪伴怀特霍恩。"], ["D", "Lawler Meets Mongrel, 3 of 3", "在试炼中随机出现的证据", "collections", "Avellanos 解释说 Mongrel 将在地堡首次登场，伊斯特曼对他进行了条件反射训练，一旦他试图泄露默克夫的秘密就会感到疼痛和恶心。"], ["D", "Easterman's Sabbatical", "在试炼中随机出现的证据", "collections", "Avellanos 写给董事会的信，把伊斯特曼的撤职说成是在巨山的“休假年”，并由她接手他的职责。"], ["D", "Controlling Body", "在试炼中随机出现的证据", "collections", "已任代理主管的 Avellanos 的录音日记：缺口已封堵，重新抓获的试剂被用于试炼，伊斯特曼被关押，还有一场没有明确首脑的阴谋。"], ["D", "Loose Ends", "在试炼中随机出现的证据", "collections", "Avellanos 描述了伊斯特曼记录的混乱，利用大批试剂到来的机会，寻找一名失踪的内鬼；尽管有所怀疑，她仍让莉莉娅继续参与轮换。"], ["D", "Peacock", "在试炼中随机出现的证据", "collections", "Avellanos 的命令：立即找到并拘押0877号试剂以进行审讯。"], ["D", "Egregore Connection", "在试炼中随机出现的证据", "collections", "成立一个委员会的备忘录，研究1961年9月的缺口与莉莉娅·博戈莫洛娃之间的关联，视其为一个潜在的赚钱机会。"], ["D", "Easterman in Colorado, 1 of 2", "在试炼中随机出现的证据", "collections", "尼斯利的信，祝贺 Avellanos 升职，并索要伊斯特曼的用药清单——他在巨山正经历剧烈的戒断反应。"], ["D", "Easterman in Colorado, 2 of 2", "在试炼中随机出现的证据", "collections", "Avellanos 讽刺的回信，否认伊斯特曼服用过任何东西，并建议用冰浴、电击和灌肠让他平静下来。"]]]]}
+};
+const TYPE={N:'笔记',D:'文件',G:'录像'};
+let docGame='o1',docsGot={};try{docsGot=JSON.parse(localStorage.getItem('outlast-docs')||'{}')}catch(e){}
+function docsView(){const G=DOCS[docGame];let all=0,got=0;
+ const body=G.chap.map(([c,list],ci)=>{const rows=list.map((d,i)=>{const id=`${docGame}-${ci}-${i}`;all++;if(docsGot[id])got++;if(!match(c,d))return '';
+  const sm=d[4];return `<div class="drow${docsGot[id]?' got':''}"><input type="checkbox" data-doc="${id}" ${docsGot[id]?'checked':''} aria-label="Encontrado: ${esc(d[1])}"><span class="dt t${d[0]}">${TYPE[d[0]]}</span><details class="dn"${q?' open':''}><summary>${hl(d[1])}<small>${hl(d[2])}</small></summary>${sm?`<p>${hl(sm)}</p>`:'<p class="msub">暂无摘要。</p>'}</details><button type="button" class="lnk" data-go="${d[3]}">背景</button></div>`}).join('');
+  return rows?`<h3 class="sec">${esc(c)}</h3><div class="dlist">${rows}</div>`:''}).join('');
+ return `<div class="lead"><div><h2>文档</h2><p>每部游戏的所有笔记、文件和录像，按章节排列并注明位置。展开每一项阅读其内容，并在找到时做标记。“背景”会跳转到应用中讲解相关主题的分区。</p></div><div class="facts"><div><span>${esc(G.t)}</span><b>${got} / ${all}</b></div><div><span>内容</span><b>${esc(G.sub)}</b></div></div></div>
+ <div class="chips">${Object.entries(DOCS).map(([k,v])=>`<button type="button" data-dgame="${k}" aria-pressed="${k===docGame}">${v.t}</button>`).join('')}</div>
+ <div class="bar" style="width:100%;margin:6px 0 14px"><i style="width:${all?got/all*100:0}%"></i></div>
+ ${body||empty}
+ <p class="note">标题保留原文，与游戏中显示的一致。位置信息来自收集品攻略（PowerPyx、PS4Trophies、GamePressure），彼此之间有时并不一致。摘要是根据 Outlast Wiki 为本档案撰写的；文件原文归 Red Barrels 所有。 ${docGame==='tr'?'在《试炼》中，几乎所有证据都在试炼期间随机出现，并在试剂牢房的终端上阅读。':''}</p>`}
+
+
+const LANG='zh';
+const LANGS={es:'Español',en:'English',ru:'Русский',pt:'Português',de:'Deutsch',fr:'Français',zh:'中文'};
+const langFile=l=>l==='es'?'index.html':'index.'+l+'.html';
+const langBtns=()=>Object.entries(LANGS).map(([k,n])=>`<button type="button" data-lang="${k}" aria-pressed="${k===LANG}">${n}</button>`).join('');
+const setLang=l=>{try{localStorage.setItem('outlast-lang',l)}catch(e){}if(l!==LANG)location.href=langFile(l)+location.hash};
+{let sl=null;try{sl=localStorage.getItem('outlast-lang')}catch(e){}if(sl&&sl!==LANG&&LANGS[sl])location.replace(langFile(sl)+location.hash)}
+
+/* Repositorio de GitHub del proyecto, p. ej. 'https://github.com/usuario/archivo-outlast' (vacío = "Disponible pronto") */
+const REPO='https://github.com/KralosMtr/archivo-outlast';
+function communityView(){const btn=(u,t)=>REPO?`<a class="pdf cbtn" href="${REPO+u}" target="_blank" rel="noopener">${t} →</a>`:`<span class="pdf cbtn off">即将开放</span>`;
+ return `<div class="lead"><div><h2>社区</h2><p>与其他粉丝交流、分享理论、反馈错误，并获取档案的每一次更新。</p></div></div>
+ <div class="grid">
+  <div class="card"><h3>粉丝论坛</h3><p>在 GitHub Discussions 上的开放论坛，讨论剧情设定、游戏和本应用，并设有理论、错误反馈和建议等分类。发帖需要 GitHub 账号，注册免费。</p><p>${btn('/discussions','进入论坛')}</p></div>
+  <div class="card"><h3>邮件通知</h3><p>在项目的 GitHub 页面点击 Watch，选择 Custom 并勾选 Releases。每次发布新版本时，你都会收到一封包含全部更新内容的邮件。</p><p>${btn('','开启通知')}</p></div>
+  <div class="card"><h3>下载</h3><p>逃生档案馆的所有版本及更新说明。请始终下载最新版本。</p><p>${btn('/releases','查看版本')}</p></div>
+  <div class="card"><h3>在手机上</h3><p>Outlast 档案也可以作为应用在 iPhone 和 Android 上使用，无需从应用商店下载。在手机浏览器中打开它，然后添加到主屏幕。</p><p><a class="pdf cbtn" href="${WEBAPP}" target="_blank" rel="noopener">打开手机版 →</a></p></div>
+  ${donateCard()}
+ </div>
+ <h3 class="sec">安装到手机</h3>
+ <div class="steps"><div><b>iPhone 和 iPad</b>在 Safari 中打开手机版，点按“共享”按钮（向上箭头的方框），然后选择“添加到主屏幕”。</div><div><b>Android</b>在 Chrome 中打开，点按右上角的三点菜单，然后选择“安装应用”或“添加到主屏幕”。</div><div><b>离线使用</b>联网打开一次后，应用会把档案保存在手机上，即使没有网络也能打开。官方漫画仍需联网。</div></div>
+ <h3 class="sec">使用方法</h3>
+ <div class="steps"><div><b>创建账号</b>在 GitHub 免费注册，即可在论坛发帖并接收通知。</div><div><b>开启通知提醒</b>在项目页面点击 Watch，然后选择 Custom，勾选 Releases 并保存。</div><div><b>每次更新</b>档案每周检查一次。有新内容时会发布新版本，你会收到包含全部改动的通知。</div></div>
+ <p class="note">账号和邮箱由 GitHub 管理，而不是本应用。本应用不会收集你的任何数据。</p>`}
+
+const DONATE='https://paypal.me/CarlosMartinez919';
+const WEBAPP='https://kralosmtr.github.io/archivo-outlast/';
+const donateCard=()=>`<div class="card donate"><h3>支持本项目</h3><p>逃生档案馆现在免费，将来也会一直免费。如果它对你有帮助，并且你想支持维护和翻译所花的时间，可以通过 PayPal 自愿捐助。捐助不会解锁任何内容，只是一份感谢。</p><p><a class="pdf cbtn" href="${DONATE}" target="_blank" rel="noopener">通过 PayPal 捐助 →</a></p></div>`;
+
+/* Estadísticas: enlaces a outlasttrialsstats.com (proyecto de fans externo; no se copian sus datos) */
+const OTS='https://outlasttrialsstats.com';
+const BADGES=[
+ ['Closed Beta Account','账号','你在封闭测试期间玩过，早于抢先体验。'],
+ ['Early Access Account','账号','你从 2023 年抢先体验起就拥有本游戏。'],
+ ['Pre Release Access Account','账号','在公开发售前就获得了游戏权限；拥有它的账号极少。'],
+ ['Contributor','账号','你帮助过该项目，例如用他们的桌面程序提交数据。'],
+ ['Map Contributor','账号','你绘制过社区的某张互动地图。'],
+ ['Reagent Releases 100+ / 250+ / 500+','统计','你完成了整个计划，并让你的试剂获释 100、250 或 500 次。'],
+ ['Perfect Subject','统计','你在所有试炼中都拿到了最高评分。'],
+ ['Speed Runner','统计','你在试炼中的用时特别快。'],
+ ['Record Holder','统计','你在某个排行榜上保持着纪录。'],
+ ['All Items Collected','统计','你收集了所有收藏品；几乎没人拥有它。']
+];
+function statsView(){const L=(u,t,d)=>`<div class="card"><h3>${t}</h3><p>${d}</p><p><a class="pdf cbtn" href="${OTS+u}" target="_blank" rel="noopener">打开 →</a></p></div>`;
+ return `<div class="lead"><div><h2>统计</h2><p>你在 The Outlast Trials 中的对局、全球排行榜、社区活动和地图，都在 Outlast Trials Stats 上——另一个非官方粉丝项目。本应用只提供指向他们网站的链接：数据归他们所有，并在那里显示。</p></div></div>
+ <form class="ssearch" id="sform"><input id="sname" type="search" placeholder="Nombre de tu reactivo" aria-label="Nombre de tu reactivo" autocomplete="off"><button type="submit" class="pdf cbtn">查找我的资料 →</button></form>
+ <h3 class="sec">快捷入口</h3>
+ <div class="grid">${L('/leaderboard/general','全球排行榜','获释次数、试炼和外观最多的试剂，可按平台筛选。')}${L('/compare','比较玩家','把两个资料并排放在一起，比较统计数据。')}${L('/badges','徽章','所有徽章以及每个徽章的拥有人数。')}${L('/events/winter_kills_2026','当前活动','社区活动的实时进度及其排行榜。')}${L('/evaluation','Murkoff Evaluation 2026','社区问卷，用于评价敌人、计划、试炼、地图、Rigs 和 Amps。')}${L('/add-account','添加你的账号','如果你的资料没有出现，可以申请让他们开始追踪。')}
+  <div class="card"><h3>互动地图</h3><p>由社区绘制的 Trials 场景地图。有些已经完成，例如监狱农场和重生宅邸。</p><p><a class="pdf cbtn" href="https://maps.outlasttrialsstats.com" target="_blank" rel="noopener">打开 →</a></p></div>
+  <div class="card"><h3>Reagent Studio</h3><p>一个 3D 查看器，用来搭配和预览你的试剂外观。</p><p><a class="pdf cbtn" href="https://studio.outlasttrialsstats.com" target="_blank" rel="noopener">打开 →</a></p></div>
+ </div>
+ <h3 class="sec">如何出现在网站上</h3>
+ <div class="steps"><div><b>玩 Invasion 或 Escalation</b>他们会定期扫描这些排行榜并自动添加新玩家。这是最简单的方法。</div><div><b>或者使用你的好友代码</b>在他们的添加账号页面输入即可。好友代码可在游戏内查看。</div><div><b>或者使用你的 SteamID64</b>一个以 7656 开头的 17 位数字。steamid.io 等网站可以帮你找到它。</div></div>
+ <h3 class="sec">社区活动</h3>
+ <p>活动期间，所有玩家共同累积一个计数器。每达到一个阶段，所有人都会解锁奖励；要领取奖励，你自己需要达到最低贡献。例如在 Winter Kills 2026 中，要在试炼里找到写有你名字的礼物，并把它送到出口旁的箱子里。阶段从 50 万到 500 万次递送不等，活动持续到 2027 年 1 月 19 日。</p>
+ <h3 class="sec">徽章指南</h3>
+ <div class="grid">${BADGES.map(b=>`<div class="card"><h3>${esc(b[0])}</h3><div class="r">${b[1]}</div><p>${b[2]}</p></div>`).join('')}</div>
+ <p class="note">Outlast Trials Stats 是一个独立的非官方粉丝项目，与 Red Barrels 和逃生档案馆均无关联。其数据来自游戏服务。如有统计方面的疑问或错误，请前往他们自己的 Discord。</p>`}
+
+const CREDITS=[
+ ['创作者','KralosMtr','档案的构思、设计、校对与维护。',''],
+ ['《逃生》及其角色','Red Barrels Inc.','Outlast、Outlast: Whistleblower、Outlast 2 和 The Outlast Trials。游戏、角色、漫画和文件的所有权利均归其所有。','https://redbarrelsgames.com/'],
+ ['官方漫画','J.T. Petty、GMB Chomichuk 和 The Black Frog','The Murkoff Account 与 The Murkoff Collections 的编剧和绘画，由 Red Barrels 免费发布。','https://redbarrelsgames.com/comic-books/'],
+ ['统计','SuprexDE · Outlast Trials Stats','Outlast Trials Stats 的创作者。统计页面经其许可链接到他的网站。感谢你的付出和许可。','https://outlasttrialsstats.com/'],
+ ['文件摘要','Outlast Wiki（Fandom）','文件、笔记、录像和证据摘要的资料来源，采用 CC BY-SA 3.0 许可。','https://outlast.fandom.com/'],
+ ['试炼、敌人与装备','outlasttrials.wiki、the-outlast-trials.wiki 和 theoutlasttrials.org','The Outlast Trials 的粉丝维基。','https://outlasttrials.wiki/'],
+ ['收集品攻略','PowerPyx、PS4Trophies 和 GamePressure','每份笔记、文件和录像的位置。','https://www.powerpyx.com/'],
+ ['新闻与日期','Worthplaying、Game Developer、SavePoint、Vice、Wccftech 和 Bloody Disgusting','The Outlast Trials 的赛季、活动和更新。',''],
+ ['程序、摘要与翻译','在 Claude（Anthropic）的帮助下完成','应用代码、摘要撰写以及 7 种语言的翻译，均经作者校对。',''],
+ ['字体','Special Elite 和 Archivo','Google Fonts，采用 SIL Open Font License 许可。','https://fonts.google.com/'],
+ ['最重要的是','《逃生》粉丝社区','感谢大家的维基、理论、地图，以及这些年来让剧情设定始终鲜活。','']
+];
+function creditsView(){return `<div class="lead"><div><h2>制作名单</h2><p>逃生档案馆的诞生离不开许多人的付出。以下是制作名单。</p></div></div>
+ <div class="roll">${CREDITS.map(c=>`<div class="credit"><span class="crole">${c[0]}</span><b>${c[3]?`<a href="${c[3]}" target="_blank" rel="noopener">${esc(c[1])}</a>`:esc(c[1])}</b><p>${c[2]}</p></div>`).join('')}</div>
+ <p class="note">逃生档案馆是一个免费的非官方粉丝项目，与 Red Barrels 无关。如果你是某项内容的权利人并希望修改或删除，请发邮件至“关于”页面中的邮箱。</p>`}
+
+const APP_VERSION='1.0.3',APP_DATE='18 dic. 2026';
+const SPOIL={o1:'Outlast',wb:'告密者',cm:'漫画 The Murkoff Account',o2:'Outlast 2',tr:'逃生：试炼（及其漫画）'};
+const VIEWGAME={outlast:'o1',whistleblower:'wb',account:'cm',outlast2:'o2',trials:'tr',amelia:'tr',collections:'tr',juicios:'tr'};
+let played=null,peek={};try{played=JSON.parse(localStorage.getItem('outlast-played')||'null')}catch(e){}
+const savePlayed=()=>{try{localStorage.setItem('outlast-played',JSON.stringify(played))}catch(e){}};
+function spoilGate(g){return `<div class="gate"><h2>剧透警告</h2><p>本分区讲述了 <b>${SPOIL[g]}</b>的完整故事，包括结局，而你表示尚未玩过或读过。</p><button type="button" class="pdf" data-peek="${g}">仍然显示</button> <button type="button" class="lnk" data-go="acerca">更改我的剧透设置</button></div>`}
+function spoilForm(){return `<div class="spf">${Object.entries(SPOIL).map(([k,t])=>`<label><input type="checkbox" data-played="${k}" ${played&&played.includes(k)?'checked':''}> ${t}</label>`).join('')}</div>`}
+function spoilDialog(){return `<div class="gate first"><h2>开始之前</h2><p>本档案包含整个系列的剧透。请勾选你已经玩过或读过的内容：其余部分将被隐藏，直到你决定查看。</p>${spoilForm()}<button type="button" class="pdf" data-spsave="1">保存并进入</button> <button type="button" class="lnk" data-spall="1">我全都玩过了，全部显示</button><p class="msub">你可以随时在“关于”中更改。</p></div>`}
+function aboutView(){return `<div class="lead"><div><h2>关于逃生档案馆</h2><p>关于《逃生》系列的粉丝百科（原文为西班牙语）：涵盖游戏、DLC、漫画、文件以及《逃生：试炼》直至第8赛季。完全免费，非官方。</p></div><div class="facts"><div><span>版本</span><b>${APP_VERSION}</b></div><div><span>更新于</span><b>${APP_DATE}</b></div><div><span>价格</span><b>免费</b></div></div></div>
+<div class="doc"><h3>声明</h3>逃生档案馆是一个粉丝项目， <b>非官方</b> ，与 Red Barrels 无任何关联，也未获其认可或赞助。《逃生》、《逃生：告密者》、《逃生2》、《逃生：试炼》及其角色、漫画和文件均为 Red Barrels Inc. 的财产。本应用不包含游戏中的图片、音乐或文本：所有摘要均为本档案撰写，漫画则从 Red Barrels 官方网站打开。</div>
+<h3 class="sec">语言</h3><div class="chips">${langBtns()}</div>
+<h3 class="sec">剧透</h3><p>勾选你已经玩过或读过的内容。其余分区在显示内容之前会先给出警告。</p>${spoilForm()}<button type="button" class="pdf" data-spsave="1">保存设置</button>
+<h3 class="sec">资料来源与致谢</h3><div class="grid">${[
+ ['Red Barrels','免费的官方漫画（The Murkoff Account 和 The Murkoff Collections）、赛季更新说明和官方名称。','https://redbarrelsgames.com/'],
+ ['Outlast Wiki（Fandom）','文件、笔记、录像和证据摘要的基础。内容采用 CC BY-SA 3.0 许可：这些摘要属于改编作品，并以相同许可共享。','https://outlast.fandom.com/wiki/Documents'],
+ ['outlasttrials.wiki 与 the-outlast-trials.wiki','《逃生：试炼》的场景、试炼、敌人、Rigs 和 Amps。','https://outlasttrials.wiki/'],
+ ['theoutlasttrials.org','《试炼》的赛季、活动和结局年表。','https://theoutlasttrials.org/'],
+ ['收集品攻略','PowerPyx、PS4Trophies 和 GamePressure，用于每份文件的位置信息。','https://www.powerpyx.com/'],
+ ['媒体','Worthplaying、Game Developer、SavePoint、Vice、Wccftech 和 Bloody Disgusting，用于日期和新闻。','https://worthplaying.com/']
+].map(c=>`<div class="card"><h3>${c[0]}</h3><p>${c[1]}</p><p><a href="${c[2]}" target="_blank" rel="noopener">${c[2].replace('https://','')}</a></p></div>`).join('')}</div>
+<h3 class="sec">许可</h3><p>基于 Outlast Wiki 的文件摘要依据以下许可发布： <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" target="_blank" rel="noopener">CC BY-SA 3.0</a>。其余文本和应用代码均为粉丝作品，免费提供给个人使用。</p>
+<h3 class="sec">隐私</h3><p>本应用不收集也不发送任何数据。你的进度（已读部分、已找到的文件、剧透设置和测验分数）仅保存在你的设备上。只有在打开官方漫画和外部链接时才会联网。</p>
+<h3 class="sec">支持本项目</h3><div class="grid">${donateCard()}</div>
+<h3 class="sec">联系方式</h3><p>发现了错误或想提出建议？请写明分区和更正内容。本档案每周根据 Red Barrels 的最新消息进行更新。</p><div class="facts" style="max-width:520px"><div><span>邮箱</span><b><a href="mailto:carlosmartinezg275@gmail.com">carlosmartinezg275@gmail.com</a></b></div><div><span>电话</span><b><a href="tel:+34690699531">690 699 531</a></b></div></div>
+<button type="button" class="lnk" data-reset="1">清除我保存的所有进度</button>`}
+
+function homeView(){let last=null;try{last=localStorage.getItem('outlast-last')}catch(e){}
+ const parts=Object.entries(GAMES).flatMap(([k,g])=>g.parts.map((_,i)=>k+'-'+i)),pr=parts.filter(i=>read[i]).length;
+ const dAll=Object.values(DOCS).reduce((n,g)=>n+g.chap.reduce((m,c)=>m+c[1].length,0),0),dGot=Object.keys(docsGot).length;
+ return `${last&&VT[last]?`<button type="button" class="pdf cbtn resume" data-go="${last}">▶ 从上次离开的地方继续： ${VT[last]}</button>`:''}
+ <div class="hstats"><div><b>${pr}/${parts.length}</b><span>已读部分</span></div><div><b>${dGot}/${dAll}</b><span>已找到的文件</span></div><div><b>${best}/10</b><span>最高分</span></div></div>
+ ${GROUPS.map(([g,ids])=>`<h3 class="sec">${g}</h3><div class="hgrid">${ids.map(id=>`<button type="button" class="hcard" data-go="${id}"><b>${VT[id]}</b></button>`).join('')}</div>`).join('')}`}
+
+function render(){
+ const v=location.hash.slice(1)||'inicio';const view=VIEWS.some(x=>x.id===v)?v:'inicio';document.body.dataset.view=view;if(view!=='inicio'){try{localStorage.setItem('outlast-last',view)}catch(e){}}
+ document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===view));
+ let h='';
+ if(GAMES[view])h=gameView(view);
+ else if(view==='amelia')h=ameliaView();
+ else if(view==='mapas')h=mapsView();
+ else if(view==='juicios')h=trialsView();
+ else if(view==='documentos')h=docsView();
+ else if(view==='test')h=quizView();
+ else if(view==='cronologia'){h=`<div class="lead"><div><h2>内部年表</h2><p>从1899年到圣殿门，按故事顺序排列。点击一个事件即可打开其所在分区。</p></div><div class="facts"><div><span>游戏</span><b>3 + 1 DLC</b></div><div><span>漫画</span><b>15</b></div><div><span>《试炼》赛季</span><b>8</b></div><div><span>时间跨度</span><b>约1899–2017</b></div></div></div><div class="tl">${TIMELINE.map(([era,evs])=>{const e=evs.filter(x=>match(x));return e.length?`<div class="era">${esc(era)}</div>`+e.map(x=>`<div class="ev"><div class="y">${hl(x[0])}</div><button data-go="${x[3]}">${hl(x[1])}</button><div class="w">${hl(x[2])}</div></div>`).join(''):''}).join('')||empty}</div>`}
+ else if(view==='murkoff'){const c=CONCEPTS.filter(x=>match(x));h=`<div class="lead"><div><h2>默克夫，从 Sinyala 到圣殿门</h2><p>七十年来始终如一的执念：通过创伤为心灵编程，起初针对一个人，后来是一座精神病院，最后是整个村庄。</p></div></div><div class="doc"><h3>内部档案 · 三个阶段</h3>1959–1961年，Sinyala：被绑架的试剂和为中情局培养的潜伏特工。2000–2013年，Spindletop 与巨山：梦境疗法、形态发生引擎与沃尔莱德。此后是圣殿门：以一座天线和一种宗教为媒介，触及整个人群。</div><div class="grid">${c.map(x=>`<div class="card"><h3>${hl(x[0])}</h3><p>${hl(x[1])}</p></div>`).join('')||empty}</div>`}
+ else if(view==='personajes'){const G=['all','Trials','Outlast','Account','Outlast 2'],L={Trials:'逃生：试炼（1959-1961）',Outlast:'逃生与告密者（2013）',Account:'The Murkoff Account','Outlast 2':'Outlast 2'};const c=CHARS.filter(x=>(grp==='all'||x[2]===grp)&&match(x));h=`<div class="lead"><div><h2>角色</h2><p>${CHARS.length} 份档案，涵盖整个系列，从 Lathe 计划到圣殿门。展开一份即可查看其资料卡和逐步展开的故事。</p></div></div><div class="chips">${G.map(g=>`<button type="button" data-grp="${g}" aria-pressed="${g===grp}">${g==='all'?'全部':L[g]}</button>`).join('')}</div>${G.slice(1).map(g=>{const cs=c.filter(x=>x[2]===g);return cs.length?`<h3 class="sec">${L[g]}</h3>`+cs.map(x=>`<details class="part dossier" ${q?'open':''}><summary><span class="num">${esc(x[0].split(' ').map(w=>w[0]).join('').slice(0,2))}</span><span class="st"><h3>${hl(x[0])}</h3><small>${hl(x[1])}</small></span></summary><div class="body"><div class="dosrow">${photoHTML(x[0],x[2])}<div class="doc"><h3>档案 · ${esc(x[0].toUpperCase())}</h3><dl>${x[3].map(f=>`<dt>${esc(f[0])}</dt><dd>${hl(f[1])}</dd>`).join('')}</dl><p><a href="${wikiURL(x[0])}" target="_blank" rel="noopener">在 Outlast Wiki 查看图片 →</a></p></div></div><div class="steps">${x[4].map(st=>`<div><b>${hl(st[0])}</b>${hl(st[1])}</div>`).join('')}</div></div></details>`).join(''):''}).join('')||empty}`}
+ else if(view==='teorias'){const c=THEORIES.filter(x=>match(x));h=`<div class="lead"><div><h2>社区理论</h2><p>粉丝之间讨论最多的话题，区分漫画证实的内容与推测。</p></div></div><div class="grid">${c.map(x=>`<div class="card"><h3>${hl(x[0])}</h3><div class="r">${hl(x[2])}</div><p>${hl(x[1])}</p></div>`).join('')||empty}</div><p class="note">Reddit 和 Steam 论坛不允许自动读取，因此这些理论基于漫画、粉丝维基和媒体报道，而非具体的帖子。</p>`}
+ if(view==='acerca')h=aboutView();
+ if(view==='inicio')h=homeView();
+ if(view==='comunidad')h=communityView();
+ if(view==='estadisticas')h=statsView();
+ if(view==='creditos')h=creditsView();
+ let g=VIEWGAME[view];if(view==='documentos')g={o1:'o1',wb:'wb',o2:'o2',tr:'tr'}[docGame];
+ if(played===null&&document.getElementById('title').hidden)h=spoilDialog();
+ else if(g&&played&&!played.includes(g)&&!peek[g])h=(view==='documentos'?`<div class="chips">${Object.entries(DOCS).map(([k,v])=>`<button type="button" data-dgame="${k}" aria-pressed="${k===docGame}">${v.t}</button>`).join('')}</div>`:'')+spoilGate(g);
+ $('#out').innerHTML=`<section class="view">${h}</section>`;
+ prog();
+}
+function prog(){const all=Object.entries(GAMES).flatMap(([k,g])=>g.parts.map((_,i)=>k+'-'+i));const n=all.filter(i=>read[i]).length;$('#pt').textContent=`${n} / ${all.length} 部分已读`;$('#pb').style.width=(n/all.length*100)+'%'}
+
+$('#tabs').innerHTML=`<button data-v="inicio" class="home">⌂ ${VT.inicio}</button>`+GROUPS.map(([g,ids])=>`<div class="ng"><span class="gh">${g}</span>${ids.map(id=>`<button data-v="${id}">${VT[id]}</button>`).join('')}</div>`).join('');
+const side=$('#side'),scrim=$('#scrim'),mb=$('#menuBtn');const drawer=o=>{side.classList.toggle('open',o);scrim.classList.toggle('open',o);mb.setAttribute('aria-expanded',o)};mb.addEventListener('click',()=>drawer(!side.classList.contains('open')));addEventListener('keydown',e=>{if(e.key==='Escape'&&side.classList.contains('open')){drawer(false);mb.focus()}});scrim.addEventListener('click',()=>drawer(false));
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){location.hash=b.dataset.v;drawer(false);scrollTo(0,0)}});
+$('#out').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){location.hash=b.dataset.go;scrollTo(0,0)}});
+$('#out').addEventListener('change',e=>{const dc=e.target.closest('input[data-doc]');if(dc){if(dc.checked)docsGot[dc.dataset.doc]=1;else delete docsGot[dc.dataset.doc];try{localStorage.setItem('outlast-docs',JSON.stringify(docsGot))}catch(_){}render();return}
+const c=e.target.closest('input[data-id]');if(!c)return;if(c.checked)read[c.dataset.id]=true;else delete read[c.dataset.id];save();c.closest('details').dataset.read=c.checked;prog()});
+$('#out').addEventListener('click',e=>{const b=e.target.closest('[data-grp]');if(b){grp=b.dataset.grp;render()}});
+$('#out').addEventListener('click',e=>{const t=e.target;
+ const lg=t.closest('[data-lang]');if(lg){setLang(lg.dataset.lang);return}
+ const pk=t.closest('[data-peek]');if(pk){peek[pk.dataset.peek]=1;render();return}
+ if(t.closest('[data-spsave]')){played=[...document.querySelectorAll('[data-played]:checked')].map(x=>x.dataset.played);savePlayed();render();return}
+ if(t.closest('[data-spall]')){played=Object.keys(SPOIL);savePlayed();render();return}
+ if(t.closest('[data-reset]')){if(t.dataset.sure){try{['outlast-read','outlast-docs','outlast-best','outlast-played'].forEach(k=>localStorage.removeItem(k))}catch(_){}location.reload()}else{t.dataset.sure=1;t.textContent='再次点击以确认：你的所有进度都将被清除'}return}
+ const dg=t.closest('[data-dgame]');if(dg){docGame=dg.dataset.dgame;render();return}
+ const tt=t.closest('[data-ttab]');if(tt){trialTab=tt.dataset.ttab;render();return}
+ const mp=t.closest('[data-map]');if(mp){mapCur=mp.dataset.map;render();return}
+ const nd=t.closest('[data-node]');if(nd){mapSel[mapCur]=nd.dataset.node;render();document.querySelector(`[data-node="${nd.dataset.node}"]`)?.focus();return}
+ const qb=t.closest('[data-quiz]');if(qb){if(qb.dataset.quiz==='start')newQuiz();else qz.i++,qz.pick=null;render();return}
+ const op=t.closest('[data-opt]');if(op&&qz&&qz.pick===null){qz.pick=+op.dataset.opt;if(qz.pick===QUIZ[qz.idx[qz.i]][2])qz.ok++;if(qz.i===9&&qz.ok>best){best=qz.ok;try{localStorage.setItem('outlast-best',best)}catch(e){}}render()}});
+$('#out').addEventListener('keydown',e=>{const nd=e.target.closest?.('[data-node]');if(nd&&(e.key==='Enter'||e.key===' ')){e.preventDefault();nd.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+$('#out').addEventListener('submit',e=>{if(e.target.id==='sform'){e.preventDefault();const n=$('#sname').value.trim();if(n)window.open(OTS+'/search?q='+encodeURIComponent(n),'_blank','noopener')}});
+$('#q').addEventListener('input',e=>{q=e.target.value.trim();render()});
+addEventListener('hashchange',render);
+render();
+const R=$('#reader'),RF=$('#rf');let back=null;
+const openR=(url,t)=>{back=document.activeElement;$('#rt').textContent=t;$('#rw').href=url;$('#rl').hidden=false;RF.src=url+'#view=FitH';R.hidden=false;$('#rx').focus()};
+const closeR=()=>{R.hidden=true;RF.src='about:blank';back?.focus?.()};
+RF.addEventListener('load',()=>{$('#rl').hidden=true});
+$('#rx').addEventListener('click',closeR);
+$('#out').addEventListener('click',e=>{const b=e.target.closest('button[data-pdf]');if(b)openR(b.dataset.pdf,b.dataset.t)});
+$('#langs').innerHTML=langBtns();$('#langs').addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('[data-lang]');if(b)setLang(b.dataset.lang)});
+const T=$('#title');
+const enter=()=>{T.hidden=true;$('#q').blur();if(played===null)render()};
+T.addEventListener('click',enter);
+addEventListener('keydown',e=>{if(!R.hidden){if(e.key==='Escape')closeR();return}if(!T.hidden){if(e.key!=='F11'){e.preventDefault();enter()}}else if(e.key==='Escape'&&document.activeElement!==$('#q')){T.hidden=false;T.focus()}});
+T.focus();
+}
+if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>

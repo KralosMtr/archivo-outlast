@@ -2,8 +2,8 @@
 
 ![Archivo Outlast](portada.png)
 
-**Enciclopedia de fans gratuita de toda la saga Outlast, para Windows, en 7 idiomas.**
-*A free fan encyclopedia of the whole Outlast saga, for Windows, in 7 languages.*
+**Enciclopedia de fans gratuita de toda la saga Outlast, para Windows, iPhone y Android, en 7 idiomas.**
+*A free fan encyclopedia of the whole Outlast saga, for Windows, iPhone and Android, in 7 languages.*
 
 ## ⬇️ Descarga · Download
 
@@ -12,6 +12,14 @@ Descomprímelo y abre `ArchivoOutlast.exe`. No necesita instalación.
 
 > Windows puede mostrar *"Windows protegió su PC"* porque la app no está firmada: pulsa **Más información → Ejecutar de todas formas**.
 > *Windows may show a SmartScreen warning because the app isn't code-signed: click **More info → Run anyway**.*
+
+## 📱 iPhone y Android · iPhone and Android
+
+Abre **https://kralosmtr.github.io/archivo-outlast/** en el móvil y añádela a la pantalla de inicio. Funciona como una app y sin conexión.
+*Open **https://kralosmtr.github.io/archivo-outlast/** on your phone and add it to your home screen. It works like an app, even offline.*
+
+- **iPhone / iPad:** Safari → **Compartir** → **Añadir a pantalla de inicio** · *Safari → **Share** → **Add to Home Screen***
+- **Android:** Chrome → **⋮** → **Instalar aplicación** · *Chrome → **⋮** → **Install app***
 
 ## 📼 Qué incluye · What's inside
 
